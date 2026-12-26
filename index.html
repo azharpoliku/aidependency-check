@@ -712,7 +712,7 @@ var GENERAL=["Think first: spend 10 minutes trying the problem before you ask AI
 var TIER=[
  {k:"Low",name:"Independent AI Thinker",min:10,max:22,col:"#1f8a4c",txt:"You use AI as a helpful support tool while keeping strong independent learning habits."},
  {k:"Moderate",name:"Balanced AI Explorer",min:23,max:35,col:"#e0a200",txt:"You balance AI help with your own effort, but some shortcuts may weaken your skills over time."},
- {k:"High",name:"AI Awareness Starter",min:36,max:50,col:"#CF0A2C",txt:"You rely heavily on AI to do the work for you, which may make tests, debugging, and Q&A sessions harder."}
+ {k:"High",name:"AI Awareness Builder",min:36,max:50,col:"#CF0A2C",txt:"Your responses indicate high AI reliance. Build stronger independent learning and verification habits."}
 ];
 var SC=[
  {t:"Programming Error",q:"You encounter an error in your Java programming assignment. What should you do first?",best:1,
@@ -1076,7 +1076,7 @@ function vTips(){
   '<details class="badge-acc" id="badgeAcc"'+openAttr+'>'+
    '<summary><span>Digital Achievement Badge</span><span class="badge-acc-meta">Optional <span class="badge-acc-chev" aria-hidden="true">&#9662;</span></span></summary>'+
    '<div class="badge-acc-body">'+
-    '<p class="small mute" style="margin:0">Create a personalised 1:1 achievement badge. Generated in your browser only. Nothing is stored or sent.</p>'+
+    '<p class="small mute" style="margin:0">Your badge shows your AI dependency assessment category and Interactive Challenge score. Educational self-reflection only, not a formal diagnosis.</p>'+
     '<div class="field-row">'+
      '<div><label class="f" for="nm">Student name</label><input type="text" id="nm" maxlength="40" autocomplete="off" value="'+esc(S.name)+'" placeholder="e.g. Ali bin Abu"></div>'+
      '<div><label class="f" for="mt">Matric No.</label><input type="text" id="mt" maxlength="15" autocomplete="off" value="'+esc(S.matric)+'" placeholder="e.g. 05DIT26F1234"></div>'+
@@ -1173,9 +1173,25 @@ function makeBadge(){
  fitText(x,t.name,470,34,23,"bold","Arial, sans-serif");
  x.fillText(t.name,cx,pillY+5);
 
- // Assessment scores.
- x.fillStyle="#394456";x.font="bold 30px Arial, sans-serif";
- x.fillText("Quiz: "+s+"/50   •   Challenge: "+chScore()+"/5",cx,cy+245);
+ // Explicit assessment result, separate from the achievement title.
+ x.textAlign="center";
+ x.fillStyle="#687386";
+ x.font="bold 19px Arial, sans-serif";
+ x.fillText("ASSESSMENT RESULT",cx,cy+185);
+
+ var resultLabel=t.k.toUpperCase()+" AI DEPENDENCY";
+ var resultColor=t.k==="Low"?"#1f8a4c":(t.k==="Moderate"?"#b77900":"#CF0A2C");
+ var resultBg=t.k==="Low"?"#eaf7ef":(t.k==="Moderate"?"#fff4cc":"#fdecee");
+ roundedRect(x,330,cy+205,540,58,29);
+ x.fillStyle=resultBg;x.fill();
+ x.strokeStyle=resultColor;x.lineWidth=3;x.stroke();
+ x.fillStyle=resultColor;
+ fitText(x,resultLabel,500,31,23,"bold","Arial, sans-serif");
+ x.fillText(resultLabel,cx,cy+234);
+
+ // Keep both assessment and practical challenge scores visible.
+ x.fillStyle="#394456";x.font="bold 28px Arial, sans-serif";
+ x.fillText("Quiz: "+s+"/50   •   Challenge: "+chScore()+"/5",cx,cy+292);
 
  // Ribbon across the lower part of the medal.
  var ry=cy+335;
@@ -1208,7 +1224,7 @@ function showBadge(){
  var c=makeBadge(),url=c.toDataURL("image/png");
  var box=$("badgebox");
  if(box){
-  box.innerHTML='<img class="badgeimg" alt="Personalised AI Dependency Check achievement badge" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download Badge (PNG)</button></div><div class="small mute" id="dlmsg" style="margin-top:6px;text-align:center">Square 1200 × 1200 PNG. Your details remain in this browser session only.</div>';
+  box.innerHTML='<img class="badgeimg" alt="Personalised AI Dependency Check badge showing achievement title, AI dependency assessment result, quiz score and challenge score" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download Badge (PNG)</button></div><div class="small mute" id="dlmsg" style="margin-top:6px;text-align:center">Square 1200 × 1200 PNG. Your details remain in this browser session only.</div>';
   $("dl").onclick=function(){
    try{
     var a=document.createElement("a");
