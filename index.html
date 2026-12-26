@@ -5,24 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Dependency Check</title>
 <style>
+/* ==========================================================================
+   Design Tokens (A-03: Strictly 2 Neutral Surfaces + 1 Border + UNIMAS Accents)
+   Spacing Scale: Strict 4px increments (4, 8, 12, 16, 20, 24)
+   ========================================================================== */
 :root{
   --navy:#003B70;
   --red:#CF0A2C;
   --yel:#FFC627;
   --bg:#ffffff;
-  --surface:#f4f6f9;
-  --ink:#14213a;
-  --mute:#5b6679;
+  --surf:#f4f6f9;
   --line:#dce3ec;
   --sec:#fff4cc;
   --sec-line:#f0d98a;
+  --ink:#14213a;
+  --mute:#5b6679;
   --ok:#1f8a4c;
   --okbg:#eaf7ef;
   --warn:#8a5a00;
   --warnbg:#fff6dc;
   --errbg:#fdecee;
 }
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+/* Default Natural Scrollable Layout (Screens 1, 3, 5, 6) */
 html,body{
   margin:0;
   min-height:100%;
@@ -31,11 +38,11 @@ html,body{
   color:var(--ink);
   font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* Mobile-first app shell (compatible with GitHub Pages and embedded iframes) */
 #shell{
   width:100%;
   max-width:480px;
@@ -46,55 +53,35 @@ html,body{
   display:flex;
   flex-direction:column;
   position:relative;
-  box-shadow:0 0 0 1px var(--line);
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+}
+@media (max-width:480px){
+  #shell{border-left:0;border-right:0}
 }
 
-/* Unscrollable fixed viewport mode for Screen 2 (Quiz) and Screen 4 (Challenge) */
-#shell.is-fixed{
-  height:100vh;
-  height:100dvh;
-  min-height:0;
-  overflow:hidden;
-}
-#shell.is-fixed main{
-  flex:1 1 auto;
-  min-height:0;
-  overflow:hidden;
-  padding:10px 16px 8px;
-}
-#shell.is-fixed .screen-flex{
-  height:100%;
-  justify-content:space-between;
-  gap:6px;
-}
-#shell.is-fixed .bar{
-  flex:0 0 auto;
-  position:static;
-}
-
-/* Sticky / Top Headers */
+/* Approved Sticky Header (Main Header + Soft Yellow Section Header) */
 header.top{
   position:sticky;
   top:0;
-  background:#fff;
+  background:var(--bg);
   z-index:10;
-  flex:0 0 auto;
 }
 .mhead{
-  padding:calc(12px + env(safe-area-inset-top)) 18px 10px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
   text-align:center;
   border-bottom:1px solid var(--line);
-  background:#fff;
+  background:var(--bg);
 }
 .mhead .brand{
   font-weight:800;
   color:var(--navy);
-  font-size:23px;
+  font-size:22px;
   line-height:1.18;
-  letter-spacing:-.3px;
+  letter-spacing:-0.2px;
 }
 .mhead .tag{
-  font-size:13.5px;
+  font-size:13px;
   font-weight:500;
   color:var(--ink);
   margin-top:3px;
@@ -106,57 +93,87 @@ header.top{
   justify-content:center;
   background:var(--sec);
   border-bottom:1px solid var(--sec-line);
-  min-height:48px;
-  padding:9px 52px;
+  min-height:46px;
+  padding:8px 48px;
 }
 .sechead[hidden]{display:none}
 .sechead-ico{
   position:absolute;
-  left:18px;
+  left:16px;
   top:50%;
   transform:translateY(-50%);
-  width:26px;
-  height:26px;
+  width:24px;
+  height:24px;
   display:flex;
   align-items:center;
   justify-content:center;
   color:var(--navy);
 }
-.sechead-ico svg{display:block;width:26px;height:26px}
+.sechead-ico svg{display:block;width:24px;height:24px}
 .sechead-title{
   font-size:16px;
   font-weight:800;
   color:var(--navy);
-  letter-spacing:-.15px;
+  letter-spacing:-0.15px;
   text-align:center;
 }
 
-/* Main Content Area */
+/* Main Content Area (Natural Scrollable Default) */
 main{
   flex:0 0 auto;
-  padding:14px 18px 14px;
+  padding:14px 16px 16px;
   display:flex;
   flex-direction:column;
-  outline:none;
 }
-h1{font-size:20px;line-height:1.25;margin:0 0 6px;color:var(--navy)}
-h2{font-size:15.5px;margin:0 0 6px;color:var(--navy)}
+main:focus{outline:none}
+h1{font-size:20px;line-height:1.25;margin:0 0 8px;color:var(--navy)}
+h2{font-size:15px;margin:0 0 6px;color:var(--navy)}
 p{margin:0 0 10px}
 .mute{color:var(--mute)}
 .small{font-size:12.5px}
 
-/* Bottom Navigation */
+/* Sticky Bottom Navigation Bar */
 .bar{
   position:sticky;
   bottom:0;
-  background:#fff;
+  margin-top:auto;
+  background:var(--bg);
   border-top:1px solid var(--line);
-  padding:10px 18px calc(12px + env(safe-area-inset-bottom));
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
   display:flex;
   gap:10px;
   z-index:10;
-  flex:0 0 auto;
 }
+
+/* ==========================================================================
+   FIXED NON-SCROLLABLE LAYOUT (ONLY Screen 2: quiz & Screen 4: challenge)
+   ========================================================================== */
+html.is-fixed,body.is-fixed{
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+}
+#shell.is-fixed{
+  height:100vh;
+  height:100dvh;
+  max-height:100dvh;
+  overflow:hidden;
+}
+#shell.is-fixed header.top,
+#shell.is-fixed .bar{
+  flex:0 0 auto;
+  position:static;
+  margin-top:0;
+}
+#shell.is-fixed main{
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+  padding:10px 16px 8px;
+  display:flex;
+  flex-direction:column;
+}
+
 button{font:inherit;cursor:pointer}
 .btn{
   flex:1;
@@ -166,18 +183,18 @@ button{font:inherit;cursor:pointer}
   font-weight:700;
   font-size:14.5px;
   background:var(--navy);
-  color:#fff;
+  color:var(--bg);
   min-height:46px;
 }
 .btn.ghost{
-  background:#fff;
+  background:var(--bg);
   color:var(--navy);
   border:1.5px solid var(--navy);
   flex:0 0 auto;
-  min-width:92px;
+  min-width:90px;
 }
-.btn.yel{background:var(--yel);color:#2a2100}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.yel{background:var(--yel);color:var(--ink)}
+.btn:disabled{opacity:0.45;cursor:not-allowed}
 .btn:focus-visible,.opt:focus-visible,.jump button:focus-visible,summary:focus-visible,input:focus-visible{
   outline:3px solid var(--yel);
   outline-offset:2px;
@@ -188,84 +205,133 @@ button{font:inherit;cursor:pointer}
   border:1px solid var(--line);
   border-radius:12px;
   padding:12px 14px;
-  background:#fff;
-  margin-bottom:10px;
+  background:var(--bg);
+  margin-bottom:0;
 }
-.msg{font-size:13.5px;border-radius:10px;padding:9px 12px;margin:8px 0 0;line-height:1.4}
-.msg.err{background:var(--errbg);color:#8d0a20}
-.msg.good{background:var(--okbg);color:#145a33}
+.msg{
+  font-size:clamp(13px,3.5vw,14px);
+  border-radius:11px;
+  padding:11px 13px;
+  margin:0;
+  line-height:1.42;
+}
+.msg.err{background:var(--errbg);color:var(--red)}
+.msg.good{background:var(--okbg);color:var(--ok)}
 .msg.warn{background:var(--warnbg);color:var(--warn)}
 
-/* Screen 1: Welcome Page */
-.welcome-wrap{display:flex;flex-direction:column;gap:12px}
+/* Screen 1: Welcome Page (Natural Scrollable) */
+.welcome-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
 .hero-box{
-  background:var(--surface);
+  background:var(--surf);
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:10px;
+  border-radius:12px;
+  padding:10px 12px;
   display:flex;
   align-items:center;
   justify-content:center;
 }
 .hero-box svg{display:block;width:100%;max-width:290px;height:auto}
-.dyk-title{font-size:16px;font-weight:800;color:#0e2240;margin:0 0 5px}
+.dyk-title{
+  font-size:16px;
+  font-weight:800;
+  color:var(--navy);
+  margin:0 0 6px;
+}
 .wf-line{
   text-align:center;
   font-size:12.5px;
   font-weight:800;
-  letter-spacing:.2px;
+  letter-spacing:0.2px;
   color:var(--red);
   margin:0 0 8px;
 }
-.wf-line .arr{color:#0e2240;margin:0 3px}
+.wf-line .arr{color:var(--navy);margin:0 3px}
 .intro-quote{
   font-size:13.5px;
   font-style:italic;
   line-height:1.42;
-  color:#1e293b;
+  color:var(--ink);
   margin:0;
 }
-.journey-title{font-size:15px;font-weight:800;color:#0e2240;margin:0 0 7px}
+.journey-title{
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  margin:0 0 8px;
+}
 .journey-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
 }
 .jcard{
-  background:var(--surface);
-  border:1px solid var(--line);
+  background:#f1f5f9;
+  border:1px solid #dce3ec;
   border-radius:10px;
   padding:10px 6px;
-  text-align:center;
+  min-height:84px;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
+  text-align:center;
   gap:6px;
-  min-height:84px;
-  transition:transform .2s ease,border-color .2s ease,background-color .2s ease;
+  transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease;
 }
 .jcard:hover{
   transform:translateY(-2px);
-  border-color:var(--navy);
-  background:#eef4fb;
+  border-color:#003B70;
+  background:#e8f0fa;
+  box-shadow:0 4px 10px rgba(0,59,112,0.10);
 }
 .jcard svg{display:block;width:23px;height:23px;color:var(--navy)}
-.jcard span{font-size:11.5px;font-weight:700;color:#0e2240;line-height:1.25}
-.welcome-foot{text-align:center;font-size:12px;color:#334155;margin:0}
+.jcard span{font-size:11.5px;font-weight:700;color:var(--navy);line-height:1.25}
+.welcome-foot{
+  text-align:center;
+  font-size:12px;
+  color:var(--mute);
+  margin:0;
+}
 
-/* Screen 2: 10 Simple Questions */
-.screen-flex{display:flex;flex-direction:column;gap:10px}
-.quiz-mid{display:flex;flex-direction:column;padding:2px 0}
-.prog-row{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
-.prog{flex:1;height:10px;background:var(--line);border-radius:4px;overflow:hidden}
+/* Screen 2: 10 Simple Questions (Fixed Non-Scrollable) */
+.screen-flex{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:6px;
+}
+.screen-flex.ch-flex{
+  justify-content:flex-start;
+  gap:8px;
+}
+.quiz-mid{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.prog-row{display:flex;align-items:center;gap:10px;margin:3px 0}
+.prog{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--navy);border-radius:4px;transition:width .25s}
-.pct{font-size:13.5px;font-weight:800;color:var(--navy);min-width:38px;text-align:right}
-.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;color:var(--navy)}
-.part-line{font-size:13px;color:var(--mute);margin:4px 0 2px}
-.q{font-size:18px;font-weight:500;line-height:1.35;margin:0 0 8px;color:#0e2240}
-.q b{font-weight:800}
-.opts{display:grid;gap:6px}
+.pct{font-size:14px;font-weight:800;color:var(--navy);min-width:38px;text-align:right}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:var(--navy)}
+.part-line{font-size:14px;color:var(--mute);margin:3px 0 0}
+.q{
+  font-size:clamp(16px,4.2vw,18px);
+  font-weight:500;
+  line-height:1.38;
+  margin:0 0 clamp(10px,1.6vh,14px);
+  color:var(--ink);
+}
+.q b{font-weight:800;color:var(--navy)}
+.opts{display:grid;gap:clamp(8px,1.2vh,10px)}
 .opt{
   display:flex;
   align-items:center;
@@ -273,134 +339,323 @@ button{font:inherit;cursor:pointer}
   width:100%;
   text-align:left;
   border:1.5px solid var(--line);
-  background:#fff;
-  border-radius:10px;
-  padding:8px 13px;
-  min-height:46px;
+  background:var(--bg);
+  border-radius:11px;
+  padding:clamp(9px,1.35vh,12px) 15px;
+  min-height:clamp(46px,6.2vh,54px);
   color:var(--ink);
-  font-size:15.5px;
-  line-height:1.25;
+  font-size:clamp(15px,3.9vw,16px);
+  line-height:1.32;
 }
-.opt .dot{width:19px;height:19px;border-radius:50%;border:2px solid #aab4c3;flex:none;position:relative}
-.opt[aria-checked=true]{border-color:var(--navy);background:#eef4fb;font-weight:700}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none;position:relative}
+.opt[aria-checked=true]{border-color:var(--navy);background:var(--surf);font-weight:700}
 .opt[aria-checked=true] .dot{border-color:var(--navy)}
 .opt[aria-checked=true] .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--navy)}
 .opt.locked{cursor:default}
 .opt.good{border-color:var(--ok);background:var(--okbg);font-weight:600}
-.opt.bad{border-color:#d8a200;background:var(--warnbg)}
-.opt.good .letter{background:var(--ok);color:#fff}
-.opt.bad .letter{background:#d8a200;color:#2a2100}
+.opt.bad{border-color:var(--yel);background:var(--warnbg)}
+.opt.good .letter{background:var(--ok);color:var(--bg)}
+.opt.bad .letter{background:var(--yel);color:var(--ink)}
 .letter{
-  width:26px;height:26px;border-radius:7px;background:var(--surface);
-  display:grid;place-items:center;font-weight:800;color:var(--navy);flex:none;font-size:13.5px;
+  width:30px;height:30px;border-radius:8px;background:var(--surf);
+  display:grid;place-items:center;font-weight:800;color:var(--navy);flex:none;font-size:15px;
 }
-.quiz-foot{padding-top:4px}
-.jump{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0 0 4px}
+.quiz-err{
+  margin-top:6px;
+  padding:6px 10px;
+  font-size:12px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.quiz-foot{padding-top:2px;flex:0 0 auto}
+.jump{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:4px;
+  margin:0 0 4px;
+}
 .jump button{
-  aspect-ratio:1;border:1.5px solid var(--line);background:#fff;border-radius:7px;
-  font-size:12.5px;font-weight:700;color:var(--mute);padding:0;min-height:32px;
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--mute);
+  padding:0;
+  min-height:35px;
+  height:35px;
 }
-.jump button.done{background:#e6eef7;border-color:#b9cfe6;color:var(--navy)}
-.jump button.cur{background:var(--navy);border-color:var(--navy);color:#fff}
+.jump button.done{background:var(--surf);border-color:var(--navy);color:var(--navy)}
+.jump button.cur{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .jump button.miss{border-color:var(--red);color:var(--red);background:var(--errbg)}
 
-/* Screen 3: Assessment Results + Meter Animation */
-.res-wrap{display:flex;flex-direction:column;gap:12px}
-.res-focal{display:flex;flex-direction:column;gap:12px}
+/* Screen 3: Assessment Results (Natural Scrollable) */
+.res-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.res-focal{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.gauge-svg{max-width:265px;display:block;margin:0 auto}
+.gauge-arc{transition:opacity .35s ease}
 .score{text-align:center;margin:4px 0 6px}
 .score b{font-size:36px;color:var(--navy);line-height:1}
 .score span{color:var(--mute);font-size:16px}
-.chip{display:inline-block;border-radius:20px;padding:4px 12px;font-weight:800;font-size:13.5px;color:#fff}
+.chip{display:inline-block;border-radius:20px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--bg)}
 .tabs{display:flex;gap:6px;justify-content:center;font-size:12px;color:var(--mute)}
-.tabs span{flex:1;text-align:center;padding:6px 4px;border-radius:8px;background:var(--surface)}
-.tabs span.on{background:var(--navy);color:#fff;font-weight:700}
-.gauge-zone{transition:opacity .35s ease}
+.tabs span{flex:1;text-align:center;padding:7px 4px;border-radius:8px;background:var(--surf)}
+.tabs span.on{background:var(--navy);color:var(--bg);font-weight:700}
 
-/* Screen 4: Interactive Challenge (Fixed, Unscrollable) */
+/* Screen 4: Interactive Challenge (Top-Anchored, Fixed Non-Scrollable) */
 .ch-mid{
+  flex:1 1 auto;
+  min-height:0;
   display:flex;
   flex-direction:column;
-  justify-content:flex-start;
-  gap:8px;
-  padding:0;
+  justify-content:center;
+  gap:12px;
 }
-.ch-opt{min-height:48px;align-items:flex-start;padding:9px 12px;font-size:14.5px}
-.ch-slot{margin-top:2px;display:flex;flex-direction:column;gap:6px}
-.ch-note{font-size:12.5px;color:var(--mute);text-align:center;padding:6px 10px;background:var(--surface);border-radius:8px}
-.ch-score-card{text-align:center;padding:8px 10px;margin:0}
+.ch-opt{
+  min-height:clamp(50px,6.5vh,58px);
+  align-items:flex-start;
+  padding:clamp(10px,1.4vh,13px) 13px;
+  font-size:clamp(15px,3.8vw,16px);
+}
+.ch-note{
+  font-size:13px;
+  color:var(--mute);
+  margin:4px 0 0;
+  text-align:center;
+}
+.ch-slot{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.ch-inline-score{
+  display:inline-block;
+  margin-top:6px;
+  padding:3px 10px;
+  border-radius:14px;
+  background:var(--navy);
+  color:var(--bg);
+  font-size:12px;
+  font-weight:800;
+}
 
-/* Screen 5: Personal Feedback */
-.fb-wrap{display:flex;flex-direction:column;gap:8px}
-.fb-summary{font-size:13px;color:var(--mute);margin:0}
-.fb-grid{display:grid;gap:7px}
-.fb-card{margin:0;padding:9px 12px;border-radius:10px}
-.fb-card h2{font-size:14px;margin:0 0 3px}
-.fb-card p{margin:0;font-size:13px;line-height:1.38}
-ul.clean{margin:0;padding-left:17px;font-size:13px;line-height:1.38}
-ul.clean li{margin-bottom:3px}
+/* Screen 5: Personal Feedback (Natural Scrollable) */
+.fb-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.fb-summary{
+  font-size:13px;
+  color:var(--mute);
+  margin:0;
+}
+.fb-grid{
+  display:grid;
+  gap:8px;
+}
+.fb-card{
+  padding:10px 12px;
+  border-radius:10px;
+}
+.fb-card h2{
+  font-size:14px;
+  margin:0 0 4px;
+}
+.fb-card p{
+  margin:0;
+  font-size:13px;
+  line-height:1.4;
+}
+ul.clean{margin:0;padding-left:18px;font-size:13px;line-height:1.4}
+ul.clean li{margin-bottom:4px}
 ul.clean li:last-child{margin-bottom:0}
-.sec-sub{font-size:14px;font-weight:800;color:var(--navy);margin:4px 0 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.two .card{margin:0;padding:9px 10px;border-radius:10px;border-top-width:3px}
-.two h3{margin:0 0 3px;font-size:13px;line-height:1.25}
-.two p{margin:0;font-size:12px;line-height:1.35}
+.sec-sub{
+  font-size:14px;
+  font-weight:800;
+  color:var(--navy);
+  margin:4px 0 0;
+}
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.two .card{
+  padding:10px;
+  border-radius:10px;
+  border-top-width:3px;
+}
+.two h3{margin:0 0 4px;font-size:13px;line-height:1.25}
+.two p{margin:0;font-size:12px;line-height:1.36}
 .faq-grid{display:grid;gap:6px}
-details{border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff}
-summary{cursor:pointer;font-weight:700;font-size:13px;padding:9px 0;color:var(--navy)}
-details p{color:var(--mute);font-size:12.5px;line-height:1.4;margin:0 0 9px}
+details{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:0 12px;
+  background:var(--bg);
+}
+summary{
+  cursor:pointer;
+  font-weight:700;
+  font-size:13px;
+  padding:10px 0;
+  color:var(--navy);
+}
+details p{
+  color:var(--mute);
+  font-size:12.5px;
+  line-height:1.4;
+  margin:0 0 10px;
+}
 
-/* Screen 6: Tips & Collapsible Optional Digital Badge */
-.tips-layout{display:flex;flex-direction:column;gap:9px}
-.tips-card{margin:0;padding:10px 13px;border-radius:12px}
-.tips-card h2{font-size:14.5px;margin:0 0 4px}
+/* Screen 6: Tips & Collapsible Optional Digital Badge (Natural Scrollable) */
+.tips-layout{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.tips-card{
+  padding:12px 14px;
+  border-radius:12px;
+}
+.tips-card h2{
+  font-size:14.5px;
+  margin:0 0 6px;
+}
 .tips{list-style:none;padding:0;margin:0}
-.tips li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.tips li{
+  display:flex;
+  gap:10px;
+  padding:7px 0;
+  border-bottom:1px solid var(--line);
+  align-items:flex-start;
+}
 .tips li:last-child{border:0;padding-bottom:2px}
 .tips .n{
   width:22px;height:22px;border-radius:50%;
-  background:var(--yel);color:#2a2100;font-weight:800;
+  background:var(--yel);color:var(--ink);font-weight:800;
   display:grid;place-items:center;flex:none;font-size:12px;margin-top:1px;
 }
 .tips b{font-size:13.5px;color:var(--ink)}
-.tips .small{font-size:12.5px;line-height:1.32;margin-top:1px}
-
-.badge-acc{border:1px solid var(--line);border-radius:12px;padding:0;background:#fff;overflow:hidden}
+.tips .small{font-size:12.5px;line-height:1.35;margin-top:1px}
+.badge-acc{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:0;
+  background:var(--bg);
+  overflow:hidden;
+}
 .badge-acc summary{
-  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:11px 13px;font-size:14px;font-weight:800;color:var(--navy);background:var(--surface);
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 14px;
+  font-size:14px;
+  font-weight:800;
+  color:var(--navy);
+  background:var(--surf);
 }
 .badge-acc summary::-webkit-details-marker{display:none}
-.badge-acc-meta{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--mute)}
-.badge-acc-chev{display:inline-block;transition:transform .2s;font-size:13px;color:var(--navy)}
+.badge-acc-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--mute);
+}
+.badge-acc-chev{
+  display:inline-block;
+  transition:transform .2s;
+  font-size:13px;
+  color:var(--navy);
+}
 .badge-acc[open] .badge-acc-chev{transform:rotate(180deg)}
 .badge-acc[open] summary{border-bottom:1px solid var(--line)}
-.badge-acc-body{padding:10px 13px 12px}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-label.f{display:block;font-weight:700;font-size:12.5px;margin:4px 0 3px;color:var(--ink)}
-input[type=text]{
-  width:100%;font:inherit;font-size:13.5px;padding:9px 10px;
-  border:1.5px solid var(--line);border-radius:9px;min-height:40px;
+.badge-acc-body{padding:12px 14px}
+.field-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:8px;
 }
-.badgeimg{display:block;width:100%;max-width:210px;margin:10px auto 8px;border-radius:10px;border:1px solid var(--line)}
+label.f{display:block;font-weight:700;font-size:12.5px;margin:0 0 4px;color:var(--ink)}
+input[type=text]{
+  width:100%;
+  font:inherit;
+  font-size:13.5px;
+  padding:9px 10px;
+  border:1.5px solid var(--line);
+  border-radius:9px;
+  min-height:40px;
+  background:var(--bg);
+  color:var(--ink);
+}
+.badgeimg{
+  display:block;
+  width:100%;
+  max-width:210px;
+  margin:10px auto 8px;
+  border-radius:10px;
+  border:1px solid var(--line);
+}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row .btn{min-width:120px;min-height:42px;padding:10px 12px;font-size:13.5px}
 .summary-bar{display:flex;flex-direction:column;gap:6px}
 .summary-bar .btn{min-height:42px;padding:10px 12px;font-size:13.5px}
 
-@media (max-width:380px){
-  .jump{grid-template-columns:repeat(5,1fr)}
-  .jump button{min-height:38px;aspect-ratio:auto}
+/* Extra-short phone viewports: preserve readable text without enabling scroll */
+@media (max-height:620px){
+  #shell.is-fixed main{padding-top:5px;padding-bottom:4px}
+  #shell.is-fixed .screen-flex{gap:4px}
+  #shell.is-fixed .q{font-size:14.5px;line-height:1.25;margin-bottom:6px}
+  #shell.is-fixed .opts{gap:5px}
+  #shell.is-fixed .opt{min-height:39px;padding:6px 10px;font-size:13.5px}
+  #shell.is-fixed .ch-mid{gap:7px}
+  #shell.is-fixed .ch-opt{min-height:42px;padding:7px 10px;font-size:13.5px}
+  #shell.is-fixed .msg{font-size:11.8px;padding:7px 9px;line-height:1.3}
+  #shell.is-fixed .jump button{min-height:26px;height:26px}
 }
-@media (max-width:374px){
-  main{padding:10px 14px 10px}
-  .bar{padding:9px 14px calc(10px + env(safe-area-inset-bottom))}
-  .mhead{padding:calc(10px + env(safe-area-inset-top)) 14px 9px}
-  .mhead .brand{font-size:21px}
-  .sechead{min-height:46px;padding:8px 46px}
-  .sechead-ico{left:14px}
+
+/* Narrow phones (<380px): 5x2 compact jumper & stacked badge inputs */
+@media (max-width:379px){
+  .jump{grid-template-columns:repeat(5,1fr);gap:4px}
+  .jump button{min-height:28px;height:28px;font-size:11.5px}
   .field-row{grid-template-columns:1fr}
   .two{gap:6px}
-  .two .card{padding:8px 9px}
+}
+
+/* Compact Height Safeguard ONLY for Fixed Screens (e.g. 360x640, 375x667) */
+@media (max-height:700px){
+  #shell.is-fixed .mhead{padding:calc(7px + env(safe-area-inset-top)) 14px 6px}
+  #shell.is-fixed .mhead .brand{font-size:18.5px}
+  #shell.is-fixed .mhead .tag{font-size:11.5px;margin-top:1px}
+  #shell.is-fixed .sechead{min-height:36px;padding:4px 42px}
+  #shell.is-fixed .sechead-title{font-size:14px}
+  #shell.is-fixed .sechead-ico,#shell.is-fixed .sechead-ico svg{width:20px;height:20px}
+  #shell.is-fixed main{padding:7px 14px 6px}
+  #shell.is-fixed .bar{padding:7px 14px calc(7px + env(safe-area-inset-bottom))}
+  #shell.is-fixed .btn{min-height:40px;padding:8px 12px;font-size:13.5px}
+  #shell.is-fixed .q{font-size:15.5px;line-height:1.32;margin:0 0 8px}
+  #shell.is-fixed .opts{gap:7px}
+  #shell.is-fixed .opt{min-height:43px;padding:8px 12px;font-size:14.5px}
+  #shell.is-fixed .opt .dot{width:19px;height:19px}
+  #shell.is-fixed .ch-mid{gap:9px}
+  #shell.is-fixed .ch-opt{min-height:46px;padding:8px 11px;font-size:14.5px}
+  #shell.is-fixed .jump button{min-height:29px;height:29px;font-size:12px}
+  #shell.is-fixed .msg{font-size:12.5px;padding:8px 10px;line-height:1.34}
 }
 </style>
 </head>
@@ -423,6 +678,8 @@ input[type=text]{
 
 <script>
 "use strict";
+
+/* ---------- Assessment Questions (A-04: Copy Consistency Applied) ---------- */
 var OPTS=["Never","Rarely","Sometimes","Often","Always"];
 var Q=[
  {p:"A",t:"I ask AI for the answer before trying to solve a problem on my own.",rev:0,
@@ -446,7 +703,7 @@ var Q=[
  {p:"B",t:"I review, edit, and improve AI-generated answers in my own words before submitting.",rev:1,
   s:"You review and improve AI answers in your own words before submitting.",i:"You submit AI answers with little review or editing.",r:"Only submit work you can explain clearly in lab tests or Q&A."}
 ];
-var LBL=["asking AI first","copying AI answers without understanding","relying on AI for programming","letting AI write full assignments","feeling stuck without AI","checking AI answers against your notes","trying problems on your own first","drafting your own outline first","reading AI explanations carefully","reviewing and editing AI answers"];
+var LBL=["asking AI first", "copying AI answers without understanding", "relying on AI for programming", "letting AI write full assignments", "feeling stuck without AI", "checking AI answers against your notes", "trying problems on your own first", "drafting your own outline first", "reading AI explanations carefully", "reviewing and editing AI answers"];
 var PART={A:"Part A: AI-Reliance Habits",B:"Part B: Independent Learning Habits"};
 var GENERAL=["Think first: spend 10 minutes trying the problem before you ask AI.","Verify outputs: cross-check AI code and facts with your lecture notes.","Own your work: only submit what you can explain in your own words."];
 var TIER=[
@@ -495,7 +752,7 @@ var SEC_HEAD={
  tips:{ico:"b",title:"Tips & Digital Badge"}
 };
 
-/* Balanced challenge randomisation (2-2-1 across positions A/B/C) */
+/* ---------- Balanced Challenge Randomisation (2-2-1 across A, B, C) ---------- */
 function shuffle(arr){
  var a=arr.slice();
  for(var i=a.length-1;i>0;i--){
@@ -524,6 +781,7 @@ function buildChallengeOrder(){
  });
 }
 
+/* ---------- Application State ---------- */
 var S={
  screen:"welcome",
  qi:0,
@@ -538,17 +796,19 @@ var S={
 };
 
 var advanceTimer=null;
-var gaugeAnimId=null;
 function clearAdvanceTimer(){
  if(advanceTimer!==null){clearTimeout(advanceTimer);advanceTimer=null}
 }
+
+var gaugeRaf=null;
 function cancelGaugeAnim(){
- if(gaugeAnimId!==null){cancelAnimationFrame(gaugeAnimId);gaugeAnimId=null}
+ if(gaugeRaf!==null){cancelAnimationFrame(gaugeRaf);gaugeRaf=null}
 }
 
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
+/* ---------- Section Header Inline SVG Icons ---------- */
 function secIcon(k){
  var c='xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
  if(k==="q")return '<svg '+c+'><path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-3 3v-3H6a2 2 0 0 1-2-2V6z"/><path d="M17 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L14.5 18H11"/><path d="M9.6 7.4a1.4 1.4 0 0 1 2.7.5c0 1-1.3 1.2-1.3 2"/><circle cx="11" cy="11.6" r=".6" fill="currentColor" stroke="none"/></svg>';
@@ -565,14 +825,14 @@ function renderSectionHeader(){
  h.hidden=false;
 }
 
-/* Scoring */
+/* ---------- Scoring Logic (10-50, Reverse-Scored Part B) ---------- */
 function risk(i){var v=S.ans[i];return Q[i].rev?6-v:v}
 function total(){var t=0;for(var i=0;i<10;i++)t+=risk(i);return t}
 function tierOf(s){return TIER.filter(function(t){return s>=t.min&&s<=t.max})[0]}
 function chScore(){var n=0;for(var i=0;i<5;i++)if(S.pick[i]===SC[i].best)n++;return n}
 function chDone(){return S.pick.filter(function(p){return p>=0}).length}
 
-/* Feedback */
+/* ---------- Personal Feedback Engine ---------- */
 function feedback(){
  var r=Q.map(function(q,i){return {i:i,v:risk(i)}});
  var minV=Math.min.apply(null,r.map(function(x){return x.v}));
@@ -599,71 +859,71 @@ function feedback(){
  return out;
 }
 
-/* Gauge */
+/* ---------- Proportional 10-50 Dependency Gauge ---------- */
 function polar(cx,cy,r,deg){var a=(180-deg)*Math.PI/180;return [cx+r*Math.cos(a),cy-r*Math.sin(a)]}
 function arc(cx,cy,r,a0,a1){var p0=polar(cx,cy,r,a0),p1=polar(cx,cy,r,a1);return "M"+p0[0].toFixed(1)+" "+p0[1].toFixed(1)+" A"+r+" "+r+" 0 0 1 "+p1[0].toFixed(1)+" "+p1[1].toFixed(1)}
-function gaugeMarkup(score,activeTier){
+function gauge(score){
  var ang=function(v){return (v-10)/40*180};
  var cx=130,cy=130,R=100;
- var z=[
-  {k:"Low",s:10,e:22.5,col:"#1f8a4c"},
-  {k:"Moderate",s:22.5,e:35.5,col:"#FFC627"},
-  {k:"High",s:35.5,e:50,col:"#CF0A2C"}
- ];
- var paths=z.map(function(d){
-  var op=(activeTier&&activeTier!==d.k)?"0.35":"1";
-  return '<path class="gauge-zone" d="'+arc(cx,cy,R,ang(d.s),ang(d.e))+'" stroke="'+d.col+'" stroke-width="22" fill="none" style="opacity:'+op+'"/>';
- }).join("");
- var n=polar(cx,cy,R-8,ang(score));
- return '<svg id="gaugeSvg" viewBox="0 0 260 150" width="100%" style="max-width:265px;display:block;margin:0 auto" role="img" aria-label="Dependency gauge. Your score is '+score+' out of 50">'+paths+
-  '<line id="gaugeNeedle" x1="'+cx+'" y1="'+cy+'" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="#14213a" stroke-width="4" stroke-linecap="round"/>'+
-  '<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#14213a"/>'+
-  '<text x="22" y="146" font-size="11" fill="#5b6679" text-anchor="middle">10</text>'+
-  '<text x="238" y="146" font-size="11" fill="#5b6679" text-anchor="middle">50</text></svg>';
-}
-function animateResultsMeter(targetScore,tierKey){
- cancelGaugeAnim();
+ var z=[[10,22.5,"#1f8a4c"],[22.5,35.5,"#FFC627"],[35.5,50,"#CF0A2C"]];
  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- var needle=$("gaugeNeedle"),numEl=$("resScoreNum");
- var zones=document.querySelectorAll(".gauge-zone");
- if(reduce||!needle||!numEl){
-  zones.forEach(function(el){el.style.opacity=(el.getAttribute("stroke")===tierOf(targetScore).col)?"1":"0.35"});
-  return;
- }
- var startScore=10,duration=900,startTime=null;
- var cx=130,cy=130,R=92;
- zones.forEach(function(el){el.style.opacity="0.55"});
- function step(ts){
-  if(!startTime)startTime=ts;
-  var p=Math.min((ts-startTime)/duration,1);
-  var eased=1-Math.pow(1-p,3);
-  var cur=startScore+(targetScore-startScore)*eased;
-  var deg=(cur-10)/40*180;
-  var pt=polar(cx,cy,R,deg);
-  needle.setAttribute("x2",pt[0].toFixed(1));
-  needle.setAttribute("y2",pt[1].toFixed(1));
-  numEl.textContent=String(Math.round(cur));
-  if(p<1){
-   gaugeAnimId=requestAnimationFrame(step);
-  }else{
-   gaugeAnimId=null;
-   numEl.textContent=String(targetScore);
-   var activeCol=tierOf(targetScore).col;
-   zones.forEach(function(el){
-    var stroke=el.getAttribute("stroke");
-    var match=(tierKey==="Moderate"&&stroke==="#FFC627")||stroke===activeCol;
-    el.style.opacity=match?"1":"0.35";
-   });
+ var activeIdx=score<=22?0:(score<=35?1:2);
+ var initScore=reduce?score:10;
+ var s=z.map(function(d,idx){
+  var op=reduce?(idx===activeIdx?"1":"0.35"):"0.35";
+  return '<path id="gaugeArc'+idx+'" class="gauge-arc" d="'+arc(cx,cy,R,ang(d[0]),ang(d[1]))+'" stroke="'+d[2]+'" stroke-width="22" fill="none" opacity="'+op+'"/>';
+ }).join("");
+ var n=polar(cx,cy,R-8,ang(initScore));
+ return '<svg class="gauge-svg" viewBox="0 0 260 150" width="100%" role="img" aria-label="Dependency gauge. Your score is '+score+' out of 50">'+s+
+  '<line id="gaugeNeedle" x1="'+cx+'" y1="'+cy+'" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="#14213a" stroke-width="4" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#14213a"/>'+
+  '<text x="22" y="146" font-size="11" fill="#5b6679" text-anchor="middle">10</text><text x="238" y="146" font-size="11" fill="#5b6679" text-anchor="middle">50</text></svg>';
+}
+function animateGauge(score){
+ cancelGaugeAnim();
+ var needle=$("gaugeNeedle"),num=$("scoreNum");
+ if(!needle||!num)return;
+ var activeIdx=score<=22?0:(score<=35?1:2);
+ function highlightZone(){
+  for(var idx=0;idx<3;idx++){
+   var seg=$("gaugeArc"+idx);
+   if(seg)seg.setAttribute("opacity",idx===activeIdx?"1":"0.35");
   }
  }
- gaugeAnimId=requestAnimationFrame(step);
+ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce){
+  var pEnd=polar(130,130,92,(score-10)/40*180);
+  needle.setAttribute("x2",pEnd[0].toFixed(1));
+  needle.setAttribute("y2",pEnd[1].toFixed(1));
+  num.textContent=String(score);
+  highlightZone();
+  return;
+ }
+ var duration=900,start=null;
+ function step(ts){
+  if(start===null)start=ts;
+  var t=Math.min((ts-start)/duration,1);
+  var ease=1-Math.pow(1-t,3);
+  var cur=10+(score-10)*ease;
+  var p=polar(130,130,92,(cur-10)/40*180);
+  needle.setAttribute("x2",p[0].toFixed(1));
+  needle.setAttribute("y2",p[1].toFixed(1));
+  num.textContent=String(Math.round(cur));
+  if(t<1){
+   gaugeRaf=requestAnimationFrame(step);
+  }else{
+   gaugeRaf=null;
+   num.textContent=String(score);
+   highlightZone();
+  }
+ }
+ gaugeRaf=requestAnimationFrame(step);
 }
 
-/* Screen 1: Welcome */
+/* ---------- Screen 1: Welcome Page (A-02 Applied) ---------- */
 function hero(){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132" role="img" aria-label="Student at laptop with AI Assistant prompt: Do you ask me right away, or do you think first?">'+
-  '<line x1="22" y1="118" x2="298" y2="118" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>'+
-  '<path d="M52 118 C52 91, 66 80, 86 80 C106 80, 120 91, 120 118" fill="#dbe5f1" stroke="#003B70" stroke-width="2.2" stroke-linejoin="round"/>'+
+  '<line x1="22" y1="118" x2="298" y2="118" stroke="#dce3ec" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M52 118 C52 91, 66 80, 86 80 C106 80, 120 91, 120 118" fill="#dce3ec" stroke="#003B70" stroke-width="2.2" stroke-linejoin="round"/>'+
   '<path d="M78 81 L86 92 L94 81" fill="none" stroke="#003B70" stroke-width="1.8" stroke-linejoin="round"/>'+
   '<circle cx="86" cy="57" r="20" fill="#ffffff" stroke="#003B70" stroke-width="2.2"/>'+
   '<path d="M66 53 C68 37, 104 37, 106 53 C98 46, 74 46, 66 53 Z" fill="#003B70"/>'+
@@ -672,15 +932,15 @@ function hero(){
   '<line x1="84" y1="57.5" x2="88" y2="57.5" stroke="#003B70" stroke-width="1.7"/>'+
   '<circle cx="78.5" cy="57.5" r="1.2" fill="#003B70"/><circle cx="93.5" cy="57.5" r="1.2" fill="#003B70"/>'+
   '<path d="M80 67 Q86 71 92 67" fill="none" stroke="#003B70" stroke-width="1.8" stroke-linecap="round"/>'+
-  '<polygon points="116,80 189,80 175,117 102,117" fill="#edf2f7" stroke="#003B70" stroke-width="2.2" stroke-linejoin="round"/>'+
+  '<polygon points="116,80 189,80 175,117 102,117" fill="#f4f6f9" stroke="#003B70" stroke-width="2.2" stroke-linejoin="round"/>'+
   '<circle cx="145" cy="99" r="5" fill="#FFC627"/>'+
   '<line x1="92" y1="118" x2="178" y2="118" stroke="#003B70" stroke-width="3" stroke-linecap="round"/>'+
   '<rect x="136" y="8" width="166" height="56" rx="10" fill="#ffffff" stroke="#003B70" stroke-width="1.8"/>'+
   '<polygon points="154,64 146,75 166,64" fill="#ffffff" stroke="#003B70" stroke-width="1.8" stroke-linejoin="round"/>'+
   '<line x1="152" y1="64" x2="167" y2="64" stroke="#ffffff" stroke-width="2.5"/>'+
-  '<text x="150" y="27" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="800" fill="#0e2240">AI Assistant:</text>'+
-  '<text x="150" y="42" font-family="system-ui,-apple-system,sans-serif" font-size="10.8" font-style="italic" fill="#1e293b">Do you ask me right away,</text>'+
-  '<text x="150" y="56" font-family="system-ui,-apple-system,sans-serif" font-size="10.8" font-style="italic" fill="#1e293b">or do you think first?</text>'+
+  '<text x="150" y="27" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="800" fill="#003B70">AI Assistant:</text>'+
+  '<text x="150" y="42" font-family="system-ui,-apple-system,sans-serif" font-size="10.8" font-style="italic" fill="#14213a">Do you ask me right away,</text>'+
+  '<text x="150" y="56" font-family="system-ui,-apple-system,sans-serif" font-size="10.8" font-style="italic" fill="#14213a">or do you think first?</text>'+
  '</svg>';
 }
 function vWelcome(){
@@ -693,17 +953,17 @@ function vWelcome(){
   '</div>'+
   '<div>'+
    '<h2 class="journey-title">Explore Your Learning Journey</h2>'+
-   '<div class="journey-grid">'+
-    '<div class="jcard">'+secIcon("q")+'<span>10 Simple Questions</span></div>'+
-    '<div class="jcard">'+secIcon("c")+'<span>Interactive Challenge</span></div>'+
-    '<div class="jcard">'+secIcon("b")+'<span>Feedback &amp; Digital Badge</span></div>'+
+   '<div class="journey-grid" role="list">'+
+    '<div class="jcard" role="listitem">'+secIcon("q")+'<span>10 Simple Questions</span></div>'+
+    '<div class="jcard" role="listitem">'+secIcon("c")+'<span>Interactive Challenge</span></div>'+
+    '<div class="jcard" role="listitem">'+secIcon("b")+'<span>Feedback &amp; Digital Badge</span></div>'+
    '</div>'+
   '</div>'+
   '<p class="welcome-foot">&bull; 3&ndash;5 mins &bull; No login &bull; No personal data collected.</p>'+
  '</div>';
 }
 
-/* Screen 2: Quiz */
+/* ---------- Screen 2: 10 Simple Questions ---------- */
 function vQuiz(){
  if(S.qi<0)S.qi=0;
  if(S.qi>=Q.length)S.qi=Q.length-1;
@@ -711,12 +971,12 @@ function vQuiz(){
  var j="";
  for(var i=0;i<Q.length;i++){
   var cl=i===S.qi?"cur":(S.miss.indexOf(i)>=0&&!S.ans[i]?"miss":(S.ans[i]?"done":""));
-  j+='<button class="'+cl+'" data-jump="'+i+'" aria-label="Go to question '+(i+1)+(S.ans[i]?', answered':'')+'">'+(i+1)+'</button>';
+  j+='<button type="button" class="'+cl+'" data-jump="'+i+'" aria-label="Go to question '+(i+1)+(S.ans[i]?', answered':'')+'">'+(i+1)+'</button>';
  }
  var o=OPTS.map(function(l,k){
-  return '<button class="opt" role="radio" aria-checked="'+(S.ans[S.qi]===k+1)+'" data-ans="'+(k+1)+'"><span class="dot"></span>'+l+'</button>';
+  return '<button type="button" class="opt" role="radio" aria-checked="'+(S.ans[S.qi]===k+1)+'" data-ans="'+(k+1)+'"><span class="dot"></span>'+l+'</button>';
  }).join("");
- var err=S.miss.length?'<div class="msg err" role="alert">Please answer question'+(S.miss.length>1?"s ":" ")+S.miss.map(function(x){return x+1}).join(", ")+' before viewing results.</div>':"";
+ var err=S.miss.length?'<div class="msg err quiz-err" role="alert">Please answer Q'+S.miss.map(function(x){return x+1}).join(", ")+' first.</div>':"";
  return '<div class="screen-flex">'+
   '<div>'+
    '<div class="meta"><span>Question '+(S.qi+1)+' of '+Q.length+'</span></div>'+
@@ -735,14 +995,15 @@ function vQuiz(){
  '</div>';
 }
 
-/* Screen 3: Results */
+/* ---------- Screen 3: Assessment Results ---------- */
 function vResults(){
  var s=total(),t=tierOf(s);
+ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  return '<div class="res-wrap">'+
   '<div class="res-focal">'+
-   '<div>'+gaugeMarkup(s,t.k)+
-    '<div class="score"><span>Your score: </span><b id="resScoreNum">'+s+'</b><span> / 50</span></div>'+
-    '<div style="text-align:center"><span class="chip" style="background:'+t.col+(t.k==="Moderate"?";color:#2a2100":"")+'">'+t.k+' AI Dependency</span></div>'+
+   '<div>'+gauge(s)+
+    '<div class="score"><span>Your score: </span><b id="scoreNum">'+(reduce?s:10)+'</b><span> / 50</span></div>'+
+    '<div style="text-align:center"><span class="chip" style="background:'+t.col+(t.k==="Moderate"?";color:#14213a":"")+'">'+t.k+' AI Dependency</span></div>'+
    '</div>'+
    '<div class="card" style="margin:0"><p style="margin:0">'+t.txt+'</p></div>'+
    '<div class="tabs"><span class="'+(t.k==="Low"?"on":"")+'">Low 10&ndash;22</span><span class="'+(t.k==="Moderate"?"on":"")+'">Moderate 23&ndash;35</span><span class="'+(t.k==="High"?"on":"")+'">High 36&ndash;50</span></div>'+
@@ -751,26 +1012,26 @@ function vResults(){
  '</div>';
 }
 
-/* Screen 4: Challenge */
+/* ---------- Screen 4: Interactive Challenge (A-01 & A-05 Applied) ---------- */
 function vChallenge(){
  if(S.ci<0)S.ci=0;
  if(S.ci>=SC.length)S.ci=SC.length-1;
  var i=S.ci,sc=SC[i],order=S.chOrder[i],p=S.pick[i],done=chDone(),pct=Math.round((i+1)/SC.length*100);
  var o=order.map(function(origIdx,slot){
   var cl="opt ch-opt"+(p>=0?" locked":"")+(p>=0&&origIdx===sc.best?" good":"")+(p>=0&&origIdx===p&&origIdx!==sc.best?" bad":"");
-  return '<button class="'+cl+'" data-pick="'+origIdx+'" '+(p>=0?'aria-disabled="true"':"")+'><span class="letter">'+"ABC"[slot]+'</span><span>'+esc(sc.o[origIdx])+'</span></button>';
+  return '<button type="button" class="'+cl+'" data-pick="'+origIdx+'" '+(p>=0?'aria-disabled="true"':"")+'><span class="letter">'+"ABC"[slot]+'</span><span>'+esc(sc.o[origIdx])+'</span></button>';
  }).join("");
  var bottomSlot="";
  if(p>=0){
   var ok=p===sc.best;
   var bestSlot=order.indexOf(sc.best);
   var bestLetter="ABC"[bestSlot];
-  bottomSlot='<div class="ch-slot"><div class="msg '+(ok?"good":"warn")+'" role="status"><b>'+(ok?"Correct action!":"Not the best first step.")+'</b> '+esc(sc.f[p])+(ok?"":' <b>Better choice ('+bestLetter+'):</b> '+esc(sc.o[sc.best]))+'</div>'+
-  (i===SC.length-1?'<div class="card ch-score-card"><span class="small mute">Challenge score: </span><strong style="color:var(--navy)">'+chScore()+' / '+SC.length+'</strong></div>':"")+'</div>';
+  var finalBadge=i===SC.length-1?'<div><span class="ch-inline-score">Challenge Complete: '+chScore()+' / '+SC.length+'</span></div>':"";
+  bottomSlot='<div class="ch-slot"><div class="msg '+(ok?"good":"warn")+'" role="status"><b>'+(ok?"Correct action!":"Not the best first step.")+'</b> '+esc(sc.f[p])+(ok?"":'<br><b>Better choice ('+bestLetter+'):</b> '+esc(sc.o[sc.best]))+'<br><b>Tip:</b> '+esc(sc.tip.replace(/^Tip:\s*/i,""))+finalBadge+'</div></div>';
  }else{
-  bottomSlot='<div class="ch-slot"><div class="ch-note">Choose the best first step above. Your first answer is locked once chosen.</div></div>';
+  bottomSlot='<p class="ch-note">Choose the best first step. Your first answer is locked.</p>';
  }
- return '<div class="screen-flex">'+
+ return '<div class="screen-flex ch-flex">'+
   '<div>'+
    '<div class="meta"><span>Scenario '+(i+1)+' of '+SC.length+'</span><span class="chip" style="background:var(--navy);padding:3px 10px;font-size:12px">'+chScore()+' / '+done+' Correct</span></div>'+
    '<div class="prog-row"><div class="prog"><i style="width:'+pct+'%"></i></div><span class="pct">'+pct+'%</span></div>'+
@@ -784,14 +1045,14 @@ function vChallenge(){
  '</div>';
 }
 
-/* Screen 5: Personal Feedback */
+/* ---------- Screen 5: Personal Feedback (Natural Scrollable) ---------- */
 function vFeedback(){
  var f=feedback(),s=total(),t=tierOf(s);
  return '<div class="fb-wrap">'+
   '<p class="fb-summary">Based on your 10-question quiz (<b>'+s+'/50, '+t.k+'</b>) and challenge (<b>'+chScore()+'/5</b>).</p>'+
   '<div class="fb-grid">'+
    '<div class="card fb-card" style="border-left:4px solid var(--ok)"><h2 style="color:var(--ok)">Strengths</h2><p>&#10003; '+esc(f.strength)+(f.chStrength?" "+esc(f.chStrength):"")+'</p></div>'+
-   '<div class="card fb-card" style="border-left:4px solid #e0a200"><h2 style="color:var(--warn)">Improvement Areas</h2><p>&#9650; '+esc(f.improve)+(f.chImprove?" "+esc(f.chImprove):"")+'</p></div>'+
+   '<div class="card fb-card" style="border-left:4px solid var(--yel)"><h2 style="color:var(--warn)">Improvement Areas</h2><p>&#9650; '+esc(f.improve)+(f.chImprove?" "+esc(f.chImprove):"")+'</p></div>'+
    '<div class="card fb-card" style="border-left:4px solid var(--navy)"><h2>Practical Recommendations</h2><ul class="clean">'+f.recs.map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+'</ul></div>'+
   '</div>'+
   '<h2 class="sec-sub">Heavy User vs. Dependent User</h2>'+
@@ -804,7 +1065,7 @@ function vFeedback(){
  '</div>';
 }
 
-/* Screen 6: Tips & Optional Digital Badge */
+/* ---------- Screen 6: Tips & Collapsible Optional Digital Badge (Natural Scrollable) ---------- */
 function vTips(){
  var openAttr=(S.badgeOpen||S.name||S.matric)?" open":"";
  return '<div class="tips-layout">'+
@@ -817,30 +1078,30 @@ function vTips(){
      '<div><label class="f" for="nm">Student name</label><input type="text" id="nm" maxlength="40" autocomplete="off" value="'+esc(S.name)+'" placeholder="e.g. Ali bin Abu"></div>'+
      '<div><label class="f" for="mt">Matric No.</label><input type="text" id="mt" maxlength="15" autocomplete="off" value="'+esc(S.matric)+'" placeholder="e.g. 05DIT26F1234"></div>'+
     '</div>'+
-    '<div class="row" style="margin-top:10px"><button class="btn" id="mk">Generate badge</button></div>'+
+    '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="mk">Generate badge</button></div>'+
     '<div id="badgebox"></div>'+
    '</div>'+
   '</details>'+
-  '<div class="summary-bar"><button class="btn ghost" id="cp" style="width:100%">Copy Reflection Summary</button><div id="cpmsg" role="status"></div></div>'+
+  '<div class="summary-bar"><button type="button" class="btn ghost" id="cp" style="width:100%">Copy Reflection Summary</button><div id="cpmsg" role="status"></div></div>'+
  '</div>';
 }
 
-/* Badge + Summary */
+/* ---------- Digital Reflection Badge & Summary ---------- */
 function today(){var d=new Date();return d.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getFullYear()}
 function wrap(ctx,text,maxW){var w=text.split(/\s+/),lines=[],cur="";w.forEach(function(x){var t=cur?cur+" "+x:x;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=x}else cur=t});if(cur)lines.push(cur);return lines.slice(0,2)}
 function makeBadge(){
  var s=total(),t=tierOf(s),c=document.createElement("canvas");c.width=900;c.height=1200;var x=c.getContext("2d");
  x.fillStyle="#003B70";x.fillRect(0,0,900,1200);
- x.fillStyle="#fff";x.fillRect(40,40,820,1120);
+ x.fillStyle="#ffffff";x.fillRect(40,40,820,1120);
  x.fillStyle="#FFC627";x.fillRect(40,40,820,16);
  x.textAlign="center";x.fillStyle="#003B70";x.font="bold 54px system-ui,Arial";x.fillText("AI Dependency Check",450,150);
  x.fillStyle="#5b6679";x.font="30px system-ui,Arial";x.fillText("Think First. Use AI Wisely.",450,196);
  x.beginPath();x.arc(450,370,120,0,7);x.fillStyle="#FFC627";x.fill();x.beginPath();x.arc(450,370,96,0,7);x.fillStyle="#003B70";x.fill();
- x.fillStyle="#fff";x.font="bold 84px system-ui,Arial";x.fillText(String(s),450,392);x.font="26px system-ui,Arial";x.fillText("out of 50",450,430);
+ x.fillStyle="#ffffff";x.font="bold 84px system-ui,Arial";x.fillText(String(s),450,392);x.font="26px system-ui,Arial";x.fillText("out of 50",450,430);
  x.fillStyle="#003B70";x.font="bold 52px system-ui,Arial";x.fillText(t.name,450,560);
- x.fillStyle=(t.k==="Moderate"?"#9a6a00":t.col);x.font="bold 30px system-ui,Arial";x.fillText(t.k+" AI Dependency",450,608);
+ x.fillStyle=(t.k==="Moderate"?"#8a5a00":t.col);x.font="bold 30px system-ui,Arial";x.fillText(t.k+" AI Dependency",450,608);
  x.fillStyle="#14213a";x.font="32px system-ui,Arial";x.fillText("Challenge score: "+chScore()+" / 5",450,680);
- x.fillStyle="#e3e8ef";x.fillRect(150,730,600,3);
+ x.fillStyle="#dce3ec";x.fillRect(150,730,600,3);
  x.fillStyle="#14213a";x.font="bold 46px system-ui,Arial";
  var nm=(S.name||"Student").trim(),lines=wrap(x,nm,760),y=810;lines.forEach(function(l){x.fillText(l,450,y);y+=58});
  x.fillStyle="#5b6679";x.font="32px system-ui,Arial";x.fillText(S.matric.trim()?("Matric No. "+S.matric.trim()):"",450,y+10);
@@ -849,13 +1110,18 @@ function makeBadge(){
  return c;
 }
 function showBadge(){
- S.name=$("nm").value.trim();S.matric=$("mt").value.trim();
+ var nmEl=$("nm"),mtEl=$("mt");
+ if(nmEl)S.name=nmEl.value.trim();
+ if(mtEl)S.matric=mtEl.value.trim();
  S.badgeOpen=true;
  var acc=$("badgeAcc");if(acc)acc.open=true;
  var c=makeBadge(),url=c.toDataURL("image/png");
- $("badgebox").innerHTML='<img class="badgeimg" alt="Your digital badge" src="'+url+'"><div class="row"><button class="btn yel" id="dl">Download PNG</button></div><div class="small mute" id="dlmsg" style="margin-top:4px;text-align:center">If download does not start, press and hold (or right-click) to save.</div>';
- $("dl").onclick=function(){try{var a=document.createElement("a");a.href=url;a.download="AI-Dependency-Badge.png";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
- try{$("badgebox").scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
+ var box=$("badgebox");
+ if(box){
+  box.innerHTML='<img class="badgeimg" alt="Your digital badge" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download PNG</button></div><div class="small mute" id="dlmsg" style="margin-top:4px;text-align:center">If download does not start, press and hold (or right-click) to save.</div>';
+  $("dl").onclick=function(){try{var a=document.createElement("a");a.href=url;a.download="AI-Dependency-Badge.png";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+  try{box.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
+ }
 }
 function summary(){
  var s=total(),t=tierOf(s),f=feedback();
@@ -866,40 +1132,44 @@ function copySummary(){
  var txt=summary(),m=$("cpmsg");
  function ok(){m.innerHTML='<div class="msg good">Copied! You can paste your summary anywhere.</div>'}
  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand("copy")}catch(e){}ta.remove();
-  if(r)ok();else m.innerHTML='<div class="msg warn">Copy is blocked here. Select and copy this text:<br><br><textarea readonly rows="7" style="width:100%;font:inherit;padding:8px" onfocus="this.select()">'+esc(txt)+'</textarea></div>'}
+  if(r)ok();else m.innerHTML='<div class="msg warn">Copy blocked. Select and copy:<br><textarea readonly rows="3" style="width:100%;font:inherit;padding:6px;margin-top:4px" onfocus="this.select()">'+esc(txt)+'</textarea></div>'}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb);setTimeout(function(){if(!m.innerHTML)fb()},1200)}else fb()}catch(e){fb()}
 }
 
-/* Render + Navigation */
+/* ---------- Render & Navigation (P0 Fixes + A-06 Focus Management) ---------- */
 function bar(){
  var b="",sc=S.screen;
- function B(id,l,c){return '<button class="btn '+(c||"")+'" id="'+id+'">'+l+'</button>'}
+ function B(id,l,c){return '<button type="button" class="btn '+(c||"")+'" id="'+id+'">'+l+'</button>'}
  if(sc==="welcome")b=B("go","Start Assessment");
  else if(sc==="quiz")b=B("back","Back","ghost")+B("next",S.qi===9?"View My Results":"Next");
  else if(sc==="results")b=B("back","Back","ghost")+B("go","Start Interactive Challenge");
- else if(sc==="challenge")b=B("back","Back","ghost")+'<button class="btn" id="next" '+(S.pick[S.ci]<0?"disabled":"")+'>'+(S.ci===4?"View Personal Feedback":"Next scenario")+'</button>';
+ else if(sc==="challenge")b=B("back","Back","ghost")+'<button type="button" class="btn" id="next" '+(S.pick[S.ci]<0?"disabled":"")+'>'+(S.ci===4?"View Personal Feedback":"Next scenario")+'</button>';
  else if(sc==="feedback")b=B("back","Back","ghost")+B("go","See Responsible AI Tips");
  else b=B("back","Back","ghost")+B("restart","Restart Assessment","yel");
  $("bar").innerHTML=b;
 }
 function render(keepScroll){
  cancelGaugeAnim();
- var shell=$("shell");
- if(shell){
-  if(S.screen==="quiz"||S.screen==="challenge")shell.classList.add("is-fixed");
-  else shell.classList.remove("is-fixed");
- }
+ var isFixed=(S.screen==="quiz"||S.screen==="challenge");
+ document.documentElement.classList.toggle("is-fixed",isFixed);
+ document.body.classList.toggle("is-fixed",isFixed);
+ $("shell").classList.toggle("is-fixed",isFixed);
  renderSectionHeader();
  var v={welcome:vWelcome,quiz:vQuiz,results:vResults,challenge:vChallenge,feedback:vFeedback,tips:vTips}[S.screen]();
- $("main").innerHTML=v;bar();
- if(S.screen==="results"){
-  var resScore=total();
-  animateResultsMeter(resScore,tierOf(resScore).k);
+ $("main").innerHTML=v;
+ bar();
+ if(S.screen==="results"){animateGauge(total())}
+ if(!keepScroll){
+  if(!isFixed){try{window.scrollTo(0,0)}catch(e){}}
+  try{$("main").focus({preventScroll:true})}catch(e){}
  }
- if(!keepScroll){try{window.scrollTo(0,0)}catch(e){}}
- try{$("main").focus({preventScroll:true})}catch(e){}
 }
-function go(s){clearAdvanceTimer();S.screen=s;render()}
+function go(s){
+ clearAdvanceTimer();
+ cancelGaugeAnim();
+ S.screen=s;
+ render();
+}
 function submitQuiz(){
  clearAdvanceTimer();
  S.miss=[];for(var i=0;i<Q.length;i++)if(!S.ans[i])S.miss.push(i);
@@ -908,9 +1178,13 @@ function submitQuiz(){
 }
 function onBar(id){
  clearAdvanceTimer();
+ cancelGaugeAnim();
  var sc=S.screen;
  if(id==="go"){
-  if(sc==="results"){S.ci=0;if(chDone()===0){S.chOrder=buildChallengeOrder()}}
+  if(sc==="results"){
+   S.ci=0;
+   if(chDone()===0){S.chOrder=buildChallengeOrder()}
+  }
   go({welcome:"quiz",results:"challenge",feedback:"tips"}[sc]);
   return;
  }
@@ -934,20 +1208,25 @@ function onBar(id){
    if(!S.ans[S.qi]){S.miss=S.miss.indexOf(S.qi)<0?S.miss.concat([S.qi]):S.miss;render(true);return}
    S.qi++;render();return;
   }
-  if(sc==="challenge"){if(S.ci>=SC.length-1)go("feedback");else{S.ci++;render()}}
+  if(sc==="challenge"){
+   if(S.ci>=SC.length-1)go("feedback");else{S.ci++;render()}
+  }
  }
 }
 
+/* ---------- Delegated Event Listeners ---------- */
 document.addEventListener("input",function(e){
  var t=e.target;if(!t)return;
  if(t.id==="nm"){S.name=t.value}
  else if(t.id==="mt"){S.matric=t.value}
 });
+
 document.addEventListener("toggle",function(e){
  if(e.target&&e.target.id==="badgeAcc"){S.badgeOpen=!!e.target.open}
 },true);
+
 document.addEventListener("click",function(e){
- var t=e.target.closest("button,summary");if(!t)return;
+ var t=e.target.closest("button");if(!t)return;
  if(t.id==="mk"){showBadge();return}
  if(t.id==="cp"){copySummary();return}
  if(t.closest("#bar")&&t.id){onBar(t.id);return}
@@ -960,7 +1239,9 @@ document.addEventListener("click",function(e){
   if(currentQi<Q.length-1){
    advanceTimer=setTimeout(function(){
     advanceTimer=null;
-    if(S.screen==="quiz"&&S.qi===currentQi&&S.qi<Q.length-1&&S.ans[S.qi]){S.qi++;render()}
+    if(S.screen==="quiz"&&S.qi===currentQi&&S.qi<Q.length-1&&S.ans[S.qi]){
+     S.qi++;render();
+    }
    },220);
   }
   return;
