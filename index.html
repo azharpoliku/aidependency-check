@@ -606,10 +606,13 @@ input[type=text]{
 .badgeimg{
   display:block;
   width:100%;
-  max-width:210px;
-  margin:10px auto 8px;
-  border-radius:10px;
+  max-width:340px;
+  aspect-ratio:1 / 1;
+  object-fit:contain;
+  margin:12px auto 10px;
+  border-radius:12px;
   border:1px solid var(--line);
+  background:#fff;
 }
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row .btn{min-width:120px;min-height:42px;padding:10px 12px;font-size:13.5px}
@@ -1071,14 +1074,14 @@ function vTips(){
  return '<div class="tips-layout">'+
   '<div class="card tips-card"><h2>5 Quick Habits for IT Tasks</h2><ul class="tips">'+TIPS.map(function(t,i){return '<li><span class="n">'+(i+1)+'</span><div><b>'+t[0]+'</b><div class="mute small">'+t[1]+'</div></div></li>'}).join("")+'</ul></div>'+
   '<details class="badge-acc" id="badgeAcc"'+openAttr+'>'+
-   '<summary><span>Digital Reflection Badge</span><span class="badge-acc-meta">Optional <span class="badge-acc-chev" aria-hidden="true">&#9662;</span></span></summary>'+
+   '<summary><span>Digital Achievement Badge</span><span class="badge-acc-meta">Optional <span class="badge-acc-chev" aria-hidden="true">&#9662;</span></span></summary>'+
    '<div class="badge-acc-body">'+
-    '<p class="small mute" style="margin:0">Made in your browser only &mdash; nothing is stored or sent.</p>'+
+    '<p class="small mute" style="margin:0">Create a personalised 1:1 achievement badge. Generated in your browser only. Nothing is stored or sent.</p>'+
     '<div class="field-row">'+
      '<div><label class="f" for="nm">Student name</label><input type="text" id="nm" maxlength="40" autocomplete="off" value="'+esc(S.name)+'" placeholder="e.g. Ali bin Abu"></div>'+
      '<div><label class="f" for="mt">Matric No.</label><input type="text" id="mt" maxlength="15" autocomplete="off" value="'+esc(S.matric)+'" placeholder="e.g. 05DIT26F1234"></div>'+
     '</div>'+
-    '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="mk">Generate badge</button></div>'+
+    '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="mk">Generate Digital Badge</button></div>'+
     '<div id="badgebox"></div>'+
    '</div>'+
   '</details>'+
@@ -1086,27 +1089,114 @@ function vTips(){
  '</div>';
 }
 
-/* ---------- Digital Reflection Badge & Summary ---------- */
-function today(){var d=new Date();return d.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getFullYear()}
-function wrap(ctx,text,maxW){var w=text.split(/\s+/),lines=[],cur="";w.forEach(function(x){var t=cur?cur+" "+x:x;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=x}else cur=t});if(cur)lines.push(cur);return lines.slice(0,2)}
+/* ---------- Digital Achievement Badge & Summary ---------- */
+function today(){
+ var d=new Date();
+ return d.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getFullYear();
+}
+function fitText(ctx,text,maxWidth,startSize,minSize,weight,family){
+ var size=startSize;
+ do{
+  ctx.font=weight+" "+size+"px "+family;
+  if(ctx.measureText(text).width<=maxWidth||size<=minSize)break;
+  size-=2;
+ }while(size>minSize);
+ return size;
+}
+function roundedRect(ctx,x,y,w,h,r){
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);
+ ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);
+ ctx.arcTo(x,y,x+w,y,r);
+ ctx.closePath();
+}
 function makeBadge(){
- var s=total(),t=tierOf(s),c=document.createElement("canvas");c.width=900;c.height=1200;var x=c.getContext("2d");
- x.fillStyle="#003B70";x.fillRect(0,0,900,1200);
- x.fillStyle="#ffffff";x.fillRect(40,40,820,1120);
- x.fillStyle="#FFC627";x.fillRect(40,40,820,16);
- x.textAlign="center";x.fillStyle="#003B70";x.font="bold 54px system-ui,Arial";x.fillText("AI Dependency Check",450,150);
- x.fillStyle="#5b6679";x.font="30px system-ui,Arial";x.fillText("Think First. Use AI Wisely.",450,196);
- x.beginPath();x.arc(450,370,120,0,7);x.fillStyle="#FFC627";x.fill();x.beginPath();x.arc(450,370,96,0,7);x.fillStyle="#003B70";x.fill();
- x.fillStyle="#ffffff";x.font="bold 84px system-ui,Arial";x.fillText(String(s),450,392);x.font="26px system-ui,Arial";x.fillText("out of 50",450,430);
- x.fillStyle="#003B70";x.font="bold 52px system-ui,Arial";x.fillText(t.name,450,560);
- x.fillStyle=(t.k==="Moderate"?"#8a5a00":t.col);x.font="bold 30px system-ui,Arial";x.fillText(t.k+" AI Dependency",450,608);
- x.fillStyle="#14213a";x.font="32px system-ui,Arial";x.fillText("Challenge score: "+chScore()+" / 5",450,680);
- x.fillStyle="#dce3ec";x.fillRect(150,730,600,3);
- x.fillStyle="#14213a";x.font="bold 46px system-ui,Arial";
- var nm=(S.name||"Student").trim(),lines=wrap(x,nm,760),y=810;lines.forEach(function(l){x.fillText(l,450,y);y+=58});
- x.fillStyle="#5b6679";x.font="32px system-ui,Arial";x.fillText(S.matric.trim()?("Matric No. "+S.matric.trim()):"",450,y+10);
- x.fillText("Completed "+today(),450,y+64);
- x.fillStyle="#003B70";x.font="bold 28px system-ui,Arial";x.fillText("Educational self-check only",450,1100);
+ var s=total(),t=tierOf(s),c=document.createElement("canvas");
+ c.width=1200;c.height=1200;
+ var x=c.getContext("2d");
+ var cx=600,cy=560;
+
+ // White square canvas and layered circular medal.
+ x.fillStyle="#ffffff";x.fillRect(0,0,1200,1200);
+
+ var gold=x.createLinearGradient(150,150,1050,1000);
+ gold.addColorStop(0,"#b96a08");
+ gold.addColorStop(.28,"#f4b51b");
+ gold.addColorStop(.58,"#ffd34d");
+ gold.addColorStop(.82,"#d8870c");
+ gold.addColorStop(1,"#a95005");
+ x.beginPath();x.arc(cx,cy,492,0,Math.PI*2);x.fillStyle=gold;x.fill();
+
+ x.beginPath();x.arc(cx,cy,458,0,Math.PI*2);
+ x.fillStyle="#ffffff";x.fill();
+ x.lineWidth=10;x.strokeStyle="#003B70";x.stroke();
+
+ x.beginPath();x.arc(cx,cy,438,0,Math.PI*2);
+ x.lineWidth=3;x.strokeStyle="#e8edf2";x.stroke();
+
+ // Three stars at the top.
+ x.textAlign="center";x.textBaseline="middle";
+ x.fillStyle="#c98212";x.font="bold 48px Arial, sans-serif";
+ [-105,0,105].forEach(function(dx){x.fillText("★",cx+dx,cy-315)});
+
+ // Product title and tagline.
+ x.fillStyle="#003B70";
+ x.font="bold 66px Arial, sans-serif";
+ x.fillText("AI Dependency Check",cx,cy-205);
+ x.fillStyle="#687386";
+ x.font="600 34px Arial, sans-serif";
+ x.fillText("Think First. Use AI Wisely.",cx,cy-145);
+
+ // Divider.
+ x.strokeStyle="#dce3ec";x.lineWidth=3;
+ x.beginPath();x.moveTo(355,cy-92);x.lineTo(845,cy-92);x.stroke();
+
+ // Student name and matric number.
+ var nm=(S.name||"STUDENT").trim().toUpperCase();
+ fitText(x,nm,790,58,34,"bold","Arial, sans-serif");
+ x.fillStyle="#172033";x.textAlign="center";
+ x.fillText(nm,cx,cy-15);
+
+ var matric=(S.matric||"").trim();
+ if(matric){
+  fitText(x,matric,700,34,23,"bold","Arial, sans-serif");
+  x.fillStyle="#5b6679";x.fillText(matric,cx,cy+48);
+ }
+
+ // Achievement title.
+ var pillY=cy+112;
+ roundedRect(x,340,pillY-34,520,78,39);
+ x.fillStyle="#003B70";x.fill();
+ x.fillStyle="#ffffff";
+ fitText(x,t.name,470,34,23,"bold","Arial, sans-serif");
+ x.fillText(t.name,cx,pillY+5);
+
+ // Assessment scores.
+ x.fillStyle="#394456";x.font="bold 30px Arial, sans-serif";
+ x.fillText("Quiz: "+s+"/50   •   Challenge: "+chScore()+"/5",cx,cy+245);
+
+ // Ribbon across the lower part of the medal.
+ var ry=cy+335;
+ x.fillStyle="#a94f08";
+ x.beginPath();
+ x.moveTo(175,ry-4);x.lineTo(1025,ry-4);x.lineTo(1080,ry+72);
+ x.lineTo(1025,ry+72);x.lineTo(1050,ry+145);x.lineTo(150,ry+145);
+ x.lineTo(175,ry+72);x.lineTo(120,ry+72);x.closePath();x.fill();
+
+ var ribbon=x.createLinearGradient(0,ry,0,ry+150);
+ ribbon.addColorStop(0,"#ffd13c");ribbon.addColorStop(1,"#f5b91d");
+ x.fillStyle=ribbon;
+ x.fillRect(185,ry,830,142);
+ x.strokeStyle="#8f4608";x.lineWidth=5;x.strokeRect(185,ry,830,142);
+
+ x.fillStyle="#172033";x.textAlign="center";
+ x.font="bold 43px Arial, sans-serif";
+ x.fillText("CHALLENGE COMPLETED",600,ry+59);
+ x.font="bold 28px Arial, sans-serif";
+ x.fillText(today(),600,ry+108);
+
  return c;
 }
 function showBadge(){
@@ -1118,8 +1208,15 @@ function showBadge(){
  var c=makeBadge(),url=c.toDataURL("image/png");
  var box=$("badgebox");
  if(box){
-  box.innerHTML='<img class="badgeimg" alt="Your digital badge" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download PNG</button></div><div class="small mute" id="dlmsg" style="margin-top:4px;text-align:center">If download does not start, press and hold (or right-click) to save.</div>';
-  $("dl").onclick=function(){try{var a=document.createElement("a");a.href=url;a.download="AI-Dependency-Badge.png";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+  box.innerHTML='<img class="badgeimg" alt="Personalised AI Dependency Check achievement badge" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download Badge (PNG)</button></div><div class="small mute" id="dlmsg" style="margin-top:6px;text-align:center">Square 1200 × 1200 PNG. Your details remain in this browser session only.</div>';
+  $("dl").onclick=function(){
+   try{
+    var a=document.createElement("a");
+    a.href=url;
+    a.download="AI-Dependency-Achievement-Badge.png";
+    document.body.appendChild(a);a.click();a.remove();
+   }catch(e){}
+  };
   try{box.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
  }
 }
