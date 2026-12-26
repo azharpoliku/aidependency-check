@@ -29,20 +29,20 @@
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
+/* Default Natural Scrollable Layout (Screens 1, 3, 5, 6) */
 html,body{
   margin:0;
   min-height:100%;
   overflow-x:hidden;
-  background:var(--surf);
+  background:#eef1f5;
   color:var(--ink);
-  font:15px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* Mobile App Shell — Centered 480px, Google Sites Embed & Mobile Safe */
 #shell{
   width:100%;
   max-width:480px;
@@ -68,7 +68,7 @@ header.top{
   z-index:10;
 }
 .mhead{
-  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
   text-align:center;
   border-bottom:1px solid var(--line);
   background:var(--bg);
@@ -77,14 +77,14 @@ header.top{
   font-weight:800;
   color:var(--navy);
   font-size:22px;
-  line-height:1.2;
+  line-height:1.18;
   letter-spacing:-0.2px;
 }
 .mhead .tag{
   font-size:13px;
   font-weight:500;
   color:var(--ink);
-  margin-top:4px;
+  margin-top:3px;
 }
 .sechead{
   position:relative;
@@ -93,8 +93,8 @@ header.top{
   justify-content:center;
   background:var(--sec);
   border-bottom:1px solid var(--sec-line);
-  min-height:48px;
-  padding:8px 52px;
+  min-height:46px;
+  padding:8px 48px;
 }
 .sechead[hidden]{display:none}
 .sechead-ico{
@@ -102,14 +102,14 @@ header.top{
   left:16px;
   top:50%;
   transform:translateY(-50%);
-  width:26px;
-  height:26px;
+  width:24px;
+  height:24px;
   display:flex;
   align-items:center;
   justify-content:center;
   color:var(--navy);
 }
-.sechead-ico svg{display:block;width:26px;height:26px}
+.sechead-ico svg{display:block;width:24px;height:24px}
 .sechead-title{
   font-size:16px;
   font-weight:800;
@@ -118,17 +118,17 @@ header.top{
   text-align:center;
 }
 
-/* Main Content Area — Natural wrap so buttons are never pushed off-screen in iframes */
+/* Main Content Area (Natural Scrollable Default) */
 main{
   flex:0 0 auto;
-  padding:16px 16px 12px;
+  padding:14px 16px 16px;
   display:flex;
   flex-direction:column;
 }
 main:focus{outline:none}
 h1{font-size:20px;line-height:1.25;margin:0 0 8px;color:var(--navy)}
-h2{font-size:15px;margin:0 0 8px;color:var(--navy)}
-p{margin:0 0 12px}
+h2{font-size:15px;margin:0 0 6px;color:var(--navy)}
+p{margin:0 0 10px}
 .mute{color:var(--mute)}
 .small{font-size:12.5px}
 
@@ -136,31 +136,62 @@ p{margin:0 0 12px}
 .bar{
   position:sticky;
   bottom:0;
+  margin-top:auto;
   background:var(--bg);
   border-top:1px solid var(--line);
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
   display:flex;
-  gap:12px;
+  gap:10px;
   z-index:10;
 }
+
+/* ==========================================================================
+   FIXED NON-SCROLLABLE LAYOUT (ONLY Screen 2: quiz & Screen 4: challenge)
+   ========================================================================== */
+html.is-fixed,body.is-fixed{
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+}
+#shell.is-fixed{
+  height:100vh;
+  height:100dvh;
+  max-height:100dvh;
+  overflow:hidden;
+}
+#shell.is-fixed header.top,
+#shell.is-fixed .bar{
+  flex:0 0 auto;
+  position:static;
+  margin-top:0;
+}
+#shell.is-fixed main{
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+  padding:10px 16px 8px;
+  display:flex;
+  flex-direction:column;
+}
+
 button{font:inherit;cursor:pointer}
 .btn{
   flex:1;
   border:0;
   border-radius:10px;
-  padding:12px 16px;
+  padding:12px 14px;
   font-weight:700;
   font-size:14.5px;
   background:var(--navy);
   color:var(--bg);
-  min-height:48px;
+  min-height:46px;
 }
 .btn.ghost{
   background:var(--bg);
   color:var(--navy);
   border:1.5px solid var(--navy);
   flex:0 0 auto;
-  min-width:92px;
+  min-width:90px;
 }
 .btn.yel{background:var(--yel);color:var(--ink)}
 .btn:disabled{opacity:0.45;cursor:not-allowed}
@@ -173,32 +204,32 @@ button{font:inherit;cursor:pointer}
 .card{
   border:1px solid var(--line);
   border-radius:12px;
-  padding:12px 16px;
+  padding:12px 14px;
   background:var(--bg);
-  margin-bottom:12px;
+  margin-bottom:0;
 }
 .msg{
-  font-size:13.5px;
+  font-size:clamp(12px,3.2vw,13px);
   border-radius:10px;
-  padding:12px;
-  margin:8px 0 0;
-  line-height:1.42;
+  padding:9px 12px;
+  margin:0;
+  line-height:1.38;
 }
 .msg.err{background:var(--errbg);color:var(--red)}
 .msg.good{background:var(--okbg);color:var(--ok)}
 .msg.warn{background:var(--warnbg);color:var(--warn)}
 
-/* Screen 1: Welcome Page (A-02: Clean Heading & Non-Button Info Strip) */
+/* Screen 1: Welcome Page (Natural Scrollable) */
 .welcome-wrap{
   display:flex;
   flex-direction:column;
-  gap:16px;
+  gap:14px;
 }
 .hero-box{
   background:var(--surf);
   border:1px solid var(--line);
   border-radius:12px;
-  padding:12px;
+  padding:10px 12px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -208,7 +239,7 @@ button{font:inherit;cursor:pointer}
   font-size:16px;
   font-weight:800;
   color:var(--navy);
-  margin:0 0 8px;
+  margin:0 0 6px;
 }
 .wf-line{
   text-align:center;
@@ -218,11 +249,11 @@ button{font:inherit;cursor:pointer}
   color:var(--red);
   margin:0 0 8px;
 }
-.wf-line .arr{color:var(--navy);margin:0 4px}
+.wf-line .arr{color:var(--navy);margin:0 3px}
 .intro-quote{
   font-size:13.5px;
   font-style:italic;
-  line-height:1.45;
+  line-height:1.42;
   color:var(--ink);
   margin:0;
 }
@@ -241,7 +272,7 @@ button{font:inherit;cursor:pointer}
   background:#f1f5f9;
   border:1px solid #dce3ec;
   border-radius:10px;
-  padding:12px 8px;
+  padding:10px 6px;
   min-height:84px;
   display:flex;
   flex-direction:column;
@@ -257,8 +288,8 @@ button{font:inherit;cursor:pointer}
   background:#e8f0fa;
   box-shadow:0 4px 10px rgba(0,59,112,0.10);
 }
-.jcard svg{display:block;width:24px;height:24px;color:var(--navy)}
-.jcard span{font-size:12px;font-weight:700;color:var(--navy);line-height:1.25}
+.jcard svg{display:block;width:23px;height:23px;color:var(--navy)}
+.jcard span{font-size:11.5px;font-weight:700;color:var(--navy);line-height:1.25}
 .welcome-foot{
   text-align:center;
   font-size:12px;
@@ -266,41 +297,57 @@ button{font:inherit;cursor:pointer}
   margin:0;
 }
 
-/* Screen 2: 10 Simple Questions */
+/* Screen 2: 10 Simple Questions (Fixed Non-Scrollable) */
 .screen-flex{
+  flex:1;
+  min-height:0;
   display:flex;
   flex-direction:column;
-  gap:12px;
+  justify-content:space-between;
+  gap:6px;
+}
+.screen-flex.ch-flex{
+  justify-content:flex-start;
+  gap:8px;
 }
 .quiz-mid{
+  flex:1 1 auto;
+  min-height:0;
   display:flex;
   flex-direction:column;
+  justify-content:center;
 }
-.prog-row{display:flex;align-items:center;gap:12px;margin:4px 0}
+.prog-row{display:flex;align-items:center;gap:10px;margin:3px 0}
 .prog{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--navy);border-radius:4px;transition:width .25s}
-.pct{font-size:13px;font-weight:800;color:var(--navy);min-width:36px;text-align:right}
-.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;color:var(--navy)}
-.part-line{font-size:13px;color:var(--mute);margin:4px 0 0}
-.q{font-size:16px;font-weight:500;line-height:1.4;margin:0 0 12px;color:var(--ink)}
+.pct{font-size:12.5px;font-weight:800;color:var(--navy);min-width:34px;text-align:right}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:800;color:var(--navy)}
+.part-line{font-size:12.5px;color:var(--mute);margin:2px 0 0}
+.q{
+  font-size:clamp(14px,3.9vw,16px);
+  font-weight:500;
+  line-height:1.35;
+  margin:0 0 clamp(8px,1.4vh,12px);
+  color:var(--ink);
+}
 .q b{font-weight:800;color:var(--navy)}
-.opts{display:grid;gap:8px}
+.opts{display:grid;gap:clamp(6px,1vh,8px)}
 .opt{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
   width:100%;
   text-align:left;
   border:1.5px solid var(--line);
   background:var(--bg);
   border-radius:10px;
-  padding:12px 16px;
-  min-height:48px;
+  padding:clamp(7px,1.2vh,10px) 14px;
+  min-height:clamp(38px,5.6vh,46px);
   color:var(--ink);
-  font-size:14.5px;
-  line-height:1.35;
+  font-size:clamp(13.5px,3.6vw,14.5px);
+  line-height:1.28;
 }
-.opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);flex:none;position:relative}
+.opt .dot{width:17px;height:17px;border-radius:50%;border:2px solid var(--mute);flex:none;position:relative}
 .opt[aria-checked=true]{border-color:var(--navy);background:var(--surf);font-weight:700}
 .opt[aria-checked=true] .dot{border-color:var(--navy)}
 .opt[aria-checked=true] .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--navy)}
@@ -310,62 +357,77 @@ button{font:inherit;cursor:pointer}
 .opt.good .letter{background:var(--ok);color:var(--bg)}
 .opt.bad .letter{background:var(--yel);color:var(--ink)}
 .letter{
-  width:28px;height:28px;border-radius:8px;background:var(--surf);
-  display:grid;place-items:center;font-weight:800;color:var(--navy);flex:none;font-size:13.5px;
+  width:26px;height:26px;border-radius:7px;background:var(--surf);
+  display:grid;place-items:center;font-weight:800;color:var(--navy);flex:none;font-size:13px;
 }
-
-/* A-06: Accessible 1-10 Question Jumper (10x1 >= 381px, 5x2 <= 380px) */
-.quiz-foot{padding-top:4px}
+.quiz-err{
+  margin-top:6px;
+  padding:6px 10px;
+  font-size:12px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.quiz-foot{padding-top:2px;flex:0 0 auto}
 .jump{
   display:grid;
   grid-template-columns:repeat(10,1fr);
   gap:4px;
-  margin:0 0 8px;
+  margin:0 0 4px;
 }
 .jump button{
   border:1.5px solid var(--line);
   background:var(--bg);
-  border-radius:8px;
-  font-size:12px;
+  border-radius:7px;
+  font-size:11.5px;
   font-weight:700;
   color:var(--mute);
   padding:0;
-  min-height:36px;
+  min-height:32px;
+  height:32px;
 }
 .jump button.done{background:var(--surf);border-color:var(--navy);color:var(--navy)}
 .jump button.cur{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .jump button.miss{border-color:var(--red);color:var(--red);background:var(--errbg)}
 
-/* Screen 3: Assessment Results */
+/* Screen 3: Assessment Results (Natural Scrollable) */
 .res-wrap{
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:14px;
 }
 .res-focal{
   display:flex;
   flex-direction:column;
   gap:12px;
 }
+.gauge-svg{max-width:265px;display:block;margin:0 auto}
 .gauge-arc{transition:opacity .35s ease}
-.score{text-align:center;margin:4px 0 8px}
+.score{text-align:center;margin:4px 0 6px}
 .score b{font-size:36px;color:var(--navy);line-height:1}
 .score span{color:var(--mute);font-size:16px}
 .chip{display:inline-block;border-radius:20px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--bg)}
-.tabs{display:flex;gap:8px;justify-content:center;font-size:12px;color:var(--mute)}
-.tabs span{flex:1;text-align:center;padding:8px 4px;border-radius:8px;background:var(--surf)}
+.tabs{display:flex;gap:6px;justify-content:center;font-size:12px;color:var(--mute)}
+.tabs span{flex:1;text-align:center;padding:7px 4px;border-radius:8px;background:var(--surf)}
 .tabs span.on{background:var(--navy);color:var(--bg);font-weight:700}
 
-/* Screen 4: Interactive Challenge (A-05: Top-Anchored, Clean Single-Line Prompt) */
+/* Screen 4: Interactive Challenge (Top-Anchored, Fixed Non-Scrollable) */
 .ch-mid{
+  flex:1 1 auto;
+  min-height:0;
   display:flex;
   flex-direction:column;
   justify-content:flex-start;
-  gap:12px;
+  gap:8px;
 }
-.ch-opt{min-height:52px;align-items:flex-start;padding:12px}
+.ch-opt{
+  min-height:clamp(42px,6vh,50px);
+  align-items:flex-start;
+  padding:clamp(8px,1.2vh,10px) 12px;
+  font-size:clamp(13px,3.5vw,14px);
+}
 .ch-note{
-  font-size:12.5px;
+  font-size:12px;
   color:var(--mute);
   margin:4px 0 0;
   text-align:center;
@@ -373,15 +435,24 @@ button{font:inherit;cursor:pointer}
 .ch-slot{
   display:flex;
   flex-direction:column;
-  gap:8px;
+  gap:6px;
 }
-.ch-score-card{text-align:center;padding:12px;margin:0}
+.ch-inline-score{
+  display:inline-block;
+  margin-top:6px;
+  padding:3px 10px;
+  border-radius:14px;
+  background:var(--navy);
+  color:var(--bg);
+  font-size:12px;
+  font-weight:800;
+}
 
-/* Screen 5: Personal Feedback */
+/* Screen 5: Personal Feedback (Natural Scrollable) */
 .fb-wrap{
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:10px;
 }
 .fb-summary{
   font-size:13px;
@@ -393,8 +464,7 @@ button{font:inherit;cursor:pointer}
   gap:8px;
 }
 .fb-card{
-  margin:0;
-  padding:12px;
+  padding:10px 12px;
   border-radius:10px;
 }
 .fb-card h2{
@@ -406,7 +476,7 @@ button{font:inherit;cursor:pointer}
   font-size:13px;
   line-height:1.4;
 }
-ul.clean{margin:0;padding-left:16px;font-size:13px;line-height:1.4}
+ul.clean{margin:0;padding-left:18px;font-size:13px;line-height:1.4}
 ul.clean li{margin-bottom:4px}
 ul.clean li:last-child{margin-bottom:0}
 .sec-sub{
@@ -421,14 +491,13 @@ ul.clean li:last-child{margin-bottom:0}
   gap:8px;
 }
 .two .card{
-  margin:0;
-  padding:12px;
+  padding:10px;
   border-radius:10px;
   border-top-width:3px;
 }
 .two h3{margin:0 0 4px;font-size:13px;line-height:1.25}
-.two p{margin:0;font-size:12px;line-height:1.38}
-.faq-grid{display:grid;gap:8px}
+.two p{margin:0;font-size:12px;line-height:1.36}
+.faq-grid{display:grid;gap:6px}
 details{
   border:1px solid var(--line);
   border-radius:10px;
@@ -439,49 +508,46 @@ summary{
   cursor:pointer;
   font-weight:700;
   font-size:13px;
-  padding:12px 0;
+  padding:10px 0;
   color:var(--navy);
 }
 details p{
   color:var(--mute);
   font-size:12.5px;
-  line-height:1.42;
-  margin:0 0 12px;
+  line-height:1.4;
+  margin:0 0 10px;
 }
 
-/* Screen 6: Tips & Collapsible Optional Digital Badge */
+/* Screen 6: Tips & Collapsible Optional Digital Badge (Natural Scrollable) */
 .tips-layout{
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:10px;
 }
 .tips-card{
-  margin:0;
-  padding:12px 16px;
+  padding:12px 14px;
   border-radius:12px;
 }
 .tips-card h2{
   font-size:14.5px;
-  margin:0 0 4px;
+  margin:0 0 6px;
 }
 .tips{list-style:none;padding:0;margin:0}
 .tips li{
   display:flex;
-  gap:12px;
-  padding:8px 0;
+  gap:10px;
+  padding:7px 0;
   border-bottom:1px solid var(--line);
   align-items:flex-start;
 }
-.tips li:last-child{border:0;padding-bottom:0}
+.tips li:last-child{border:0;padding-bottom:2px}
 .tips .n{
-  width:24px;height:24px;border-radius:50%;
+  width:22px;height:22px;border-radius:50%;
   background:var(--yel);color:var(--ink);font-weight:800;
-  display:grid;place-items:center;flex:none;font-size:12px;
+  display:grid;place-items:center;flex:none;font-size:12px;margin-top:1px;
 }
 .tips b{font-size:13.5px;color:var(--ink)}
-.tips .small{font-size:12.5px;line-height:1.35;margin-top:4px}
-
-/* Collapsible Optional Digital Badge Accordion */
+.tips .small{font-size:12.5px;line-height:1.35;margin-top:1px}
 .badge-acc{
   border:1px solid var(--line);
   border-radius:12px;
@@ -495,7 +561,7 @@ details p{
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:12px 16px;
+  padding:12px 14px;
   font-size:14px;
   font-weight:800;
   color:var(--navy);
@@ -505,8 +571,8 @@ details p{
 .badge-acc-meta{
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  font-size:12px;
+  gap:6px;
+  font-size:11.5px;
   font-weight:700;
   color:var(--mute);
 }
@@ -518,49 +584,63 @@ details p{
 }
 .badge-acc[open] .badge-acc-chev{transform:rotate(180deg)}
 .badge-acc[open] summary{border-bottom:1px solid var(--line)}
-.badge-acc-body{padding:12px 16px}
+.badge-acc-body{padding:12px 14px}
 .field-row{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:8px;
   margin-top:8px;
 }
-label.f{display:block;font-weight:700;font-size:12.5px;margin:4px 0;color:var(--ink)}
+label.f{display:block;font-weight:700;font-size:12.5px;margin:0 0 4px;color:var(--ink)}
 input[type=text]{
   width:100%;
   font:inherit;
   font-size:13.5px;
-  padding:8px 12px;
+  padding:9px 10px;
   border:1.5px solid var(--line);
-  border-radius:8px;
-  min-height:44px;
+  border-radius:9px;
+  min-height:40px;
   background:var(--bg);
   color:var(--ink);
 }
 .badgeimg{
   display:block;
   width:100%;
-  max-width:220px;
-  margin:12px auto 8px;
+  max-width:210px;
+  margin:10px auto 8px;
   border-radius:10px;
   border:1px solid var(--line);
 }
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.row .btn{min-width:120px;min-height:44px;padding:12px;font-size:13.5px}
-.summary-bar{display:flex;flex-direction:column;gap:8px}
-.summary-bar .btn{min-height:44px;padding:12px;font-size:13.5px}
+.row .btn{min-width:120px;min-height:42px;padding:10px 12px;font-size:13.5px}
+.summary-bar{display:flex;flex-direction:column;gap:6px}
+.summary-bar .btn{min-height:42px;padding:10px 12px;font-size:13.5px}
 
-/* Narrow Mobile Screens (<= 380px): 5x2 Jumper Grid with 40px+ Touch Targets */
-@media (max-width:380px){
-  main{padding:12px 12px 12px}
-  .bar{padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
-  .mhead{padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
-  .mhead .brand{font-size:20px}
-  .sechead{min-height:44px;padding:8px 44px}
-  .sechead-ico{left:12px}
-  .jump{grid-template-columns:repeat(5,1fr);gap:8px}
-  .jump button{min-height:40px;font-size:13px}
+/* Narrow phones (<380px): 5x2 compact jumper & stacked badge inputs */
+@media (max-width:379px){
+  .jump{grid-template-columns:repeat(5,1fr);gap:4px}
+  .jump button{min-height:28px;height:28px;font-size:11.5px}
   .field-row{grid-template-columns:1fr}
+  .two{gap:6px}
+}
+
+/* Compact Height Safeguard ONLY for Fixed Screens (e.g. 360x640, 375x667) */
+@media (max-height:700px){
+  #shell.is-fixed .mhead{padding:calc(7px + env(safe-area-inset-top)) 14px 6px}
+  #shell.is-fixed .mhead .brand{font-size:18.5px}
+  #shell.is-fixed .mhead .tag{font-size:11.5px;margin-top:1px}
+  #shell.is-fixed .sechead{min-height:36px;padding:4px 42px}
+  #shell.is-fixed .sechead-title{font-size:14px}
+  #shell.is-fixed .sechead-ico,#shell.is-fixed .sechead-ico svg{width:20px;height:20px}
+  #shell.is-fixed main{padding:7px 14px 6px}
+  #shell.is-fixed .bar{padding:7px 14px calc(7px + env(safe-area-inset-bottom))}
+  #shell.is-fixed .btn{min-height:40px;padding:8px 12px;font-size:13.5px}
+  #shell.is-fixed .q{font-size:13.5px;line-height:1.28;margin:0 0 6px}
+  #shell.is-fixed .opts{gap:5px}
+  #shell.is-fixed .opt{min-height:35px;padding:6px 11px;font-size:13px}
+  #shell.is-fixed .ch-opt{min-height:39px;padding:6px 10px;font-size:12.5px}
+  #shell.is-fixed .jump button{min-height:25px;height:25px;font-size:11px}
+  #shell.is-fixed .msg{font-size:11.5px;padding:7px 9px;line-height:1.28}
 }
 </style>
 </head>
@@ -779,7 +859,7 @@ function gauge(score){
   return '<path id="gaugeArc'+idx+'" class="gauge-arc" d="'+arc(cx,cy,R,ang(d[0]),ang(d[1]))+'" stroke="'+d[2]+'" stroke-width="22" fill="none" opacity="'+op+'"/>';
  }).join("");
  var n=polar(cx,cy,R-8,ang(initScore));
- return '<svg viewBox="0 0 260 150" width="100%" style="max-width:265px;display:block;margin:0 auto" role="img" aria-label="Dependency gauge. Your score is '+score+' out of 50">'+s+
+ return '<svg class="gauge-svg" viewBox="0 0 260 150" width="100%" role="img" aria-label="Dependency gauge. Your score is '+score+' out of 50">'+s+
   '<line id="gaugeNeedle" x1="'+cx+'" y1="'+cy+'" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="#14213a" stroke-width="4" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#14213a"/>'+
   '<text x="22" y="146" font-size="11" fill="#5b6679" text-anchor="middle">10</text><text x="238" y="146" font-size="11" fill="#5b6679" text-anchor="middle">50</text></svg>';
 }
@@ -881,7 +961,7 @@ function vQuiz(){
  var o=OPTS.map(function(l,k){
   return '<button type="button" class="opt" role="radio" aria-checked="'+(S.ans[S.qi]===k+1)+'" data-ans="'+(k+1)+'"><span class="dot"></span>'+l+'</button>';
  }).join("");
- var err=S.miss.length?'<div class="msg err" role="alert">Please answer question'+(S.miss.length>1?"s ":" ")+S.miss.map(function(x){return x+1}).join(", ")+' before you see your results.</div>':"";
+ var err=S.miss.length?'<div class="msg err quiz-err" role="alert">Please answer Q'+S.miss.map(function(x){return x+1}).join(", ")+' first.</div>':"";
  return '<div class="screen-flex">'+
   '<div>'+
    '<div class="meta"><span>Question '+(S.qi+1)+' of '+Q.length+'</span></div>'+
@@ -931,14 +1011,14 @@ function vChallenge(){
   var ok=p===sc.best;
   var bestSlot=order.indexOf(sc.best);
   var bestLetter="ABC"[bestSlot];
-  bottomSlot='<div class="ch-slot"><div class="msg '+(ok?"good":"warn")+'" role="status"><b>'+(ok?"Correct action!":"Not the best first step.")+'</b><br>'+esc(sc.f[p])+(ok?"":'<br><br><b>Better choice ('+bestLetter+'):</b> '+esc(sc.o[sc.best]))+'<br><br>'+esc(sc.tip)+'</div>'+
-  (i===SC.length-1?'<div class="card ch-score-card"><div class="mute small">Challenge complete</div><div style="font-size:24px;font-weight:800;color:var(--navy)">'+chScore()+' / '+SC.length+'</div></div>':"")+'</div>';
+  var finalBadge=i===SC.length-1?'<div><span class="ch-inline-score">Challenge Complete: '+chScore()+' / '+SC.length+'</span></div>':"";
+  bottomSlot='<div class="ch-slot"><div class="msg '+(ok?"good":"warn")+'" role="status"><b>'+(ok?"Correct action!":"Not the best first step.")+'</b> '+esc(sc.f[p])+(ok?"":'<br><b>Better choice ('+bestLetter+'):</b> '+esc(sc.o[sc.best]))+'<br><b>Tip:</b> '+esc(sc.tip.replace(/^Tip:\s*/i,""))+finalBadge+'</div></div>';
  }else{
-  bottomSlot='<p class="ch-note">Choose the best first step. Your first answer is locked once selected.</p>';
+  bottomSlot='<p class="ch-note">Choose the best first step. Your first answer is locked.</p>';
  }
- return '<div class="screen-flex">'+
+ return '<div class="screen-flex ch-flex">'+
   '<div>'+
-   '<div class="meta"><span>Scenario '+(i+1)+' of '+SC.length+'</span><span class="chip" style="background:var(--navy);padding:4px 12px;font-size:12px">'+chScore()+' / '+done+' Correct</span></div>'+
+   '<div class="meta"><span>Scenario '+(i+1)+' of '+SC.length+'</span><span class="chip" style="background:var(--navy);padding:3px 10px;font-size:12px">'+chScore()+' / '+done+' Correct</span></div>'+
    '<div class="prog-row"><div class="prog"><i style="width:'+pct+'%"></i></div><span class="pct">'+pct+'%</span></div>'+
    '<div class="part-line">'+esc(sc.t)+'</div>'+
   '</div>'+
@@ -950,7 +1030,7 @@ function vChallenge(){
  '</div>';
 }
 
-/* ---------- Screen 5: Personal Feedback ---------- */
+/* ---------- Screen 5: Personal Feedback (Natural Scrollable) ---------- */
 function vFeedback(){
  var f=feedback(),s=total(),t=tierOf(s);
  return '<div class="fb-wrap">'+
@@ -970,7 +1050,7 @@ function vFeedback(){
  '</div>';
 }
 
-/* ---------- Screen 6: Tips & Collapsible Optional Digital Badge ---------- */
+/* ---------- Screen 6: Tips & Collapsible Optional Digital Badge (Natural Scrollable) ---------- */
 function vTips(){
  var openAttr=(S.badgeOpen||S.name||S.matric)?" open":"";
  return '<div class="tips-layout">'+
@@ -983,7 +1063,7 @@ function vTips(){
      '<div><label class="f" for="nm">Student name</label><input type="text" id="nm" maxlength="40" autocomplete="off" value="'+esc(S.name)+'" placeholder="e.g. Ali bin Abu"></div>'+
      '<div><label class="f" for="mt">Matric No.</label><input type="text" id="mt" maxlength="15" autocomplete="off" value="'+esc(S.matric)+'" placeholder="e.g. 05DIT26F1234"></div>'+
     '</div>'+
-    '<div class="row" style="margin-top:12px"><button type="button" class="btn" id="mk">Generate badge</button></div>'+
+    '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="mk">Generate badge</button></div>'+
     '<div id="badgebox"></div>'+
    '</div>'+
   '</details>'+
@@ -1015,13 +1095,18 @@ function makeBadge(){
  return c;
 }
 function showBadge(){
- S.name=$("nm").value.trim();S.matric=$("mt").value.trim();
+ var nmEl=$("nm"),mtEl=$("mt");
+ if(nmEl)S.name=nmEl.value.trim();
+ if(mtEl)S.matric=mtEl.value.trim();
  S.badgeOpen=true;
  var acc=$("badgeAcc");if(acc)acc.open=true;
  var c=makeBadge(),url=c.toDataURL("image/png");
- $("badgebox").innerHTML='<img class="badgeimg" alt="Your digital badge" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download PNG</button></div><div class="small mute" id="dlmsg" style="margin-top:4px;text-align:center">If download does not start, press and hold (or right-click) to save.</div>';
- $("dl").onclick=function(){try{var a=document.createElement("a");a.href=url;a.download="AI-Dependency-Badge.png";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
- try{$("badgebox").scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
+ var box=$("badgebox");
+ if(box){
+  box.innerHTML='<img class="badgeimg" alt="Your digital badge" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download PNG</button></div><div class="small mute" id="dlmsg" style="margin-top:4px;text-align:center">If download does not start, press and hold (or right-click) to save.</div>';
+  $("dl").onclick=function(){try{var a=document.createElement("a");a.href=url;a.download="AI-Dependency-Badge.png";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+  try{box.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
+ }
 }
 function summary(){
  var s=total(),t=tierOf(s),f=feedback();
@@ -1032,7 +1117,7 @@ function copySummary(){
  var txt=summary(),m=$("cpmsg");
  function ok(){m.innerHTML='<div class="msg good">Copied! You can paste your summary anywhere.</div>'}
  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand("copy")}catch(e){}ta.remove();
-  if(r)ok();else m.innerHTML='<div class="msg warn">Copy is blocked here. Select and copy this text:<br><br><textarea readonly rows="7" style="width:100%;font:inherit;padding:8px" onfocus="this.select()">'+esc(txt)+'</textarea></div>'}
+  if(r)ok();else m.innerHTML='<div class="msg warn">Copy blocked. Select and copy:<br><textarea readonly rows="3" style="width:100%;font:inherit;padding:6px;margin-top:4px" onfocus="this.select()">'+esc(txt)+'</textarea></div>'}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb);setTimeout(function(){if(!m.innerHTML)fb()},1200)}else fb()}catch(e){fb()}
 }
 
@@ -1050,13 +1135,17 @@ function bar(){
 }
 function render(keepScroll){
  cancelGaugeAnim();
+ var isFixed=(S.screen==="quiz"||S.screen==="challenge");
+ document.documentElement.classList.toggle("is-fixed",isFixed);
+ document.body.classList.toggle("is-fixed",isFixed);
+ $("shell").classList.toggle("is-fixed",isFixed);
  renderSectionHeader();
  var v={welcome:vWelcome,quiz:vQuiz,results:vResults,challenge:vChallenge,feedback:vFeedback,tips:vTips}[S.screen]();
  $("main").innerHTML=v;
  bar();
  if(S.screen==="results"){animateGauge(total())}
  if(!keepScroll){
-  try{window.scrollTo(0,0)}catch(e){}
+  if(!isFixed){try{window.scrollTo(0,0)}catch(e){}}
   try{$("main").focus({preventScroll:true})}catch(e){}
  }
 }
@@ -1122,7 +1211,7 @@ document.addEventListener("toggle",function(e){
 },true);
 
 document.addEventListener("click",function(e){
- var t=e.target.closest("button,summary");if(!t)return;
+ var t=e.target.closest("button");if(!t)return;
  if(t.id==="mk"){showBadge();return}
  if(t.id==="cp"){copySummary();return}
  if(t.closest("#bar")&&t.id){onBar(t.id);return}
