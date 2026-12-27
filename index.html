@@ -795,7 +795,9 @@ var S={
  chOrder:buildChallengeOrder(),
  name:"",
  matric:"",
- badgeOpen:false
+ badgeOpen:false,
+ startTime:null,
+ endTime:null
 };
 
 var advanceTimer=null;
@@ -810,6 +812,19 @@ function cancelGaugeAnim(){
 
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ---------- Completion Time Helpers ---------- */
+function formatDuration(ms){
+ var sec=Math.max(1,Math.round(ms/1000));
+ if(sec<60)return sec+"s";
+ var m=Math.floor(sec/60),s=sec%60;
+ return s>0?(m+"m "+s+"s"):(m+"m");
+}
+function completionTime(){
+ if(!S.startTime)return "--";
+ var end=S.endTime||Date.now();
+ return formatDuration(Math.max(0,end-S.startTime));
+}
 
 /* ---------- Section Header Inline SVG Icons ---------- */
 function secIcon(k){
@@ -1076,7 +1091,7 @@ function vTips(){
   '<details class="badge-acc" id="badgeAcc"'+openAttr+'>'+
    '<summary><span>Digital Achievement Badge</span><span class="badge-acc-meta">Optional <span class="badge-acc-chev" aria-hidden="true">&#9662;</span></span></summary>'+
    '<div class="badge-acc-body">'+
-    '<p class="small mute" style="margin:0">Your badge shows your AI dependency assessment category and Interactive Challenge score. Educational self-reflection only, not a formal diagnosis.</p>'+
+    '<p class="small mute" style="margin:0">Your badge shows your AI dependency assessment category, Interactive Challenge score, and completion time. Educational self-reflection only, not a formal diagnosis.</p>'+
     '<div class="field-row">'+
      '<div><label class="f" for="nm">Student name</label><input type="text" id="nm" maxlength="40" autocomplete="off" value="'+esc(S.name)+'" placeholder="e.g. Ali bin Abu"></div>'+
      '<div><label class="f" for="mt">Matric No.</label><input type="text" id="mt" maxlength="15" autocomplete="off" value="'+esc(S.matric)+'" placeholder="e.g. 05DIT26F1234"></div>'+
@@ -1189,9 +1204,11 @@ function makeBadge(){
  fitText(x,resultLabel,500,31,23,"bold","Arial, sans-serif");
  x.fillText(resultLabel,cx,cy+234);
 
- // Keep both assessment and practical challenge scores visible.
- x.fillStyle="#394456";x.font="bold 28px Arial, sans-serif";
- x.fillText("Quiz: "+s+"/50   •   Challenge: "+chScore()+"/5",cx,cy+292);
+ // Keep assessment score, practical challenge score, and completion time visible.
+ var statsText="Quiz: "+s+"/50  •  Challenge: "+chScore()+"/5  •  Time: "+completionTime();
+ x.fillStyle="#394456";
+ fitText(x,statsText,600,26,20,"bold","Arial, sans-serif");
+ x.fillText(statsText,cx,cy+292);
 
  // Ribbon across the lower part of the medal.
  var ry=cy+335;
@@ -1224,7 +1241,7 @@ function showBadge(){
  var c=makeBadge(),url=c.toDataURL("image/png");
  var box=$("badgebox");
  if(box){
-  box.innerHTML='<img class="badgeimg" alt="Personalised AI Dependency Check badge showing achievement title, AI dependency assessment result, quiz score and challenge score" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download Badge (PNG)</button></div><div class="small mute" id="dlmsg" style="margin-top:6px;text-align:center">Square 1200 × 1200 PNG. Your details remain in this browser session only.</div>';
+  box.innerHTML='<img class="badgeimg" alt="Personalised AI Dependency Check badge showing achievement title, AI dependency assessment result, quiz score, challenge score and completion time" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download Badge (PNG)</button></div><div class="small mute" id="dlmsg" style="margin-top:6px;text-align:center">Square 1200 × 1200 PNG. Your details remain in this browser session only.</div>';
   $("dl").onclick=function(){
    try{
     var a=document.createElement("a");
@@ -1239,7 +1256,7 @@ function showBadge(){
 function summary(){
  var s=total(),t=tierOf(s),f=feedback();
  var nm=S.name.trim(),mt=S.matric.trim();
- return ["AI Dependency Check: My Reflection Summary","Date: "+today(),(nm?"Name: "+nm+(mt?" ("+mt+")":""):(mt?"Matric No.: "+mt:"")),"Dependency level: "+t.k+" ("+s+"/50)","Challenge score: "+chScore()+"/5","Strength: "+f.strength,"Focus area: "+f.improve,"My think-first plan: "+f.recs[0],"Think First. Use AI Wisely."].filter(Boolean).join("\n");
+ return ["AI Dependency Check: My Reflection Summary","Date: "+today(),(nm?"Name: "+nm+(mt?" ("+mt+")":""):(mt?"Matric No.: "+mt:"")),"Dependency level: "+t.k+" ("+s+"/50)","Challenge score: "+chScore()+"/5","Completion time: "+completionTime(),"Strength: "+f.strength,"Focus area: "+f.improve,"My think-first plan: "+f.recs[0],"Think First. Use AI Wisely."].filter(Boolean).join("\n");
 }
 function copySummary(){
  var txt=summary(),m=$("cpmsg");
@@ -1294,6 +1311,9 @@ function onBar(id){
  cancelGaugeAnim();
  var sc=S.screen;
  if(id==="go"){
+  if(sc==="welcome"&&!S.startTime){
+   S.startTime=Date.now();
+  }
   if(sc==="results"){
    S.ci=0;
    if(chDone()===0){S.chOrder=buildChallengeOrder()}
@@ -1305,6 +1325,7 @@ function onBar(id){
   S.screen="welcome";S.qi=0;S.ans=new Array(10).fill(0);S.miss=[];
   S.ci=0;S.pick=new Array(5).fill(-1);S.chOrder=buildChallengeOrder();
   S.name="";S.matric="";S.badgeOpen=false;
+  S.startTime=null;S.endTime=null;
   render();return;
  }
  if(id==="back"){
@@ -1367,6 +1388,9 @@ document.addEventListener("click",function(e){
  }
  if(t.dataset.pick&&S.pick[S.ci]<0){
   S.pick[S.ci]=+t.dataset.pick;
+  if(chDone()===SC.length&&S.endTime===null){
+   S.endTime=Date.now();
+  }
   render(true);
  }
 });
