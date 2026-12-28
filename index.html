@@ -749,9 +749,9 @@ input[type=text]{
 .two .card:focus-within {border-color:var(--navy)}
 
 .gauge-svg {overflow:visible}
-.gauge-arc {opacity:.35;transition:opacity .45s ease,stroke-width .45s ease}
-.gauge-arc.is-active {opacity:1;stroke-width:25}
-#gaugeNeedle {filter:drop-shadow(0 2px 2px rgba(20,33,58,.18))}
+.gauge-arc {opacity:.28;transition:opacity .55s ease,stroke-width .55s ease}
+.gauge-arc.is-active {opacity:1;stroke-width:27}
+#gaugeNeedle {stroke-width:5;filter:drop-shadow(0 2px 2px rgba(20,33,58,.22))}
 .result-chip {animation:resultReveal .45s ease-out both}
 @keyframes resultReveal {
   from {opacity:0;transform:translateY(5px) scale(.97)}
@@ -765,6 +765,96 @@ details[open] {border-color:var(--navy);background:#fbfcfe}
 @media (prefers-reduced-motion:reduce) {
   .opt,.ch-opt,.fb-card,.two .card,.faq-grid details,.result-chip,
   .gauge-arc {transition:none!important;animation:none!important}
+}
+
+
+
+/* ==========================================================================
+   Screen 6 Micro-interactions: Tips, Badge, Copy and Restart
+   Subtle effects only. Existing layout and application logic are preserved.
+   ========================================================================== */
+.tips li{
+  border-radius:8px;
+  padding:8px 7px;
+  margin:0 -7px;
+  transition:background-color .18s ease, transform .18s ease;
+}
+.tips .n{
+  transition:transform .18s ease, background-color .18s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .tips li:hover{
+    background:#f3f7fc;
+    transform:translateX(2px);
+  }
+  .tips li:hover .n{
+    transform:scale(1.08);
+    background:#f2b900;
+  }
+  .badge-acc:hover{
+    border-color:var(--navy);
+  }
+  .badge-acc summary:hover{
+    background:#eaf2fb;
+  }
+  #cp:hover{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+  }
+  #restart:hover{
+    background:#f2b900;
+    box-shadow:0 3px 8px rgba(20,33,58,.10);
+  }
+}
+.tips li:active{
+  background:#eaf2fb;
+  transform:scale(.995);
+}
+.badge-acc{
+  transition:border-color .18s ease,background-color .18s ease;
+}
+.badge-acc summary{
+  transition:background-color .18s ease,color .18s ease;
+}
+.badge-acc summary:focus-visible{
+  outline:3px solid var(--yel);
+  outline-offset:-3px;
+  border-radius:10px;
+}
+.badge-acc[open] .badge-acc-body{
+  animation:badgeContentReveal .24s ease-out both;
+}
+@keyframes badgeContentReveal{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+input[type=text]{
+  transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+input[type=text]:focus{
+  border-color:var(--navy);
+  box-shadow:0 0 0 3px rgba(0,59,112,.10);
+}
+#cp,#restart{
+  transition:background-color .18s ease,border-color .18s ease,
+             color .18s ease,transform .12s ease,box-shadow .18s ease;
+}
+#cp:active,#restart:active{
+  transform:scale(.98);
+  box-shadow:none;
+}
+#cp:focus-visible,#restart:focus-visible{
+  outline:3px solid var(--yel);
+  outline-offset:2px;
+}
+@media (prefers-reduced-motion:reduce){
+  .tips li,.tips .n,.badge-acc,.badge-acc summary,
+  .badge-acc[open] .badge-acc-body,input[type=text],#cp,#restart{
+    transition:none!important;
+    animation:none!important;
+    transform:none!important;
+  }
 }
 
 </style>
@@ -1007,41 +1097,54 @@ function animateGauge(score){
  cancelGaugeAnim();
  var needle=$("gaugeNeedle"),num=$("scoreNum");
  if(!needle||!num)return;
+ score=Math.max(10,Math.min(50,Number(score)||10));
  var activeIdx=score<=22?0:(score<=35?1:2);
+ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  function highlightZone(){
   for(var idx=0;idx<3;idx++){
    var seg=$("gaugeArc"+idx);
-   if(seg){seg.setAttribute("opacity",idx===activeIdx?"1":"0.35");seg.classList.toggle("is-active",idx===activeIdx);}
+   if(seg){
+    seg.classList.toggle("is-active",idx===activeIdx);
+    seg.setAttribute("opacity",idx===activeIdx?"1":"0.28");
+   }
   }
  }
- var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function setNeedle(value){
+  var p=polar(130,130,92,(value-10)/40*180);
+  needle.setAttribute("x2",p[0].toFixed(2));
+  needle.setAttribute("y2",p[1].toFixed(2));
+ }
+ // Start at the minimum reading every time the Results screen is rendered.
+ setNeedle(10);
+ num.textContent="10";
+ highlightZone();
  if(reduce){
-  var pEnd=polar(130,130,92,(score-10)/40*180);
-  needle.setAttribute("x2",pEnd[0].toFixed(1));
-  needle.setAttribute("y2",pEnd[1].toFixed(1));
+  setNeedle(score);
   num.textContent=String(score);
-  highlightZone();
   return;
  }
- var duration=900,start=null;
+ // A longer sweep makes the needle movement visible instead of a quick flick.
+ var duration=1600,start=null;
  function step(ts){
   if(start===null)start=ts;
   var t=Math.min((ts-start)/duration,1);
-  var ease=1-Math.pow(1-t,3);
-  var cur=10+(score-10)*ease;
-  var p=polar(130,130,92,(cur-10)/40*180);
-  needle.setAttribute("x2",p[0].toFixed(1));
-  needle.setAttribute("y2",p[1].toFixed(1));
-  num.textContent=String(Math.round(cur));
+  // Smooth ease-out with a small, readable acceleration at the beginning.
+  var eased=1-Math.pow(1-t,3);
+  var current=10+(score-10)*eased;
+  setNeedle(current);
+  num.textContent=String(Math.round(current));
   if(t<1){
    gaugeRaf=requestAnimationFrame(step);
   }else{
    gaugeRaf=null;
+   setNeedle(score);
    num.textContent=String(score);
-   highlightZone();
   }
  }
- gaugeRaf=requestAnimationFrame(step);
+ // Two frames ensure the minimum position is painted before the sweep begins.
+ gaugeRaf=requestAnimationFrame(function(){
+  gaugeRaf=requestAnimationFrame(step);
+ });
 }
 
 /* ---------- Screen 1: Welcome Page (A-02 Applied) ---------- */
