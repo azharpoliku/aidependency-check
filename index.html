@@ -660,6 +660,113 @@ input[type=text]{
   #shell.is-fixed .jump button{min-height:29px;height:29px;font-size:12px}
   #shell.is-fixed .msg{font-size:12.5px;padding:8px 10px;line-height:1.34}
 }
+
+
+/* ================================================================
+   Interaction polish: answer cards, gauge and personal feedback
+   Desktop hover is limited to true hover devices. Touch uses :active.
+   ================================================================ */
+.opt,
+.ch-opt,
+.fb-card,
+.two .card,
+.faq-grid details,
+.result-chip {
+  transition: background-color .18s ease, border-color .18s ease,
+              color .18s ease, transform .18s ease,
+              box-shadow .18s ease, opacity .18s ease;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .opt:not(.locked):not([aria-checked="true"]):hover,
+  .ch-opt:not(.locked):hover {
+    background:#eaf2fb;
+    border-color:var(--navy);
+    transform:translateY(-2px);
+    box-shadow:0 3px 9px rgba(0,59,112,.10);
+  }
+  .opt[aria-checked="true"]:hover {
+    background:#e2edf9;
+    border-color:var(--navy);
+  }
+  .fb-card:hover,
+  .two .card:hover {
+    transform:translateY(-3px);
+    background:#f8fafc;
+    box-shadow:0 5px 12px rgba(0,59,112,.09);
+    border-color:#aebdce;
+  }
+  .faq-grid details:hover {
+    border-color:var(--navy);
+    background:#fbfcfe;
+  }
+}
+
+.opt:not(.locked):active,
+.ch-opt:not(.locked):active,
+.fb-card:active,
+.two .card:active {
+  transform:scale(.985);
+  background:#eaf2fb;
+}
+
+.opt[aria-checked="true"] {
+  border-color:var(--navy);
+  background:#eaf2fb;
+  font-weight:700;
+}
+.opt[aria-checked="true"] .dot {border-color:var(--navy)}
+.opt[aria-checked="true"] .dot::after {
+  content:"";
+  position:absolute;
+  inset:3px;
+  border-radius:50%;
+  background:var(--navy);
+}
+
+/* Selected challenge states always override hover states. */
+.ch-opt.good,
+.ch-opt.good:hover {
+  border-color:var(--ok);
+  background:var(--okbg);
+  color:#176b3c;
+  box-shadow:none;
+  transform:none;
+}
+.ch-opt.bad,
+.ch-opt.bad:hover {
+  border-color:#d6a500;
+  background:var(--warnbg);
+  color:#704900;
+  box-shadow:none;
+  transform:none;
+}
+.ch-opt.locked {cursor:default}
+
+.fb-card {will-change:transform}
+.two .card {border-left:1px solid var(--line)}
+.fb-card:focus-within,
+.two .card:focus-within {border-color:var(--navy)}
+
+.gauge-svg {overflow:visible}
+.gauge-arc {opacity:.35;transition:opacity .45s ease,stroke-width .45s ease}
+.gauge-arc.is-active {opacity:1;stroke-width:25}
+#gaugeNeedle {filter:drop-shadow(0 2px 2px rgba(20,33,58,.18))}
+.result-chip {animation:resultReveal .45s ease-out both}
+@keyframes resultReveal {
+  from {opacity:0;transform:translateY(5px) scale(.97)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+summary {transition:color .18s ease}
+summary:active {color:var(--red)}
+details[open] {border-color:var(--navy);background:#fbfcfe}
+
+@media (prefers-reduced-motion:reduce) {
+  .opt,.ch-opt,.fb-card,.two .card,.faq-grid details,.result-chip,
+  .gauge-arc {transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -904,7 +1011,7 @@ function animateGauge(score){
  function highlightZone(){
   for(var idx=0;idx<3;idx++){
    var seg=$("gaugeArc"+idx);
-   if(seg)seg.setAttribute("opacity",idx===activeIdx?"1":"0.35");
+   if(seg){seg.setAttribute("opacity",idx===activeIdx?"1":"0.35");seg.classList.toggle("is-active",idx===activeIdx);}
   }
  }
  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1021,7 +1128,7 @@ function vResults(){
   '<div class="res-focal">'+
    '<div>'+gauge(s)+
     '<div class="score"><span>Your score: </span><b id="scoreNum">'+(reduce?s:10)+'</b><span> / 50</span></div>'+
-    '<div style="text-align:center"><span class="chip" style="background:'+t.col+(t.k==="Moderate"?";color:#14213a":"")+'">'+t.k+' AI Dependency</span></div>'+
+    '<div style="text-align:center"><span class="chip result-chip" style="background:'+t.col+(t.k==="Moderate"?";color:#14213a":"")+'">'+t.k+' AI Dependency</span></div>'+
    '</div>'+
    '<div class="card" style="margin:0"><p style="margin:0">'+t.txt+'</p></div>'+
    '<div class="tabs"><span class="'+(t.k==="Low"?"on":"")+'">Low 10&ndash;22</span><span class="'+(t.k==="Moderate"?"on":"")+'">Moderate 23&ndash;35</span><span class="'+(t.k==="High"?"on":"")+'">High 36&ndash;50</span></div>'+
@@ -1037,7 +1144,7 @@ function vChallenge(){
  var i=S.ci,sc=SC[i],order=S.chOrder[i],p=S.pick[i],done=chDone(),pct=Math.round((i+1)/SC.length*100);
  var o=order.map(function(origIdx,slot){
   var cl="opt ch-opt"+(p>=0?" locked":"")+(p>=0&&origIdx===sc.best?" good":"")+(p>=0&&origIdx===p&&origIdx!==sc.best?" bad":"");
-  return '<button type="button" class="'+cl+'" data-pick="'+origIdx+'" '+(p>=0?'aria-disabled="true"':"")+'><span class="letter">'+"ABC"[slot]+'</span><span>'+esc(sc.o[origIdx])+'</span></button>';
+  return '<button type="button" class="'+cl+'" data-pick="'+origIdx+'" aria-pressed="'+(p===origIdx)+'" '+(p>=0?'aria-disabled="true"':"")+'><span class="letter">'+"ABC"[slot]+'</span><span>'+esc(sc.o[origIdx])+'</span></button>';
  }).join("");
  var bottomSlot="";
  if(p>=0){
