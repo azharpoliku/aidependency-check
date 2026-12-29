@@ -3,40 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Dependency Check</title>
+<title>AI Dependency Check — Version 3 Final</title>
 <style>
 /* ==========================================================================
-   Design Tokens (A-03: Strictly 2 Neutral Surfaces + 1 Border + UNIMAS Accents)
-   Spacing Scale: Strict 4px increments (4, 8, 12, 16, 20, 24)
+   Design Tokens — UNIMAS Visual Identity (Gamification-Light, Calm UX)
+   Navy: #003B70 | Yellow: #FFC627 | Red: #CF0A2C | White: #FFFFFF | BG: #F8FAFC
    ========================================================================== */
 :root{
   --navy:#003B70;
+  --navy-soft:#eef4fb;
+  --navy-tint:#e3eefb;
   --red:#CF0A2C;
   --yel:#FFC627;
-  --bg:#ffffff;
-  --surf:#f4f6f9;
+  --bg:#FFFFFF;
+  --page-bg:#F8FAFC;
+  --surf:#F8FAFC;
   --line:#dce3ec;
   --sec:#fff4cc;
   --sec-line:#f0d98a;
   --ink:#14213a;
-  --mute:#5b6679;
+  --mute:#556277;
   --ok:#1f8a4c;
   --okbg:#eaf7ef;
   --warn:#8a5a00;
   --warnbg:#fff6dc;
   --errbg:#fdecee;
+  --elev:0 2px 8px rgba(0,59,112,0.05);
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
 
 /* Default Natural Scrollable Layout (Screens 1, 3, 5, 6) */
 html,body{
   margin:0;
   min-height:100%;
   overflow-x:hidden;
-  background:#eef1f5;
+  background:var(--page-bg);
   color:var(--ink);
-  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font:15px/1.48 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -60,30 +76,33 @@ html,body{
   #shell{border-left:0;border-right:0}
 }
 
-/* Approved Sticky Header (Main Header + Soft Yellow Section Header) */
+/* ==========================================================================
+   Main Header (UNIMAS Navy with White Brand & Gold Tagline)
+   + Soft Yellow Section Header
+   ========================================================================== */
 header.top{
   position:sticky;
   top:0;
-  background:var(--bg);
+  background:var(--navy);
   z-index:10;
 }
 .mhead{
   padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
   text-align:center;
-  border-bottom:1px solid var(--line);
-  background:var(--bg);
+  border-bottom:2px solid var(--yel);
+  background:var(--navy);
 }
 .mhead .brand{
   font-weight:800;
-  color:var(--navy);
-  font-size:22px;
+  color:#ffffff;
+  font-size:21px;
   line-height:1.18;
   letter-spacing:-0.2px;
 }
 .mhead .tag{
   font-size:13px;
-  font-weight:500;
-  color:var(--ink);
+  font-weight:600;
+  color:var(--yel);
   margin-top:3px;
 }
 .sechead{
@@ -118,10 +137,10 @@ header.top{
   text-align:center;
 }
 
-/* Main Content Area (Natural Scrollable Default) */
+/* Main Content Area (Generous Bottom Padding to Prevent Action Bar Overlap) */
 main{
   flex:0 0 auto;
-  padding:14px 16px 16px;
+  padding:16px 16px 26px;
   display:flex;
   flex-direction:column;
 }
@@ -132,21 +151,23 @@ p{margin:0 0 10px}
 .mute{color:var(--mute)}
 .small{font-size:12.5px}
 
-/* Sticky Bottom Navigation Bar */
+/* Contextual Sticky Bottom Action Bar */
 .bar{
   position:sticky;
   bottom:0;
   margin-top:auto;
   background:var(--bg);
   border-top:1px solid var(--line);
-  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
   display:flex;
+  align-items:center;
   gap:10px;
-  z-index:10;
+  z-index:20;
 }
+.bar.bar-split .btn{flex:1}
 
 /* ==========================================================================
-   FIXED NON-SCROLLABLE LAYOUT (ONLY Screen 2: quiz & Screen 4: challenge)
+   ADAPTIVE FIXED LAYOUT (Screen 2: quiz & Screen 4: challenge)
    ========================================================================== */
 html.is-fixed,body.is-fixed{
   height:100vh;
@@ -168,34 +189,46 @@ html.is-fixed,body.is-fixed{
 #shell.is-fixed main{
   flex:1 1 auto;
   min-height:0;
-  overflow:hidden;
-  padding:10px 16px 8px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  padding:12px 16px 16px;
   display:flex;
   flex-direction:column;
 }
 
+/* Buttons — Consistent Touch Targets & Restrained Motion */
 button{font:inherit;cursor:pointer}
 .btn{
   flex:1;
-  border:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1.5px solid transparent;
   border-radius:10px;
-  padding:12px 14px;
+  padding:0 16px;
   font-weight:700;
   font-size:14.5px;
+  line-height:1.2;
   background:var(--navy);
   color:var(--bg);
-  min-height:46px;
+  height:48px;
+  min-height:48px;
+  transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 160ms ease,opacity 180ms ease;
 }
 .btn.ghost{
   background:var(--bg);
   color:var(--navy);
   border:1.5px solid var(--navy);
   flex:0 0 auto;
-  min-width:90px;
+  min-width:100px;
 }
 .btn.yel{background:var(--yel);color:var(--ink)}
-.btn:disabled{opacity:0.45;cursor:not-allowed}
-.btn:focus-visible,.opt:focus-visible,.jump button:focus-visible,summary:focus-visible,input:focus-visible{
+.btn:disabled{opacity:0.42;cursor:not-allowed}
+.btn:not(:disabled):active{transform:scale(0.985)}
+.btn:focus-visible,.opt:focus-visible,.jump button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{
   outline:3px solid var(--yel);
   outline-offset:2px;
 }
@@ -206,6 +239,7 @@ button{font:inherit;cursor:pointer}
   border-radius:12px;
   padding:12px 14px;
   background:var(--bg);
+  box-shadow:var(--elev);
   margin-bottom:0;
 }
 .msg{
@@ -213,21 +247,49 @@ button{font:inherit;cursor:pointer}
   border-radius:11px;
   padding:11px 13px;
   margin:0;
-  line-height:1.42;
+  line-height:1.45;
 }
 .msg.err{background:var(--errbg);color:var(--red)}
-.msg.good{background:var(--okbg);color:var(--ok)}
+.msg.good{background:var(--okbg);color:#176b3c}
 .msg.warn{background:var(--warnbg);color:var(--warn)}
 
-/* Screen 1: Welcome Page (Natural Scrollable) */
+/* Restrained Step & Feedback Transitions (180–200ms) */
+@keyframes stepReveal{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.step-enter{animation:stepReveal 190ms ease-out both}
+.ch-slot{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  animation:stepReveal 190ms ease-out both;
+}
+
+/* Screen 1: Welcome Page (Natural Scrollable, Original Illustration Preserved) */
 .welcome-wrap{
   display:flex;
   flex-direction:column;
   gap:14px;
 }
-.hero-box{
-  background:var(--surf);
+.hero-card{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  background:var(--bg);
   border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px;
+  box-shadow:var(--elev);
+}
+.hero-copy{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.hero-box{
+  background:var(--navy-soft);
+  border:1px solid #d3e2f4;
   border-radius:12px;
   padding:10px 12px;
   display:flex;
@@ -236,26 +298,69 @@ button{font:inherit;cursor:pointer}
 }
 .hero-box svg{display:block;width:100%;max-width:290px;height:auto}
 .dyk-title{
-  font-size:16px;
+  font-size:16.5px;
   font-weight:800;
   color:var(--navy);
-  margin:0 0 6px;
+  margin:0;
 }
-.wf-line{
-  text-align:center;
-  font-size:12.5px;
+.wf-pills{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+  margin:2px 0;
+}
+.wf-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:var(--navy-soft);
+  border:1px solid #d3e2f4;
+  color:var(--navy);
+  font-size:11.5px;
   font-weight:800;
-  letter-spacing:0.2px;
-  color:var(--red);
-  margin:0 0 8px;
+  padding:4px 8px;
+  border-radius:999px;
+  white-space:nowrap;
 }
-.wf-line .arr{color:var(--navy);margin:0 3px}
+.wf-pill.accent{
+  background:#fff8e1;
+  border-color:#f0d98a;
+}
+.wf-num{
+  display:inline-grid;
+  place-items:center;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--navy);
+  color:#ffffff;
+  font-size:10px;
+  font-weight:800;
+  line-height:1;
+}
+.wf-arr{
+  color:var(--mute);
+  font-size:12px;
+  font-weight:800;
+}
 .intro-quote{
   font-size:13.5px;
   font-style:italic;
-  line-height:1.42;
+  line-height:1.45;
   color:var(--ink);
   margin:0;
+}
+.calm-banner{
+  font-size:13px;
+  color:var(--navy);
+  background:var(--navy-soft);
+  border:1px solid #d3e2f4;
+  border-radius:10px;
+  padding:9px 12px;
+  margin:0;
+  text-align:center;
+  font-weight:600;
 }
 .journey-title{
   font-size:15px;
@@ -269,69 +374,107 @@ button{font:inherit;cursor:pointer}
   gap:8px;
 }
 .jcard{
-  background:#f1f5f9;
-  border:1px solid #dce3ec;
-  border-radius:10px;
-  padding:10px 6px;
-  min-height:84px;
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 8px;
+  min-height:108px;
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
+  justify-content:flex-start;
   text-align:center;
   gap:6px;
-  transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease;
+  transition:transform 180ms ease,border-color 180ms ease,background-color 180ms ease;
 }
-.jcard:hover{
-  transform:translateY(-2px);
-  border-color:#003B70;
-  background:#e8f0fa;
-  box-shadow:0 4px 10px rgba(0,59,112,0.10);
+.jstep{
+  display:inline-block;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.3px;
+  color:var(--navy);
+  background:var(--sec);
+  border:1px solid var(--sec-line);
+  padding:2px 8px;
+  border-radius:999px;
 }
-.jcard svg{display:block;width:23px;height:23px;color:var(--navy)}
-.jcard span{font-size:11.5px;font-weight:700;color:var(--navy);line-height:1.25}
-.welcome-foot{
-  text-align:center;
-  font-size:12px;
+.jcard svg{display:block;width:23px;height:23px;color:var(--navy);margin-top:1px}
+.jcard .jtitle{font-size:12px;font-weight:800;color:var(--navy);line-height:1.25}
+.jcard .jsub{font-size:11px;font-weight:500;color:var(--mute);line-height:1.3}
+.trust-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:2px;
+}
+.trust-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:5px 10px;
+  font-size:11.5px;
+  font-weight:600;
   color:var(--mute);
-  margin:0;
+}
+.trust-badge svg{
+  display:block;
+  width:14px;
+  height:14px;
+  color:var(--navy);
+  flex:none;
 }
 
-/* Screen 2: 10 Simple Questions (Fixed Non-Scrollable) */
+/* ==========================================================================
+   Screen 2: 10 Simple Questions (Kahoot-Inspired Calm Answer Cards)
+   ========================================================================== */
 .screen-flex{
-  flex:1;
-  min-height:0;
+  flex:1 0 auto;
+  min-height:100%;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:6px;
+  gap:8px;
 }
 .screen-flex.ch-flex{
   justify-content:flex-start;
   gap:8px;
 }
 .quiz-mid{
-  flex:1 1 auto;
-  min-height:0;
+  flex:0 0 auto;
+  margin:auto 0;
   display:flex;
   flex-direction:column;
-  justify-content:center;
+  padding:4px 0;
 }
-.prog-row{display:flex;align-items:center;gap:10px;margin:3px 0}
+.prog-row{display:flex;align-items:center;gap:10px;margin:4px 0}
 .prog{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--navy);border-radius:4px;transition:width .25s}
-.pct{font-size:14px;font-weight:800;color:var(--navy);min-width:38px;text-align:right}
-.meta{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:var(--navy)}
-.part-line{font-size:14px;color:var(--mute);margin:3px 0 0}
+.prog i{display:block;height:100%;background:var(--navy);border-radius:4px;transition:width 220ms ease}
+.pct{font-size:13.5px;font-weight:800;color:var(--navy);min-width:38px;text-align:right}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:var(--navy)}
+.meta-sub{font-size:12px;font-weight:600;color:var(--mute)}
+.part-line{font-size:13.5px;font-weight:600;color:var(--mute);margin:2px 0 0}
+.calm-note{
+  font-size:12.5px;
+  color:var(--mute);
+  margin:0 0 8px;
+  line-height:1.4;
+}
 .q{
   font-size:clamp(16px,4.2vw,18px);
-  font-weight:500;
-  line-height:1.38;
-  margin:0 0 clamp(10px,1.6vh,14px);
+  font-weight:600;
+  line-height:1.42;
+  margin:0 0 clamp(12px,1.8vh,16px);
   color:var(--ink);
 }
 .q b{font-weight:800;color:var(--navy)}
-.opts{display:grid;gap:clamp(8px,1.2vh,10px)}
+
+/* Kahoot-Inspired Calm Answer Cards */
+.opts{display:grid;gap:clamp(8px,1.3vh,11px)}
 .opt{
   display:flex;
   align-items:center;
@@ -340,35 +483,95 @@ button{font:inherit;cursor:pointer}
   text-align:left;
   border:1.5px solid var(--line);
   background:var(--bg);
-  border-radius:11px;
-  padding:clamp(9px,1.35vh,12px) 15px;
-  min-height:clamp(46px,6.2vh,54px);
+  border-radius:12px;
+  padding:clamp(11px,1.5vh,14px) 15px;
+  min-height:clamp(50px,6.4vh,56px);
   color:var(--ink);
   font-size:clamp(15px,3.9vw,16px);
-  line-height:1.32;
+  font-weight:500;
+  line-height:1.34;
+  transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 160ms ease,box-shadow 180ms ease;
 }
-.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none;position:relative}
-.opt[aria-checked=true]{border-color:var(--navy);background:var(--surf);font-weight:700}
-.opt[aria-checked=true] .dot{border-color:var(--navy)}
-.opt[aria-checked=true] .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--navy)}
+.opt-label{flex:1}
+.opt .dot{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:2px solid #8c99ad;
+  flex:none;
+  position:relative;
+  transition:border-color 180ms ease,background-color 180ms ease;
+}
+.opt .opt-check{
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--navy);
+  color:#ffffff;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  opacity:0;
+  transform:scale(0.82);
+  transition:opacity 180ms ease,transform 180ms ease;
+}
+.opt .opt-check svg{display:block;width:13px;height:13px}
+
+.opt[aria-checked="true"]{
+  border-color:var(--navy);
+  background:var(--navy-soft);
+  color:var(--navy);
+  font-weight:700;
+  box-shadow:inset 4px 0 0 var(--navy);
+}
+.opt[aria-checked="true"] .dot{
+  border-color:var(--navy);
+  background:#ffffff;
+}
+.opt[aria-checked="true"] .dot::after{
+  content:"";
+  position:absolute;
+  inset:3px;
+  border-radius:50%;
+  background:var(--navy);
+}
+.opt[aria-checked="true"] .opt-check{
+  opacity:1;
+  transform:scale(1);
+}
+
 .opt.locked{cursor:default}
-.opt.good{border-color:var(--ok);background:var(--okbg);font-weight:600}
-.opt.bad{border-color:var(--yel);background:var(--warnbg)}
-.opt.good .letter{background:var(--ok);color:var(--bg)}
-.opt.bad .letter{background:var(--yel);color:var(--ink)}
+.opt.good{
+  border-color:var(--ok);
+  background:var(--okbg);
+  color:#176b3c;
+  font-weight:600;
+  box-shadow:inset 4px 0 0 var(--ok);
+}
+.opt.bad{
+  border-color:#d6a500;
+  background:var(--warnbg);
+  color:#704900;
+  box-shadow:inset 4px 0 0 #d6a500;
+}
+.opt.good .letter{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.bad .letter{background:var(--yel);border-color:#d6a500;color:var(--ink)}
+.opt.good .opt-check{opacity:1;transform:scale(1);background:var(--ok)}
+.opt.bad .opt-check{opacity:1;transform:scale(1);background:#b77900}
+
 .letter{
   width:30px;height:30px;border-radius:8px;background:var(--surf);
-  display:grid;place-items:center;font-weight:800;color:var(--navy);flex:none;font-size:15px;
+  border:1px solid var(--line);
+  display:grid;place-items:center;font-weight:800;color:var(--navy);flex:none;font-size:14.5px;
+  transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease;
 }
 .quiz-err{
-  margin-top:6px;
-  padding:6px 10px;
-  font-size:12px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  margin-top:8px;
+  padding:7px 11px;
+  font-size:12.5px;
 }
-.quiz-foot{padding-top:2px;flex:0 0 auto}
+.quiz-foot{padding-top:4px;flex:0 0 auto}
 .jump{
   display:grid;
   grid-template-columns:repeat(10,1fr);
@@ -385,8 +588,9 @@ button{font:inherit;cursor:pointer}
   padding:0;
   min-height:35px;
   height:35px;
+  transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease;
 }
-.jump button.done{background:var(--surf);border-color:var(--navy);color:var(--navy)}
+.jump button.done{background:var(--navy-soft);border-color:var(--navy);color:var(--navy)}
 .jump button.cur{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .jump button.miss{border-color:var(--red);color:var(--red);background:var(--errbg)}
 
@@ -401,6 +605,15 @@ button{font:inherit;cursor:pointer}
   flex-direction:column;
   gap:12px;
 }
+.res-sublabel{
+  text-align:center;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.4px;
+  color:var(--mute);
+  margin:0 0 2px;
+}
 .gauge-svg{max-width:265px;display:block;margin:0 auto}
 .gauge-arc{transition:opacity .35s ease}
 .score{text-align:center;margin:4px 0 6px}
@@ -408,75 +621,159 @@ button{font:inherit;cursor:pointer}
 .score span{color:var(--mute);font-size:16px}
 .chip{display:inline-block;border-radius:20px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--bg)}
 .tabs{display:flex;gap:6px;justify-content:center;font-size:12px;color:var(--mute)}
-.tabs span{flex:1;text-align:center;padding:7px 4px;border-radius:8px;background:var(--surf)}
-.tabs span.on{background:var(--navy);color:var(--bg);font-weight:700}
+.tabs span{flex:1;text-align:center;padding:7px 4px;border-radius:8px;background:var(--surf);border:1px solid var(--line)}
+.tabs span.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
 
-/* Screen 4: Interactive Challenge (Top-Anchored, Fixed Non-Scrollable) */
+/* Screen 4: Interactive Challenge (Calm, Non-Competitive) */
 .ch-mid{
-  flex:1 1 auto;
-  min-height:0;
+  flex:0 0 auto;
+  margin:auto 0;
   display:flex;
   flex-direction:column;
-  justify-content:center;
-  gap:12px;
+  gap:10px;
+  padding:4px 0;
 }
 .ch-opt{
-  min-height:clamp(50px,6.5vh,58px);
-  align-items:flex-start;
+  min-height:clamp(52px,6.6vh,60px);
+  align-items:center;
   padding:clamp(10px,1.4vh,13px) 13px;
-  font-size:clamp(15px,3.8vw,16px);
+  font-size:clamp(14.5px,3.8vw,15.5px);
+}
+.ch-status{
+  font-size:12px;
+  font-weight:700;
+  color:var(--navy);
+  background:var(--navy-soft);
+  border:1px solid #d3e2f4;
+  padding:3px 10px;
+  border-radius:999px;
 }
 .ch-note{
   font-size:13px;
   color:var(--mute);
-  margin:4px 0 0;
-  text-align:center;
+  margin:-4px 0 2px;
+  text-align:left;
 }
-.ch-slot{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.ch-inline-score{
+.ch-inline-done{
   display:inline-block;
-  margin-top:6px;
-  padding:3px 10px;
-  border-radius:14px;
+  margin-top:8px;
+  padding:4px 10px;
+  border-radius:999px;
   background:var(--navy);
   color:var(--bg);
   font-size:12px;
-  font-weight:800;
+  font-weight:700;
 }
 
-/* Screen 5: Personal Feedback (Natural Scrollable) */
+/* Screen 5: Personal Feedback (Dual-Dimension & Priority Action Plan) */
 .fb-wrap{
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:12px;
 }
 .fb-summary{
   font-size:13px;
   color:var(--mute);
   margin:0;
+  line-height:1.48;
+}
+.metric-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.metric-card{
+  padding:11px 12px;
+  border-radius:10px;
+  border-top-width:3px;
+}
+.metric-kicker{
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.3px;
+  color:var(--mute);
+  margin:0 0 3px;
+}
+.metric-val{
+  font-size:16px;
+  font-weight:800;
+  color:var(--navy);
+  margin:0 0 3px;
+  line-height:1.25;
+}
+.metric-note{
+  font-size:12px;
+  color:var(--mute);
+  margin:0;
+  line-height:1.35;
 }
 .fb-grid{
   display:grid;
-  gap:8px;
+  gap:10px;
 }
 .fb-card{
-  padding:10px 12px;
+  padding:12px 14px;
   border-radius:10px;
 }
 .fb-card h2{
   font-size:14px;
-  margin:0 0 4px;
+  margin:0 0 5px;
 }
 .fb-card p{
   margin:0;
   font-size:13px;
+  line-height:1.45;
+}
+.prio-list{
+  list-style:none;
+  padding:0;
+  margin:4px 0 0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.prio-item{
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:9px 11px;
+}
+.prio-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin-bottom:3px;
+}
+.prio-idx{
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--navy);
+}
+.prio-tag{
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 7px;
+  border-radius:999px;
+}
+.prio-tag.high{background:var(--errbg);color:var(--red)}
+.prio-tag.mod{background:var(--warnbg);color:var(--warn)}
+.prio-issue{
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  margin:0 0 3px;
+  line-height:1.38;
+}
+.prio-rec{
+  font-size:12.5px;
+  color:var(--mute);
+  margin:0;
   line-height:1.4;
 }
-ul.clean{margin:0;padding-left:18px;font-size:13px;line-height:1.4}
+.prio-rec b{color:var(--navy)}
+ul.clean{margin:0;padding-left:18px;font-size:13px;line-height:1.45}
 ul.clean li{margin-bottom:4px}
 ul.clean li:last-child{margin-bottom:0}
 .sec-sub{
@@ -496,7 +793,7 @@ ul.clean li:last-child{margin-bottom:0}
   border-top-width:3px;
 }
 .two h3{margin:0 0 4px;font-size:13px;line-height:1.25}
-.two p{margin:0;font-size:12px;line-height:1.36}
+.two p{margin:0;font-size:12px;line-height:1.38}
 .faq-grid{display:grid;gap:6px}
 details{
   border:1px solid var(--line);
@@ -514,15 +811,15 @@ summary{
 details p{
   color:var(--mute);
   font-size:12.5px;
-  line-height:1.4;
+  line-height:1.42;
   margin:0 0 10px;
 }
 
-/* Screen 6: Tips & Collapsible Optional Digital Badge (Natural Scrollable) */
+/* Screen 6: Tips & Collapsible Optional Digital Badge */
 .tips-layout{
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:12px;
 }
 .tips-card{
   padding:12px 14px;
@@ -536,23 +833,27 @@ details p{
 .tips li{
   display:flex;
   gap:10px;
-  padding:7px 0;
+  padding:8px 7px;
+  margin:0 -7px;
+  border-radius:8px;
   border-bottom:1px solid var(--line);
   align-items:flex-start;
+  transition:background-color 180ms ease;
 }
-.tips li:last-child{border:0;padding-bottom:2px}
+.tips li:last-child{border-bottom:0;padding-bottom:2px}
 .tips .n{
   width:22px;height:22px;border-radius:50%;
   background:var(--yel);color:var(--ink);font-weight:800;
   display:grid;place-items:center;flex:none;font-size:12px;margin-top:1px;
 }
 .tips b{font-size:13.5px;color:var(--ink)}
-.tips .small{font-size:12.5px;line-height:1.35;margin-top:1px}
+.tips .small{font-size:12.5px;line-height:1.38;margin-top:1px}
 .badge-acc{
   border:1px solid var(--line);
   border-radius:12px;
   padding:0;
   background:var(--bg);
+  box-shadow:var(--elev);
   overflow:hidden;
 }
 .badge-acc summary{
@@ -578,13 +879,14 @@ details p{
 }
 .badge-acc-chev{
   display:inline-block;
-  transition:transform .2s;
+  transition:transform 180ms ease;
   font-size:13px;
   color:var(--navy);
 }
 .badge-acc[open] .badge-acc-chev{transform:rotate(180deg)}
 .badge-acc[open] summary{border-bottom:1px solid var(--line)}
 .badge-acc-body{padding:12px 14px}
+.badge-acc[open] .badge-acc-body{animation:stepReveal 190ms ease-out both}
 .field-row{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -602,6 +904,11 @@ input[type=text]{
   min-height:40px;
   background:var(--bg);
   color:var(--ink);
+  transition:border-color 180ms ease,box-shadow 180ms ease;
+}
+input[type=text]:focus{
+  border-color:var(--navy);
+  box-shadow:0 0 0 3px rgba(0,59,112,.10);
 }
 .badgeimg{
   display:block;
@@ -615,32 +922,77 @@ input[type=text]{
   background:#fff;
 }
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.row .btn{min-width:120px;min-height:42px;padding:10px 12px;font-size:13.5px}
+.row .btn{min-width:120px;height:42px;min-height:42px;padding:0 12px;font-size:13.5px}
 .summary-bar{display:flex;flex-direction:column;gap:6px}
-.summary-bar .btn{min-height:42px;padding:10px 12px;font-size:13.5px}
+.summary-bar .btn{height:42px;min-height:42px;padding:0 12px;font-size:13.5px}
 
-/* Extra-short phone viewports: preserve readable text without enabling scroll */
-@media (max-height:620px){
-  #shell.is-fixed main{padding-top:5px;padding-bottom:4px}
-  #shell.is-fixed .screen-flex{gap:4px}
-  #shell.is-fixed .q{font-size:14.5px;line-height:1.25;margin-bottom:6px}
-  #shell.is-fixed .opts{gap:5px}
-  #shell.is-fixed .opt{min-height:39px;padding:6px 10px;font-size:13.5px}
-  #shell.is-fixed .ch-mid{gap:7px}
-  #shell.is-fixed .ch-opt{min-height:42px;padding:7px 10px;font-size:13.5px}
-  #shell.is-fixed .msg{font-size:11.8px;padding:7px 9px;line-height:1.3}
-  #shell.is-fixed .jump button{min-height:26px;height:26px}
+/* ==========================================================================
+   Responsive Desktop / Laptop Layout (>= 768px)
+   ========================================================================== */
+@media (min-width:768px){
+  body:not(.is-fixed){
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    padding:20px 16px;
+  }
+  #shell{
+    max-width:720px;
+    margin:auto;
+    min-height:auto;
+    border-radius:16px;
+    border:1px solid var(--line);
+    box-shadow:0 6px 22px rgba(0,59,112,0.06);
+  }
+  #shell header.top{
+    border-top-left-radius:15px;
+    border-top-right-radius:15px;
+    overflow:hidden;
+  }
+  #shell .bar{
+    border-bottom-left-radius:15px;
+    border-bottom-right-radius:15px;
+    padding:12px 24px 14px;
+  }
+  #shell.is-fixed{
+    margin:0 auto;
+    height:100vh;
+    height:100dvh;
+    border-radius:0;
+    border-top:0;
+    border-bottom:0;
+    box-shadow:0 6px 22px rgba(0,59,112,0.06);
+  }
+  #shell.is-fixed header.top,
+  #shell.is-fixed .bar{
+    border-radius:0;
+  }
+  main{
+    padding:20px 24px 26px;
+  }
+  .hero-card{
+    display:grid;
+    grid-template-columns:1.32fr 0.68fr;
+    align-items:center;
+    gap:16px;
+    padding:18px;
+  }
+  .hero-copy{order:1}
+  .hero-box{order:2;padding:12px}
+  .wf-pills{flex-wrap:nowrap;gap:4px}
+  .wf-pill{font-size:11px;padding:4px 7px}
+  .journey-grid{gap:12px}
+  .jcard{padding:14px 10px}
+  #shell.is-fixed main{
+    padding:16px 24px 16px;
+  }
+  .fb-grid{gap:12px}
+  .tips-card{padding:16px 18px}
+  .tips li{padding:10px 8px}
 }
 
-/* Narrow phones (<380px): 5x2 compact jumper & stacked badge inputs */
-@media (max-width:379px){
-  .jump{grid-template-columns:repeat(5,1fr);gap:4px}
-  .jump button{min-height:28px;height:28px;font-size:11.5px}
-  .field-row{grid-template-columns:1fr}
-  .two{gap:6px}
-}
-
-/* Compact Height Safeguard ONLY for Fixed Screens (e.g. 360x640, 375x667) */
+/* Compact Height Safeguard for Fixed Screens (e.g. 360x640, 375x667) */
 @media (max-height:700px){
   #shell.is-fixed .mhead{padding:calc(7px + env(safe-area-inset-top)) 14px 6px}
   #shell.is-fixed .mhead .brand{font-size:18.5px}
@@ -648,215 +1000,119 @@ input[type=text]{
   #shell.is-fixed .sechead{min-height:36px;padding:4px 42px}
   #shell.is-fixed .sechead-title{font-size:14px}
   #shell.is-fixed .sechead-ico,#shell.is-fixed .sechead-ico svg{width:20px;height:20px}
-  #shell.is-fixed main{padding:7px 14px 6px}
-  #shell.is-fixed .bar{padding:7px 14px calc(7px + env(safe-area-inset-bottom))}
-  #shell.is-fixed .btn{min-height:40px;padding:8px 12px;font-size:13.5px}
-  #shell.is-fixed .q{font-size:15.5px;line-height:1.32;margin:0 0 8px}
+  #shell.is-fixed main{padding:8px 14px 10px}
+  #shell.is-fixed .bar{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+  #shell.is-fixed .btn{height:44px;min-height:44px;padding:0 12px;font-size:13.5px}
+  #shell.is-fixed .calm-note{font-size:12px;margin-bottom:5px}
+  #shell.is-fixed .q{font-size:15.5px;line-height:1.34;margin:0 0 9px}
   #shell.is-fixed .opts{gap:7px}
-  #shell.is-fixed .opt{min-height:43px;padding:8px 12px;font-size:14.5px}
-  #shell.is-fixed .opt .dot{width:19px;height:19px}
-  #shell.is-fixed .ch-mid{gap:9px}
-  #shell.is-fixed .ch-opt{min-height:46px;padding:8px 11px;font-size:14.5px}
+  #shell.is-fixed .opt{min-height:45px;padding:8px 12px;font-size:14.5px}
+  #shell.is-fixed .opt .dot{width:18px;height:18px}
+  #shell.is-fixed .ch-mid{gap:8px}
+  #shell.is-fixed .ch-opt{min-height:46px;padding:8px 11px;font-size:14px}
   #shell.is-fixed .jump button{min-height:29px;height:29px;font-size:12px}
-  #shell.is-fixed .msg{font-size:12.5px;padding:8px 10px;line-height:1.34}
+  #shell.is-fixed .msg{font-size:12.5px;padding:8px 10px;line-height:1.36}
 }
 
-
-/* ================================================================
-   Interaction polish: answer cards, gauge and personal feedback
-   Desktop hover is limited to true hover devices. Touch uses :active.
-   ================================================================ */
-.opt,
-.ch-opt,
-.fb-card,
-.two .card,
-.faq-grid details,
-.result-chip {
-  transition: background-color .18s ease, border-color .18s ease,
-              color .18s ease, transform .18s ease,
-              box-shadow .18s ease, opacity .18s ease;
+/* Extra-short phone viewports (501px–620px height) */
+@media (max-height:620px){
+  #shell.is-fixed main{padding-top:6px;padding-bottom:6px}
+  #shell.is-fixed .screen-flex{gap:5px}
+  #shell.is-fixed .calm-note{font-size:11.5px;margin-bottom:4px}
+  #shell.is-fixed .q{font-size:14.5px;line-height:1.28;margin-bottom:6px}
+  #shell.is-fixed .opts{gap:5px}
+  #shell.is-fixed .opt{min-height:40px;padding:6px 10px;font-size:13.5px}
+  #shell.is-fixed .ch-mid{gap:6px}
+  #shell.is-fixed .ch-note{font-size:11.8px;margin:-2px 0 0}
+  #shell.is-fixed .ch-opt{min-height:42px;padding:7px 10px;font-size:13.5px}
+  #shell.is-fixed .msg{font-size:12px;padding:7px 9px;line-height:1.32}
+  #shell.is-fixed .jump button{min-height:28px;height:28px}
 }
 
+/* Landscape Phones & Heavy Browser Zoom Fallback (<= 500px viewport height) */
+@media (max-height:500px){
+  html.is-fixed,body.is-fixed{
+    height:auto;
+    min-height:100%;
+    overflow:visible;
+  }
+  #shell.is-fixed{
+    height:auto;
+    max-height:none;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow:visible;
+  }
+  #shell.is-fixed header.top{position:sticky;top:0}
+  .bar,#shell.is-fixed .bar{position:static;margin-top:auto}
+  #shell.is-fixed main{flex:0 0 auto;overflow:visible;padding:10px 16px 16px}
+  #shell.is-fixed .screen-flex{min-height:0;gap:10px}
+  #shell.is-fixed .quiz-mid,#shell.is-fixed .ch-mid{margin:0}
+}
+
+/* Narrow phones (<380px) */
+@media (max-width:379px){
+  .jump{grid-template-columns:repeat(5,1fr);gap:4px}
+  .jump button{min-height:28px;height:28px;font-size:11.5px}
+  .field-row,.metric-grid{grid-template-columns:1fr}
+  .journey-grid{grid-template-columns:1fr}
+  .jcard{min-height:0;padding:10px 12px}
+  .two{gap:6px}
+}
+
+/* Calm Desktop Hover & Mobile Touch Press States (160–180ms) */
 @media (hover:hover) and (pointer:fine) {
+  .btn:not(.ghost):not(.yel):not(:disabled):hover {
+    background:#002f5a;
+    transform:translateY(-1px);
+  }
+  .btn.ghost:hover {background:var(--navy-soft)}
+  .btn.yel:hover {background:#f2b900}
   .opt:not(.locked):not([aria-checked="true"]):hover,
   .ch-opt:not(.locked):hover {
-    background:#eaf2fb;
+    background:var(--navy-soft);
     border-color:var(--navy);
-    transform:translateY(-2px);
-    box-shadow:0 3px 9px rgba(0,59,112,.10);
+    transform:translateY(-1px);
   }
   .opt[aria-checked="true"]:hover {
-    background:#e2edf9;
+    background:var(--navy-tint);
     border-color:var(--navy);
   }
-  .fb-card:hover,
-  .two .card:hover {
-    transform:translateY(-3px);
-    background:#f8fafc;
-    box-shadow:0 5px 12px rgba(0,59,112,.09);
-    border-color:#aebdce;
-  }
-  .faq-grid details:hover {
+  .jcard:hover {
     border-color:var(--navy);
-    background:#fbfcfe;
+    background:var(--navy-soft);
+    transform:translateY(-1px);
   }
+  .tips li:hover {background:var(--navy-soft)}
+  .badge-acc:hover {border-color:var(--navy)}
+  .badge-acc summary:hover {background:var(--navy-soft)}
+  #cp:hover {background:var(--navy);border-color:var(--navy);color:#ffffff}
 }
 
 .opt:not(.locked):active,
-.ch-opt:not(.locked):active,
-.fb-card:active,
-.two .card:active {
-  transform:scale(.985);
-  background:#eaf2fb;
+.ch-opt:not(.locked):active {
+  transform:scale(0.988);
+  background:var(--navy-tint);
 }
-
-.opt[aria-checked="true"] {
-  border-color:var(--navy);
-  background:#eaf2fb;
-  font-weight:700;
-}
-.opt[aria-checked="true"] .dot {border-color:var(--navy)}
-.opt[aria-checked="true"] .dot::after {
-  content:"";
-  position:absolute;
-  inset:3px;
-  border-radius:50%;
-  background:var(--navy);
-}
-
-/* Selected challenge states always override hover states. */
-.ch-opt.good,
-.ch-opt.good:hover {
+.ch-opt.good,.ch-opt.good:hover {
   border-color:var(--ok);
   background:var(--okbg);
   color:#176b3c;
-  box-shadow:none;
   transform:none;
 }
-.ch-opt.bad,
-.ch-opt.bad:hover {
+.ch-opt.bad,.ch-opt.bad:hover {
   border-color:#d6a500;
   background:var(--warnbg);
   color:#704900;
-  box-shadow:none;
   transform:none;
 }
-.ch-opt.locked {cursor:default}
-
-.fb-card {will-change:transform}
-.two .card {border-left:1px solid var(--line)}
-.fb-card:focus-within,
-.two .card:focus-within {border-color:var(--navy)}
 
 .gauge-svg {overflow:visible}
 .gauge-arc {opacity:.28;transition:opacity .55s ease,stroke-width .55s ease}
 .gauge-arc.is-active {opacity:1;stroke-width:27}
-#gaugeNeedle {stroke-width:5;filter:drop-shadow(0 2px 2px rgba(20,33,58,.22))}
-.result-chip {animation:resultReveal .45s ease-out both}
-@keyframes resultReveal {
-  from {opacity:0;transform:translateY(5px) scale(.97)}
-  to {opacity:1;transform:translateY(0) scale(1)}
-}
-
-summary {transition:color .18s ease}
-summary:active {color:var(--red)}
+#gaugeNeedle {stroke-width:5;filter:drop-shadow(0 2px 2px rgba(20,33,58,.18))}
+.result-chip {animation:stepReveal 220ms ease-out both}
 details[open] {border-color:var(--navy);background:#fbfcfe}
-
-@media (prefers-reduced-motion:reduce) {
-  .opt,.ch-opt,.fb-card,.two .card,.faq-grid details,.result-chip,
-  .gauge-arc {transition:none!important;animation:none!important}
-}
-
-
-
-/* ==========================================================================
-   Screen 6 Micro-interactions: Tips, Badge, Copy and Restart
-   Subtle effects only. Existing layout and application logic are preserved.
-   ========================================================================== */
-.tips li{
-  border-radius:8px;
-  padding:8px 7px;
-  margin:0 -7px;
-  transition:background-color .18s ease, transform .18s ease;
-}
-.tips .n{
-  transition:transform .18s ease, background-color .18s ease;
-}
-@media (hover:hover) and (pointer:fine){
-  .tips li:hover{
-    background:#f3f7fc;
-    transform:translateX(2px);
-  }
-  .tips li:hover .n{
-    transform:scale(1.08);
-    background:#f2b900;
-  }
-  .badge-acc:hover{
-    border-color:var(--navy);
-  }
-  .badge-acc summary:hover{
-    background:#eaf2fb;
-  }
-  #cp:hover{
-    background:var(--navy);
-    border-color:var(--navy);
-    color:#fff;
-  }
-  #restart:hover{
-    background:#f2b900;
-    box-shadow:0 3px 8px rgba(20,33,58,.10);
-  }
-}
-.tips li:active{
-  background:#eaf2fb;
-  transform:scale(.995);
-}
-.badge-acc{
-  transition:border-color .18s ease,background-color .18s ease;
-}
-.badge-acc summary{
-  transition:background-color .18s ease,color .18s ease;
-}
-.badge-acc summary:focus-visible{
-  outline:3px solid var(--yel);
-  outline-offset:-3px;
-  border-radius:10px;
-}
-.badge-acc[open] .badge-acc-body{
-  animation:badgeContentReveal .24s ease-out both;
-}
-@keyframes badgeContentReveal{
-  from{opacity:0;transform:translateY(-4px)}
-  to{opacity:1;transform:translateY(0)}
-}
-input[type=text]{
-  transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
-}
-input[type=text]:focus{
-  border-color:var(--navy);
-  box-shadow:0 0 0 3px rgba(0,59,112,.10);
-}
-#cp,#restart{
-  transition:background-color .18s ease,border-color .18s ease,
-             color .18s ease,transform .12s ease,box-shadow .18s ease;
-}
-#cp:active,#restart:active{
-  transform:scale(.98);
-  box-shadow:none;
-}
-#cp:focus-visible,#restart:focus-visible{
-  outline:3px solid var(--yel);
-  outline-offset:2px;
-}
-@media (prefers-reduced-motion:reduce){
-  .tips li,.tips .n,.badge-acc,.badge-acc summary,
-  .badge-acc[open] .badge-acc-body,input[type=text],#cp,#restart{
-    transition:none!important;
-    animation:none!important;
-    transform:none!important;
-  }
-}
-
 </style>
 </head>
 <body>
@@ -873,13 +1129,14 @@ input[type=text]:focus{
     </div>
   </header>
   <main id="main" tabindex="-1"></main>
-  <div class="bar" id="bar"></div>
+  <div class="bar" id="bar" role="region" aria-label="Screen actions"></div>
+  <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 </div>
 
 <script>
 "use strict";
 
-/* ---------- Assessment Questions (A-04: Copy Consistency Applied) ---------- */
+/* ---------- Assessment Questions (10 Items: 5 Part A Direct + 5 Part B Reverse-Scored) ---------- */
 var OPTS=["Never","Rarely","Sometimes","Often","Always"];
 var Q=[
  {p:"A",t:"I ask AI for the answer before trying to solve a problem on my own.",rev:0,
@@ -903,38 +1160,56 @@ var Q=[
  {p:"B",t:"I review, edit, and improve AI-generated answers in my own words before submitting.",rev:1,
   s:"You review and improve AI answers in your own words before submitting.",i:"You submit AI answers with little review or editing.",r:"Only submit work you can explain clearly in lab tests or Q&A."}
 ];
-var LBL=["asking AI first", "copying AI answers without understanding", "relying on AI for programming", "letting AI write full assignments", "feeling stuck without AI", "checking AI answers against your notes", "trying problems on your own first", "drafting your own outline first", "reading AI explanations carefully", "reviewing and editing AI answers"];
 var PART={A:"Part A: AI-Reliance Habits",B:"Part B: Independent Learning Habits"};
-var GENERAL=["Think first: spend 10 minutes trying the problem before you ask AI.","Verify outputs: cross-check AI code and facts with your lecture notes.","Own your work: only submit what you can explain in your own words."];
-var TIER=[
- {k:"Low",name:"Independent AI Thinker",min:10,max:22,col:"#1f8a4c",txt:"You use AI as a helpful support tool while keeping strong independent learning habits."},
- {k:"Moderate",name:"Balanced AI Explorer",min:23,max:35,col:"#e0a200",txt:"You balance AI help with your own effort, but some shortcuts may weaken your skills over time."},
- {k:"High",name:"AI Awareness Builder",min:36,max:50,col:"#CF0A2C",txt:"Your responses indicate high AI reliance. Build stronger independent learning and verification habits."}
+var GENERAL=[
+  "Think first: spend 10 minutes trying the problem before you ask AI.",
+  "Verify outputs: cross-check AI code and facts with your lecture notes.",
+  "Own your work: only submit what you can explain in your own words."
 ];
+var METHOD_NOTE="These results are based on self-reported responses. They are intended for reflection and awareness, not as a validated psychological or diagnostic measure of AI dependency.";
+var TIER=[
+ {k:"Low",label:"Lower self-reported AI reliance",short:"Lower reliance",name:"Independent AI Thinker",min:10,max:22,col:"#1f8a4c",txt:"Your responses indicate lower self-reported AI reliance, using AI as a support tool while maintaining independent learning habits."},
+ {k:"Moderate",label:"Moderate self-reported AI reliance",short:"Moderate reliance",name:"Balanced AI Explorer",min:23,max:35,col:"#e0a200",txt:"Your responses indicate moderate self-reported AI reliance, balancing AI support with your own effort while leaving room to strengthen independent habits."},
+ {k:"High",label:"Higher self-reported AI reliance",short:"Higher reliance",name:"AI Awareness Builder",min:36,max:50,col:"#CF0A2C",txt:"Your responses indicate higher self-reported AI reliance. Building steady think-first and verification habits can support greater confidence in coursework."}
+];
+var CALM_PROMPTS=[
+  "There are no right or wrong answers. Be honest with yourself.",
+  "Take your time. Choose what best describes your usual approach.",
+  "Think about how you normally use AI in your coursework.",
+  "One step at a time. Be honest with yourself.",
+  "Choose what best describes your usual approach."
+];
+
+/* ---------- Interactive Challenge Scenarios (6 Scenarios, Supportive Non-Competitive Copy) ---------- */
 var SC=[
  {t:"Programming Error",q:"You encounter an error in your Java programming assignment. What should you do first?",best:1,
   o:["Ask ChatGPT to fix the entire code","Read the error message and try to identify the problem","Copy code from the internet"],
-  f:["Asking AI to fix the whole code skips the part where you learn. You may not be able to explain the fix when your lecturer asks.","Reading the error message first builds your debugging skill, which you need in lab tests. Well done.","Code from the internet may not fit your task or your syllabus, and copying it teaches you very little."],
-  tip:"Tip: spend 10 to 15 minutes tracing the error yourself. If you are still stuck, ask AI for a hint, not the full solution."},
+  f:["Asking AI to fix the whole code skips the part where you practise troubleshooting, which makes it harder to explain the fix later.","Reading the error message first builds your debugging skill and prepares you for lab tests.","Code from the internet may not fit your task or your syllabus, and copying it teaches you very little."],
+  tip:"Spend 10 to 15 minutes tracing the error yourself. If you are still stuck, ask AI for a hint rather than the full solution."},
  {t:"Assignment Writing",q:"You need to write a report for your assignment. What is the best first step?",best:1,
   o:["Ask AI to write the complete report","Understand the assignment requirements and prepare your own outline","Copy an AI-generated report"],
-  f:["A report written fully by AI is not your own work, and it may break your course rules.","Your own outline shows that you understand the task. AI can then help you improve the wording.","Copying an AI report risks plagiarism, and you may not be able to explain it later."],
-  tip:"Tip: write your own outline first. Use AI afterwards to check structure or grammar."},
+  f:["Letting AI write the whole report leaves out your own thinking and may conflict with your course guidelines.","Preparing your own outline shows that you understand the task, and AI can then help refine your wording.","Copying an AI report carries plagiarism risks and makes it harder to defend your work."],
+  tip:"Write your own outline first. Use AI afterwards to check structure or grammar."},
  {t:"Understanding Lecture Topics",q:"You do not understand a topic from your lecture notes. What do you do?",best:0,
   o:["Ask AI to explain the topic in simple language and check the explanation against your notes","Copy the AI answer without reading it","Skip the topic"],
-  f:["Asking AI to explain and then checking against your notes uses AI to learn, not to replace your thinking.","Copying without reading means you learn nothing, and you may copy a mistake.","Skipping the topic leaves a gap that grows bigger before the test."],
-  tip:"Tip: after AI explains, close the chat and write the explanation again in your own words."},
+  f:["Using AI to explain a concept and then verifying it against your notes turns AI into a helpful study partner.","Copying without reading means you miss the learning step and could carry over an error.","Skipping the topic leaves a gap that tends to grow bigger before tests."],
+  tip:"After AI explains a topic, close the chat and summarise it again in your own words."},
  {t:"AI-Generated Information",q:"ChatGPT gives you statistics and references for your assignment. What do you do?",best:1,
   o:["Use everything immediately","Verify the information using reliable sources","Assume the information is correct"],
-  f:["AI can invent statistics and references that look real. Using them directly is risky.","Checking with reliable sources protects your work from false facts.","A confident answer is not always a correct one. AI can make mistakes."],
-  tip:"Tip: open every reference link and confirm that it exists before you cite it."},
+  f:["AI can generate statistics and references that look real but do not exist, so using them directly is risky.","Checking with reliable sources protects your assignment from inaccurate claims.","A confident AI reply can still contain mistakes, so a quick check is always worthwhile."],
+  tip:"Open every reference link and confirm that it exists before you cite it."},
  {t:"Solving Problems Independently",q:"You have a programming exercise to complete. How should you approach it?",best:1,
   o:["Let AI solve the entire exercise","Try solving it yourself first, then use AI for guidance when needed","Copy a friend's AI-generated solution"],
-  f:["If AI solves everything, you do not practise, and lab tests will feel much harder.","Trying to solve the problem yourself first strengthens your critical thinking and prepares you for lab tests and Q&A.","A friend's AI solution is not your own work, and it may not even be correct."],
-  tip:"Tip: attempt the exercise first, then ask AI to explain only the part you are stuck on."}
+  f:["If AI solves every exercise, you miss hands-on practice and lab tests can feel much harder.","Attempting the problem yourself first strengthens your critical thinking and prepares you for Q&A.","Using a friend's AI solution skips your own practice and may not even be accurate."],
+  tip:"Attempt the exercise first, then ask AI to explain only the specific part where you are stuck."},
+ {t:"Group Coding & Syllabus Check",q:"A teammate shares ChatGPT code using advanced syntax not taught in your lecture notes, and you do not understand it. What should you do before submitting?",best:1,
+  o:["Ask AI what it means and submit it as-is","Discuss with your team, check against lecture notes, and simplify the code so everyone understands it","Submit it immediately to beat the deadline"],
+  f:["Asking AI to explain is a helpful start, but submitting out-of-syllabus code without verifying or simplifying it can still cause trouble during Q&A.","Reviewing with your team, matching your lecture notes, and simplifying the code ensures everyone understands and can explain the work.","Submitting code nobody understands makes it difficult to answer when a lecturer asks how it works."],
+  tip:"Always compare AI code with your lecture slides and simplify any syntax outside your syllabus."}
 ];
+
 var FAQ=[
- ["Does a high score mean I must stop using AI?","No. The goal is not to ban AI, but to move from blind copy-pasting to a think-first workflow where AI strengthens your learning."],
+ ["Does a higher score mean I must stop using AI?","No. The goal is not to ban AI, but to move from blind copy-pasting to a think-first workflow where AI strengthens your learning."],
  ["Is my score or badge data stored anywhere?","No. Everything runs in your browser. There is no login, no database and no tracking. If you refresh the page, your answers are gone."]
 ];
 var TIPS=[
@@ -952,7 +1227,7 @@ var SEC_HEAD={
  tips:{ico:"b",title:"Tips & Digital Badge"}
 };
 
-/* ---------- Balanced Challenge Randomisation (2-2-1 across A, B, C) ---------- */
+/* ---------- Balanced Challenge Randomisation (2-2-2 across A, B, C for 6 Scenarios) ---------- */
 function shuffle(arr){
  var a=arr.slice();
  for(var i=a.length-1;i>0;i--){
@@ -962,10 +1237,7 @@ function shuffle(arr){
  return a;
 }
 function buildChallengeOrder(){
- var extra=Math.floor(Math.random()*3);
- var pool=[0,0,1,1,2,2];
- pool.splice(extra*2,1);
- var targets=shuffle(pool);
+ var targets=shuffle([0,0,1,1,2,2]);
  return SC.map(function(sc,idx){
   var targetPos=targets[idx];
   var distractors=[];
@@ -988,7 +1260,7 @@ var S={
  ans:new Array(10).fill(0),
  miss:[],
  ci:0,
- pick:new Array(5).fill(-1),
+ pick:new Array(SC.length).fill(-1),
  chOrder:buildChallengeOrder(),
  name:"",
  matric:"",
@@ -997,11 +1269,6 @@ var S={
  endTime:null
 };
 
-var advanceTimer=null;
-function clearAdvanceTimer(){
- if(advanceTimer!==null){clearTimeout(advanceTimer);advanceTimer=null}
-}
-
 var gaugeRaf=null;
 function cancelGaugeAnim(){
  if(gaugeRaf!==null){cancelAnimationFrame(gaugeRaf);gaugeRaf=null}
@@ -1009,6 +1276,13 @@ function cancelGaugeAnim(){
 
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+function announce(msg){
+ var el=$("live");
+ if(!el)return;
+ el.textContent="";
+ setTimeout(function(){el.textContent=msg},30);
+}
 
 /* ---------- Completion Time Helpers ---------- */
 function formatDuration(ms){
@@ -1023,9 +1297,12 @@ function completionTime(){
  return formatDuration(Math.max(0,end-S.startTime));
 }
 
-/* ---------- Section Header Inline SVG Icons ---------- */
+/* ---------- Inline SVG Icons ---------- */
+function checkIcon(){
+ return '<span class="opt-check" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>';
+}
 function secIcon(k){
- var c='xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+ var c='xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
  if(k==="q")return '<svg '+c+'><path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-3 3v-3H6a2 2 0 0 1-2-2V6z"/><path d="M17 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L14.5 18H11"/><path d="M9.6 7.4a1.4 1.4 0 0 1 2.7.5c0 1-1.3 1.2-1.3 2"/><circle cx="11" cy="11.6" r=".6" fill="currentColor" stroke="none"/></svg>';
  if(k==="r")return '<svg '+c+'><circle cx="12" cy="12" r="9"/><path d="M7.5 14.5a5 5 0 0 1 9 0"/><line x1="12" y1="14" x2="15.2" y2="9.6"/><circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg>';
  if(k==="c")return '<svg '+c+'><path d="M9 4h6v2.5a1.5 1.5 0 1 0 3 0V9h2v6h-2.5a1.5 1.5 0 1 0 0 3H15v2H9v-2.5a1.5 1.5 0 1 0-3 0V15H4V9h2.5a1.5 1.5 0 1 0 0-3H9V4z"/></svg>';
@@ -1040,41 +1317,77 @@ function renderSectionHeader(){
  h.hidden=false;
 }
 
-/* ---------- Scoring Logic (10-50, Reverse-Scored Part B) ---------- */
-function risk(i){var v=S.ans[i];return Q[i].rev?6-v:v}
-function total(){var t=0;for(var i=0;i<10;i++)t+=risk(i);return t}
-function tierOf(s){return TIER.filter(function(t){return s>=t.min&&s<=t.max})[0]}
-function chScore(){var n=0;for(var i=0;i<5;i++)if(S.pick[i]===SC[i].best)n++;return n}
-function chDone(){return S.pick.filter(function(p){return p>=0}).length}
+/* ---------- Scoring Logic (10–50, Reverse-Scored Part B, 6 Challenge Scenarios) ---------- */
+function risk(i){
+ var v=S.ans[i];
+ if(!v)return 0;
+ return Q[i].rev?(6-v):v;
+}
+function total(){
+ var t=0;
+ for(var i=0;i<Q.length;i++)t+=risk(i);
+ return t;
+}
+function tierOf(s){
+ return TIER.filter(function(t){return s>=t.min&&s<=t.max})[0]||TIER[0];
+}
+function chScore(){
+ var n=0;
+ for(var i=0;i<SC.length;i++)if(S.pick[i]===SC[i].best)n++;
+ return n;
+}
+function chDone(){
+ return S.pick.filter(function(p){return p>=0}).length;
+}
+function decisionBand(c){
+ if(c>=5)return {label:"Strong",col:"#1f8a4c",note:"You consistently chose thoughtful, think-first approaches."};
+ if(c>=3)return {label:"Developing",col:"#b77900",note:"Solid judgement overall, with a few scenarios worth revisiting."};
+ return {label:"Building Awareness",col:"#003B70",note:"Review the scenario takeaways to strengthen your decision-making habits."};
+}
 
-/* ---------- Personal Feedback Engine ---------- */
+/* ---------- Personal Feedback Engine (Up to 3 Priority Areas + Paired Recommendations) ---------- */
 function feedback(){
  var r=Q.map(function(q,i){return {i:i,v:risk(i)}});
  var minV=Math.min.apply(null,r.map(function(x){return x.v}));
- var maxV=Math.max.apply(null,r.map(function(x){return x.v}));
+ var c=chScore();
+ var t=tierOf(total());
+ var db=decisionBand(c);
  var out={};
+
  if(minV<=2){
   var low=r.filter(function(x){return x.v===minV});
-  out.strength=Q[low[0].i].s+(low.length>=6?" (Most of your habits are at this level.)":low.length>1?" ("+(low.length-1)+" other habit"+(low.length>2?"s":"")+" scored at the same level.)":"");
- }else if(minV===3)out.strength="Your answers sit in the middle, so you already have some good habits to build on.";
- else out.strength="Taking this self-check honestly is a good first step. Small changes can build strong habits quickly.";
- var c=chScore();
- out.chStrength=c>=4?"You scored "+c+"/5 on the Interactive Challenge.":"";
- if(maxV>=4){
-  var hi=r.filter(function(x){return x.v===maxV});
-  out.improve=Q[hi[0].i].i+(hi.length>=6?" (Most of your habits are at this risk level.)":hi.length>1?" ("+(hi.length-1)+" other habit"+(hi.length>2?"s":"")+" scored at the same risk level.)":"");
- }else if(maxV===3){
-  var m=r.filter(function(x){return x.v===3});
-  out.improve="Nothing is high risk. The habit to polish first is "+LBL[m[0].i]+".";
- }else out.improve="No high-risk habits found. Keep using AI in a think-first way.";
- out.chImprove=c<=2?"You scored "+c+"/5 on the Interactive Challenge. Review the scenarios you missed.":"";
- var recs=r.filter(function(x){return x.v>=3}).sort(function(a,b){return b.v-a.v||a.i-b.i}).slice(0,3).map(function(x){return Q[x.i].r});
- for(var k=0;recs.length<3&&k<GENERAL.length;k++)recs.push(GENERAL[k]);
- out.recs=recs;
+  out.strength=Q[low[0].i].s+(low.length>=6?" (Most of your self-reported habits are at this level.)":low.length>1?" ("+(low.length-1)+" other habit"+(low.length>2?"s":"")+" scored at the same level.)":"");
+ }else if(minV===3){
+  out.strength="Your self-reported habits sit in the middle, giving you a steady base to build on.";
+ }else{
+  out.strength="Reflecting honestly on your habits is a great first step. Small adjustments can build independent confidence steadily.";
+ }
+
+ var ranked=r.filter(function(x){return x.v>=3}).sort(function(a,b){return b.v-a.v||a.i-b.i});
+ out.priorities=ranked.slice(0,3).map(function(x){
+  return {
+   risk:x.v,
+   level:x.v>=4?"High Priority":"Moderate Priority",
+   cls:x.v>=4?"high":"mod",
+   issue:Q[x.i].i,
+   rec:Q[x.i].r
+  };
+ });
+ out.generalRecs=GENERAL.slice();
+
+ if(t.k==="High"&&c>=5){
+  out.alignment="You already recognise responsible AI choices in practical scenarios ("+c+"/"+SC.length+"), even though your responses indicate higher self-reported AI reliance. Try bringing that same judgement into busy deadlines.";
+ }else if(t.k==="Low"&&c<=3){
+  out.alignment="Your responses indicate lower self-reported AI reliance, while a few practical scenarios ("+c+"/"+SC.length+") highlighted areas to watch. Reviewing the scenario takeaways can help during group work or tight deadlines.";
+ }else{
+  out.alignment="Your habit reflection ("+t.label.toLowerCase()+") summarises everyday study routines, while the interactive scenarios ("+c+"/"+SC.length+", "+db.label+") check how you choose responsible actions in realistic IT tasks.";
+ }
+
+ out.decision=db;
  return out;
 }
 
-/* ---------- Proportional 10-50 Dependency Gauge ---------- */
+/* ---------- Proportional 10–50 Dependency Gauge ---------- */
 function polar(cx,cy,r,deg){var a=(180-deg)*Math.PI/180;return [cx+r*Math.cos(a),cy-r*Math.sin(a)]}
 function arc(cx,cy,r,a0,a1){var p0=polar(cx,cy,r,a0),p1=polar(cx,cy,r,a1);return "M"+p0[0].toFixed(1)+" "+p0[1].toFixed(1)+" A"+r+" "+r+" 0 0 1 "+p1[0].toFixed(1)+" "+p1[1].toFixed(1)}
 function gauge(score){
@@ -1089,9 +1402,9 @@ function gauge(score){
   return '<path id="gaugeArc'+idx+'" class="gauge-arc" d="'+arc(cx,cy,R,ang(d[0]),ang(d[1]))+'" stroke="'+d[2]+'" stroke-width="22" fill="none" opacity="'+op+'"/>';
  }).join("");
  var n=polar(cx,cy,R-8,ang(initScore));
- return '<svg class="gauge-svg" viewBox="0 0 260 150" width="100%" role="img" aria-label="Dependency gauge. Your score is '+score+' out of 50">'+s+
+ return '<svg class="gauge-svg" viewBox="0 0 260 150" width="100%" role="img" aria-label="Self-reported AI reliance gauge. Your score is '+score+' out of 50">'+s+
   '<line id="gaugeNeedle" x1="'+cx+'" y1="'+cy+'" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="#14213a" stroke-width="4" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#14213a"/>'+
-  '<text x="22" y="146" font-size="11" fill="#5b6679" text-anchor="middle">10</text><text x="238" y="146" font-size="11" fill="#5b6679" text-anchor="middle">50</text></svg>';
+  '<text x="22" y="146" font-size="11" fill="#556277" text-anchor="middle">10</text><text x="238" y="146" font-size="11" fill="#556277" text-anchor="middle">50</text></svg>';
 }
 function animateGauge(score){
  cancelGaugeAnim();
@@ -1114,7 +1427,6 @@ function animateGauge(score){
   needle.setAttribute("x2",p[0].toFixed(2));
   needle.setAttribute("y2",p[1].toFixed(2));
  }
- // Start at the minimum reading every time the Results screen is rendered.
  setNeedle(10);
  num.textContent="10";
  highlightZone();
@@ -1123,12 +1435,10 @@ function animateGauge(score){
   num.textContent=String(score);
   return;
  }
- // A longer sweep makes the needle movement visible instead of a quick flick.
- var duration=1600,start=null;
+ var duration=1400,start=null;
  function step(ts){
   if(start===null)start=ts;
   var t=Math.min((ts-start)/duration,1);
-  // Smooth ease-out with a small, readable acceleration at the beginning.
   var eased=1-Math.pow(1-t,3);
   var current=10+(score-10)*eased;
   setNeedle(current);
@@ -1141,16 +1451,15 @@ function animateGauge(score){
    num.textContent=String(score);
   }
  }
- // Two frames ensure the minimum position is painted before the sweep begins.
  gaugeRaf=requestAnimationFrame(function(){
   gaugeRaf=requestAnimationFrame(step);
  });
 }
 
-/* ---------- Screen 1: Welcome Page (A-02 Applied) ---------- */
+/* ---------- Screen 1: Welcome Page (Original Student-at-Laptop Illustration Preserved) ---------- */
 function hero(){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132" role="img" aria-label="Student at laptop with AI Assistant prompt: Do you ask me right away, or do you think first?">'+
-  '<line x1="22" y1="118" x2="298" y2="118" stroke="#dce3ec" stroke-width="2" stroke-linecap="round"/>'+
+  '<line x1="22" y1="118" x2="298" y2="118" stroke="#c8d8eb" stroke-width="2" stroke-linecap="round"/>'+
   '<path d="M52 118 C52 91, 66 80, 86 80 C106 80, 120 91, 120 118" fill="#dce3ec" stroke="#003B70" stroke-width="2.2" stroke-linejoin="round"/>'+
   '<path d="M78 81 L86 92 L94 81" fill="none" stroke="#003B70" stroke-width="1.8" stroke-linejoin="round"/>'+
   '<circle cx="86" cy="57" r="20" fill="#ffffff" stroke="#003B70" stroke-width="2.2"/>'+
@@ -1160,153 +1469,218 @@ function hero(){
   '<line x1="84" y1="57.5" x2="88" y2="57.5" stroke="#003B70" stroke-width="1.7"/>'+
   '<circle cx="78.5" cy="57.5" r="1.2" fill="#003B70"/><circle cx="93.5" cy="57.5" r="1.2" fill="#003B70"/>'+
   '<path d="M80 67 Q86 71 92 67" fill="none" stroke="#003B70" stroke-width="1.8" stroke-linecap="round"/>'+
-  '<polygon points="116,80 189,80 175,117 102,117" fill="#f4f6f9" stroke="#003B70" stroke-width="2.2" stroke-linejoin="round"/>'+
+  '<polygon points="116,80 189,80 175,117 102,117" fill="#ffffff" stroke="#003B70" stroke-width="2.2" stroke-linejoin="round"/>'+
   '<circle cx="145" cy="99" r="5" fill="#FFC627"/>'+
   '<line x1="92" y1="118" x2="178" y2="118" stroke="#003B70" stroke-width="3" stroke-linecap="round"/>'+
-  '<rect x="136" y="8" width="166" height="56" rx="10" fill="#ffffff" stroke="#003B70" stroke-width="1.8"/>'+
-  '<polygon points="154,64 146,75 166,64" fill="#ffffff" stroke="#003B70" stroke-width="1.8" stroke-linejoin="round"/>'+
-  '<line x1="152" y1="64" x2="167" y2="64" stroke="#ffffff" stroke-width="2.5"/>'+
+  '<rect x="136" y="8" width="166" height="56" rx="10" fill="#ffffff" stroke="#FFC627" stroke-width="2.2"/>'+
+  '<polygon points="154,64 146,75 166,64" fill="#ffffff" stroke="#FFC627" stroke-width="2.2" stroke-linejoin="round"/>'+
+  '<line x1="152" y1="64" x2="167" y2="64" stroke="#ffffff" stroke-width="3"/>'+
   '<text x="150" y="27" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="800" fill="#003B70">AI Assistant:</text>'+
   '<text x="150" y="42" font-family="system-ui,-apple-system,sans-serif" font-size="10.8" font-style="italic" fill="#14213a">Do you ask me right away,</text>'+
   '<text x="150" y="56" font-family="system-ui,-apple-system,sans-serif" font-size="10.8" font-style="italic" fill="#14213a">or do you think first?</text>'+
  '</svg>';
 }
+function trustIcon(k){
+ var c='xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+ if(k==="time")return '<svg '+c+'><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+ if(k==="nologin")return '<svg '+c+'><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>';
+ return '<svg '+c+'><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+}
 function vWelcome(){
  return '<div class="welcome-wrap">'+
-  '<div class="hero-box">'+hero()+'</div>'+
-  '<div>'+
-   '<h2 class="dyk-title">How to Use AI Wisely</h2>'+
-   '<p class="wf-line">UNDERSTAND<span class="arr">&rarr;</span>TRY<span class="arr">&rarr;</span>ASK AI<span class="arr">&rarr;</span>VERIFY</p>'+
-   '<p class="intro-quote">&ldquo;Helping IT students evaluate and reflect on how they use AI tools for coding and coursework.&rdquo;</p>'+
-  '</div>'+
-  '<div>'+
-   '<h2 class="journey-title">Explore Your Learning Journey</h2>'+
-   '<div class="journey-grid" role="list">'+
-    '<div class="jcard" role="listitem">'+secIcon("q")+'<span>10 Simple Questions</span></div>'+
-    '<div class="jcard" role="listitem">'+secIcon("c")+'<span>Interactive Challenge</span></div>'+
-    '<div class="jcard" role="listitem">'+secIcon("b")+'<span>Feedback &amp; Digital Badge</span></div>'+
+  '<div class="hero-card">'+
+   '<div class="hero-box">'+hero()+'</div>'+
+   '<div class="hero-copy">'+
+    '<h2 class="dyk-title">Let&rsquo;s Explore Your AI Habits</h2>'+
+    '<div class="wf-pills" aria-label="Recommended AI workflow: Understand, Try, Ask AI, Verify">'+
+     '<span class="wf-pill"><span class="wf-num">1</span>Understand</span><span class="wf-arr" aria-hidden="true">&rarr;</span>'+
+     '<span class="wf-pill"><span class="wf-num">2</span>Try</span><span class="wf-arr" aria-hidden="true">&rarr;</span>'+
+     '<span class="wf-pill accent"><span class="wf-num">3</span>Ask AI</span><span class="wf-arr" aria-hidden="true">&rarr;</span>'+
+     '<span class="wf-pill accent"><span class="wf-num">4</span>Verify</span>'+
+    '</div>'+
+    '<p class="intro-quote">&ldquo;A calm self-reflection tool to help IT students notice how they use AI for coding and coursework.&rdquo;</p>'+
    '</div>'+
   '</div>'+
-  '<p class="welcome-foot">&bull; 3&ndash;5 mins &bull; No login &bull; No personal data collected.</p>'+
+  '<p class="calm-banner">There are no right or wrong answers. Be honest with yourself.</p>'+
+  '<div>'+
+   '<h2 class="journey-title">Your Reflection Journey</h2>'+
+   '<div class="journey-grid" role="list">'+
+    '<div class="jcard" role="listitem"><span class="jstep">Step 1</span>'+secIcon("q")+'<span class="jtitle">10 Simple Questions</span><span class="jsub">Reflect on daily AI habits</span></div>'+
+    '<div class="jcard" role="listitem"><span class="jstep">Step 2</span>'+secIcon("c")+'<span class="jtitle">Interactive Challenge</span><span class="jsub">6 practical IT scenarios</span></div>'+
+    '<div class="jcard" role="listitem"><span class="jstep">Step 3</span>'+secIcon("b")+'<span class="jtitle">Feedback &amp; Digital Badge</span><span class="jsub">Personal tips &amp; PNG badge</span></div>'+
+   '</div>'+
+  '</div>'+
+  '<div class="trust-row" aria-label="Activity details and privacy">'+
+   '<span class="trust-badge">'+trustIcon("time")+'Est. 5&ndash;7 minutes</span>'+
+   '<span class="trust-badge">'+trustIcon("nologin")+'No login</span>'+
+   '<span class="trust-badge">'+trustIcon("private")+'Browser-only / Private</span>'+
+  '</div>'+
  '</div>';
 }
 
-/* ---------- Screen 2: 10 Simple Questions ---------- */
-function vQuiz(){
+/* ---------- Screen 2: 10 Simple Questions (Manual Next/Back, Calm Cards) ---------- */
+function vQuiz(animateStep){
  if(S.qi<0)S.qi=0;
  if(S.qi>=Q.length)S.qi=Q.length-1;
  var q=Q[S.qi],pct=Math.round((S.qi+1)/Q.length*100);
  var j="";
  for(var i=0;i<Q.length;i++){
   var cl=i===S.qi?"cur":(S.miss.indexOf(i)>=0&&!S.ans[i]?"miss":(S.ans[i]?"done":""));
-  j+='<button type="button" class="'+cl+'" data-jump="'+i+'" aria-label="Go to question '+(i+1)+(S.ans[i]?', answered':'')+'">'+(i+1)+'</button>';
+  var curAttr=i===S.qi?' aria-current="step"':"";
+  j+='<button type="button" class="'+cl+'" data-jump="'+i+'"'+curAttr+' aria-label="Question '+(i+1)+(S.ans[i]?', answered: '+OPTS[S.ans[i]-1]:', unanswered')+'">'+(i+1)+'</button>';
  }
+ var selectedIdx=S.ans[S.qi]>0?(S.ans[S.qi]-1):-1;
+ var tabTarget=selectedIdx>=0?selectedIdx:0;
  var o=OPTS.map(function(l,k){
-  return '<button type="button" class="opt" role="radio" aria-checked="'+(S.ans[S.qi]===k+1)+'" data-ans="'+(k+1)+'"><span class="dot"></span>'+l+'</button>';
+  var checked=(S.ans[S.qi]===k+1);
+  var ti=(k===tabTarget)?"0":"-1";
+  return '<button type="button" class="opt" role="radio" aria-checked="'+checked+'" tabindex="'+ti+'" data-ans="'+(k+1)+'">'+
+   '<span class="dot" aria-hidden="true"></span>'+
+   '<span class="opt-label">'+l+'</span>'+
+   checkIcon()+
+  '</button>';
  }).join("");
- var err=S.miss.length?'<div class="msg err quiz-err" role="alert">Please answer Q'+S.miss.map(function(x){return x+1}).join(", ")+' first.</div>':"";
+ var calmPrompt=CALM_PROMPTS[S.qi%CALM_PROMPTS.length];
+ var err=S.miss.length?'<div class="msg err quiz-err" id="quizErr" role="alert">Please select an answer for Q'+S.miss.map(function(x){return x+1}).join(", ")+' before continuing.</div>':'<div id="quizErr"></div>';
  return '<div class="screen-flex">'+
   '<div>'+
-   '<div class="meta"><span>Question '+(S.qi+1)+' of '+Q.length+'</span></div>'+
-   '<div class="prog-row"><div class="prog" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><span class="pct">'+pct+'%</span></div>'+
+   '<div class="meta"><span>Question '+(S.qi+1)+' of '+Q.length+'</span><span class="meta-sub">One step at a time</span></div>'+
+   '<div class="prog-row"><div class="prog" role="progressbar" aria-label="Reflection progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><span class="pct">'+pct+'%</span></div>'+
    '<div class="part-line">'+PART[q.p]+'</div>'+
   '</div>'+
-  '<div class="quiz-mid">'+
-   '<p class="q"><b>Question '+(S.qi+1)+':</b> '+esc(q.t)+'</p>'+
-   '<div class="opts" role="radiogroup" aria-label="Answer">'+o+'</div>'+
+  '<div class="quiz-mid'+(animateStep?' step-enter':'')+'">'+
+   '<p class="calm-note" id="qHint">'+esc(calmPrompt)+'</p>'+
+   '<p class="q" id="qText"><b>Question '+(S.qi+1)+':</b> '+esc(q.t)+'</p>'+
+   '<div class="opts" role="radiogroup" aria-labelledby="qText" aria-describedby="qHint">'+o+'</div>'+
    err+
   '</div>'+
   '<div class="quiz-foot">'+
-   '<div class="jump" aria-label="Jump to question">'+j+'</div>'+
-   '<div class="small mute" style="text-align:center">Tap a number to jump to a question</div>'+
+   '<div class="jump" role="navigation" aria-label="Jump to question">'+j+'</div>'+
+   '<div class="small mute" style="text-align:center">You can review or change any answer before pressing Next</div>'+
   '</div>'+
  '</div>';
 }
 
-/* ---------- Screen 3: Assessment Results ---------- */
+/* ---------- Screen 3: Assessment Results (Self-Reported Category Terminology + Methodological Note) ---------- */
 function vResults(){
  var s=total(),t=tierOf(s);
  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- return '<div class="res-wrap">'+
+ return '<div class="res-wrap step-enter">'+
   '<div class="res-focal">'+
-   '<div>'+gauge(s)+
-    '<div class="score"><span>Your score: </span><b id="scoreNum">'+(reduce?s:10)+'</b><span> / 50</span></div>'+
-    '<div style="text-align:center"><span class="chip result-chip" style="background:'+t.col+(t.k==="Moderate"?";color:#14213a":"")+'">'+t.k+' AI Dependency</span></div>'+
+   '<div>'+
+    '<p class="res-sublabel">Self-Reported AI Reliance (10-Question Habit Reflection)</p>'+
+    gauge(s)+
+    '<div class="score"><span>Your reflection score: </span><b id="scoreNum">'+(reduce?s:10)+'</b><span> / 50</span></div>'+
+    '<div style="text-align:center"><span class="chip result-chip" style="background:'+t.col+(t.k==="Moderate"?";color:#14213a":"")+'">'+esc(t.label)+'</span></div>'+
    '</div>'+
-   '<div class="card" style="margin:0"><p style="margin:0">'+t.txt+'</p></div>'+
-   '<div class="tabs"><span class="'+(t.k==="Low"?"on":"")+'">Low 10&ndash;22</span><span class="'+(t.k==="Moderate"?"on":"")+'">Moderate 23&ndash;35</span><span class="'+(t.k==="High"?"on":"")+'">High 36&ndash;50</span></div>'+
+   '<div class="card" style="margin:0"><p style="margin:0">'+esc(t.txt)+'</p></div>'+
+   '<div class="tabs" aria-label="Self-reported score ranges"><span class="'+(t.k==="Low"?"on":"")+'">Lower reliance 10&ndash;22</span><span class="'+(t.k==="Moderate"?"on":"")+'">Moderate reliance 23&ndash;35</span><span class="'+(t.k==="High"?"on":"")+'">Higher reliance 36&ndash;50</span></div>'+
   '</div>'+
-  '<div class="msg warn small" style="margin:0"><b>Disclaimer:</b> Educational self-check only. It is not a scientific or medical diagnosis.</div>'+
+  '<div class="msg warn small" style="margin:0"><b>Methodological note:</b> '+esc(METHOD_NOTE)+' Next, explore 6 practical IT scenarios at your own pace.</div>'+
  '</div>';
 }
 
-/* ---------- Screen 4: Interactive Challenge (A-01 & A-05 Applied) ---------- */
-function vChallenge(){
+/* ---------- Screen 4: Interactive Challenge (Calm, Educational, Non-Competitive) ---------- */
+function vChallenge(animateStep){
  if(S.ci<0)S.ci=0;
  if(S.ci>=SC.length)S.ci=SC.length-1;
  var i=S.ci,sc=SC[i],order=S.chOrder[i],p=S.pick[i],done=chDone(),pct=Math.round((i+1)/SC.length*100);
  var o=order.map(function(origIdx,slot){
-  var cl="opt ch-opt"+(p>=0?" locked":"")+(p>=0&&origIdx===sc.best?" good":"")+(p>=0&&origIdx===p&&origIdx!==sc.best?" bad":"");
-  return '<button type="button" class="'+cl+'" data-pick="'+origIdx+'" aria-pressed="'+(p===origIdx)+'" '+(p>=0?'aria-disabled="true"':"")+'><span class="letter">'+"ABC"[slot]+'</span><span>'+esc(sc.o[origIdx])+'</span></button>';
+  var letter="ABC"[slot];
+  var isBest=(p>=0&&origIdx===sc.best);
+  var isSelected=(p===origIdx);
+  var isWrongPick=(p>=0&&isSelected&&origIdx!==sc.best);
+  var cl="opt ch-opt"+(p>=0?" locked":"")+(isBest?" good":"")+(isWrongPick?" bad":"");
+  var statusSr=isBest?' <span class="sr-only">(Recommended approach)</span>':(isWrongPick?' <span class="sr-only">(Your selected choice)</span>':"");
+  return '<button type="button" class="'+cl+'" data-pick="'+origIdx+'" aria-pressed="'+isSelected+'" '+(p>=0?'aria-disabled="true"':"")+'>'+
+   '<span class="letter" aria-hidden="true">'+letter+'</span>'+
+   '<span class="opt-label"><span class="sr-only">Option '+letter+': </span>'+esc(sc.o[origIdx])+statusSr+'</span>'+
+   (isSelected||isBest?checkIcon():"")+
+  '</button>';
  }).join("");
+ var topNote=p<0?'<p class="ch-note" id="chHint">Take your time and choose the approach you would take first.</p>':"";
  var bottomSlot="";
  if(p>=0){
-  var ok=p===sc.best;
+  var ok=(p===sc.best);
   var bestSlot=order.indexOf(sc.best);
   var bestLetter="ABC"[bestSlot];
-  var finalBadge=i===SC.length-1?'<div><span class="ch-inline-score">Challenge Complete: '+chScore()+' / '+SC.length+'</span></div>':"";
-  bottomSlot='<div class="ch-slot"><div class="msg '+(ok?"good":"warn")+'" role="status"><b>'+(ok?"Correct action!":"Not the best first step.")+'</b> '+esc(sc.f[p])+(ok?"":'<br><b>Better choice ('+bestLetter+'):</b> '+esc(sc.o[sc.best]))+'<br><b>Tip:</b> '+esc(sc.tip.replace(/^Tip:\s*/i,""))+finalBadge+'</div></div>';
- }else{
-  bottomSlot='<p class="ch-note">Choose the best first step. Your first answer is locked.</p>';
+  var finalNote=i===SC.length-1?'<div><span class="ch-inline-done">All '+SC.length+' scenarios completed &bull; Press Continue for your Personal Feedback</span></div>':"";
+  bottomSlot='<div class="ch-slot"><div class="msg '+(ok?"good":"warn")+'" role="status"><b>'+(ok?"A responsible choice.":"Consider another approach.")+'</b> '+esc(sc.f[p])+(ok?"":'<br><b>Suggested approach ('+bestLetter+'):</b> '+esc(sc.o[sc.best]))+'<br><b>Takeaway:</b> '+esc(sc.tip)+finalNote+'</div></div>';
  }
  return '<div class="screen-flex ch-flex">'+
   '<div>'+
-   '<div class="meta"><span>Scenario '+(i+1)+' of '+SC.length+'</span><span class="chip" style="background:var(--navy);padding:3px 10px;font-size:12px">'+chScore()+' / '+done+' Correct</span></div>'+
-   '<div class="prog-row"><div class="prog"><i style="width:'+pct+'%"></i></div><span class="pct">'+pct+'%</span></div>'+
+   '<div class="meta"><span>Scenario '+(i+1)+' of '+SC.length+'</span><span class="ch-status">Scenarios completed: '+done+' of '+SC.length+'</span></div>'+
+   '<div class="prog-row"><div class="prog" role="progressbar" aria-label="Interactive Challenge progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><span class="pct">'+pct+'%</span></div>'+
    '<div class="part-line">'+esc(sc.t)+'</div>'+
   '</div>'+
-  '<div class="ch-mid">'+
-   '<p class="q"><b>Scenario '+(i+1)+':</b> '+esc(sc.q)+'</p>'+
-   '<div class="opts">'+o+'</div>'+
+  '<div class="ch-mid'+(animateStep?' step-enter':'')+'">'+
+   '<p class="q" id="chQ"><b>Scenario '+(i+1)+':</b> '+esc(sc.q)+'</p>'+
+   topNote+
+   '<div class="opts" role="group" aria-labelledby="chQ"'+(p<0?' aria-describedby="chHint"':"")+'>'+o+'</div>'+
    bottomSlot+
   '</div>'+
  '</div>';
 }
 
-/* ---------- Screen 5: Personal Feedback (Natural Scrollable) ---------- */
+/* ---------- Screen 5: Personal Feedback (Refined Academic Terminology & Neutral Usage Patterns) ---------- */
 function vFeedback(){
- var f=feedback(),s=total(),t=tierOf(s);
- return '<div class="fb-wrap">'+
-  '<p class="fb-summary">Based on your 10-question quiz (<b>'+s+'/50, '+t.k+'</b>) and challenge (<b>'+chScore()+'/5</b>).</p>'+
-  '<div class="fb-grid">'+
-   '<div class="card fb-card" style="border-left:4px solid var(--ok)"><h2 style="color:var(--ok)">Strengths</h2><p>&#10003; '+esc(f.strength)+(f.chStrength?" "+esc(f.chStrength):"")+'</p></div>'+
-   '<div class="card fb-card" style="border-left:4px solid var(--yel)"><h2 style="color:var(--warn)">Improvement Areas</h2><p>&#9650; '+esc(f.improve)+(f.chImprove?" "+esc(f.chImprove):"")+'</p></div>'+
-   '<div class="card fb-card" style="border-left:4px solid var(--navy)"><h2>Practical Recommendations</h2><ul class="clean">'+f.recs.map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+'</ul></div>'+
+ var f=feedback(),s=total(),t=tierOf(s),c=chScore();
+ var prioHtml="";
+ if(f.priorities.length>0){
+  prioHtml='<ol class="prio-list">'+f.priorities.map(function(item,idx){
+   return '<li class="prio-item">'+
+    '<div class="prio-head"><span class="prio-idx">Priority '+(idx+1)+'</span><span class="prio-tag '+item.cls+'">'+item.level+'</span></div>'+
+    '<p class="prio-issue">'+esc(item.issue)+'</p>'+
+    '<p class="prio-rec"><b>Practical next step:</b> '+esc(item.rec)+'</p>'+
+   '</li>';
+  }).join("")+'</ol>';
+ }else{
+  prioHtml='<p style="margin-bottom:6px">No higher- or moderate-reliance habits stood out in your reflection. Keep maintaining these core habits:</p>'+
+   '<ul class="clean">'+f.generalRecs.map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+'</ul>';
+ }
+
+ return '<div class="fb-wrap step-enter">'+
+  '<div class="metric-grid" aria-label="Reflection summary: self-reported habits versus practical decision-making">'+
+   '<div class="card metric-card" style="border-top-color:'+t.col+'">'+
+    '<p class="metric-kicker">Self-Reported AI Reliance</p>'+
+    '<p class="metric-val" style="color:'+t.col+'">'+esc(t.label)+'</p>'+
+    '<p class="metric-note">Score: '+s+'/50 from your 10-question daily habit reflection.</p>'+
+   '</div>'+
+   '<div class="card metric-card" style="border-top-color:'+f.decision.col+'">'+
+    '<p class="metric-kicker">Responsible AI Decisions</p>'+
+    '<p class="metric-val" style="color:'+f.decision.col+'">'+c+'/'+SC.length+' &bull; '+f.decision.label+'</p>'+
+    '<p class="metric-note">Across your 6 practical IT challenge scenarios.</p>'+
+   '</div>'+
   '</div>'+
-  '<h2 class="sec-sub">Heavy User vs. Dependent User</h2>'+
+  '<p class="fb-summary">'+esc(f.alignment)+'</p>'+
+  '<div class="fb-grid">'+
+   '<div class="card fb-card" style="border-left:4px solid var(--ok)"><h2 style="color:var(--ok)">Key Strength (Self-Reported Habits)</h2><p>&#10003; '+esc(f.strength)+'</p></div>'+
+   '<div class="card fb-card" style="border-left:4px solid var(--navy)"><h2>Priority Improvement Areas &amp; Practical Actions</h2>'+prioHtml+'</div>'+
+  '</div>'+
+  '<h2 class="sec-sub">Frequent AI User vs. High AI Reliance Pattern</h2>'+
   '<div class="two">'+
-   '<div class="card" style="border-top-color:var(--ok)"><h3 style="color:var(--ok)">Heavy User (Healthy)</h3><p class="mute">Uses AI as a learning aid, tries first, checks notes, and explains own code.</p></div>'+
-   '<div class="card" style="border-top-color:var(--red)"><h3 style="color:var(--red)">Dependent User (At Risk)</h3><p class="mute">Relies on AI for full solutions, copy-pastes blindly, and feels stuck without AI.</p></div>'+
+   '<div class="card" style="border-top-color:var(--ok)"><h3 style="color:var(--ok)">Frequent AI User</h3><p class="mute">Uses AI regularly as a study aid while attempting tasks first, checking lecture notes, and understanding submitted work.</p></div>'+
+   '<div class="card" style="border-top-color:var(--red)"><h3 style="color:var(--red)">High AI Reliance Pattern</h3><p class="mute">Frequently relies on AI for complete solutions, submits outputs with minimal review, and feels unsure working without AI.</p></div>'+
   '</div>'+
   '<h2 class="sec-sub">Quick FAQ</h2>'+
   '<div class="faq-grid">'+FAQ.map(function(x){return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'}).join("")+'</div>'+
  '</div>';
 }
 
-/* ---------- Screen 6: Tips & Collapsible Optional Digital Badge (Natural Scrollable) ---------- */
+/* ---------- Screen 6: Tips & Collapsible Optional Digital Badge ---------- */
 function vTips(){
  var openAttr=(S.badgeOpen||S.name||S.matric)?" open":"";
- return '<div class="tips-layout">'+
+ return '<div class="tips-layout step-enter">'+
   '<div class="card tips-card"><h2>5 Quick Habits for IT Tasks</h2><ul class="tips">'+TIPS.map(function(t,i){return '<li><span class="n">'+(i+1)+'</span><div><b>'+t[0]+'</b><div class="mute small">'+t[1]+'</div></div></li>'}).join("")+'</ul></div>'+
   '<details class="badge-acc" id="badgeAcc"'+openAttr+'>'+
-   '<summary><span>Digital Achievement Badge</span><span class="badge-acc-meta">Optional <span class="badge-acc-chev" aria-hidden="true">&#9662;</span></span></summary>'+
+   '<summary><span>Digital Self-Reflection Badge</span><span class="badge-acc-meta">Optional <span class="badge-acc-chev" aria-hidden="true">&#9662;</span></span></summary>'+
    '<div class="badge-acc-body">'+
-    '<p class="small mute" style="margin:0">Your badge shows your AI dependency assessment category, Interactive Challenge score, and completion time. Educational self-reflection only, not a formal diagnosis.</p>'+
+    '<p class="small mute" style="margin:0">Optional: Generate a local PNG summary badge for personal reflection. This represents an educational self-assessment only, not an officially validated certificate.</p>'+
     '<div class="field-row">'+
      '<div><label class="f" for="nm">Student name</label><input type="text" id="nm" maxlength="40" autocomplete="off" value="'+esc(S.name)+'" placeholder="e.g. Ali bin Abu"></div>'+
      '<div><label class="f" for="mt">Matric No.</label><input type="text" id="mt" maxlength="15" autocomplete="off" value="'+esc(S.matric)+'" placeholder="e.g. 05DIT26F1234"></div>'+
     '</div>'+
-    '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="mk">Generate Digital Badge</button></div>'+
+    '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="mk">Update Badge Preview</button></div>'+
     '<div id="badgebox"></div>'+
    '</div>'+
   '</details>'+
@@ -1314,7 +1688,7 @@ function vTips(){
  '</div>';
 }
 
-/* ---------- Digital Achievement Badge & Summary ---------- */
+/* ---------- Digital Self-Reflection Badge (1200x1200 Gold-Rimmed Medal PNG) & Summary ---------- */
 function today(){
  var d=new Date();
  return d.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getFullYear();
@@ -1341,108 +1715,103 @@ function makeBadge(){
  var s=total(),t=tierOf(s),c=document.createElement("canvas");
  c.width=1200;c.height=1200;
  var x=c.getContext("2d");
- var cx=600,cy=560;
+ var cx=600,cy=545;
 
- // White square canvas and layered circular medal.
  x.fillStyle="#ffffff";x.fillRect(0,0,1200,1200);
 
- var gold=x.createLinearGradient(150,150,1050,1000);
+ var gold=x.createLinearGradient(150,140,1050,980);
  gold.addColorStop(0,"#b96a08");
  gold.addColorStop(.28,"#f4b51b");
  gold.addColorStop(.58,"#ffd34d");
  gold.addColorStop(.82,"#d8870c");
  gold.addColorStop(1,"#a95005");
- x.beginPath();x.arc(cx,cy,492,0,Math.PI*2);x.fillStyle=gold;x.fill();
+ x.beginPath();x.arc(cx,cy,486,0,Math.PI*2);x.fillStyle=gold;x.fill();
 
- x.beginPath();x.arc(cx,cy,458,0,Math.PI*2);
+ x.beginPath();x.arc(cx,cy,452,0,Math.PI*2);
  x.fillStyle="#ffffff";x.fill();
  x.lineWidth=10;x.strokeStyle="#003B70";x.stroke();
 
- x.beginPath();x.arc(cx,cy,438,0,Math.PI*2);
+ x.beginPath();x.arc(cx,cy,432,0,Math.PI*2);
  x.lineWidth=3;x.strokeStyle="#e8edf2";x.stroke();
 
- // Three stars at the top.
  x.textAlign="center";x.textBaseline="middle";
- x.fillStyle="#c98212";x.font="bold 48px Arial, sans-serif";
- [-105,0,105].forEach(function(dx){x.fillText("★",cx+dx,cy-315)});
+ x.fillStyle="#c98212";x.font="bold 46px Arial, sans-serif";
+ [-105,0,105].forEach(function(dx){x.fillText("★",cx+dx,cy-310)});
 
- // Product title and tagline.
  x.fillStyle="#003B70";
- x.font="bold 66px Arial, sans-serif";
- x.fillText("AI Dependency Check",cx,cy-205);
+ x.font="bold 64px Arial, sans-serif";
+ x.fillText("AI Dependency Check",cx,cy-202);
  x.fillStyle="#687386";
- x.font="600 34px Arial, sans-serif";
+ x.font="600 32px Arial, sans-serif";
  x.fillText("Think First. Use AI Wisely.",cx,cy-145);
 
- // Divider.
  x.strokeStyle="#dce3ec";x.lineWidth=3;
- x.beginPath();x.moveTo(355,cy-92);x.lineTo(845,cy-92);x.stroke();
+ x.beginPath();x.moveTo(355,cy-95);x.lineTo(845,cy-95);x.stroke();
 
- // Student name and matric number.
  var nm=(S.name||"STUDENT").trim().toUpperCase();
- fitText(x,nm,790,58,34,"bold","Arial, sans-serif");
+ fitText(x,nm,780,56,32,"bold","Arial, sans-serif");
  x.fillStyle="#172033";x.textAlign="center";
- x.fillText(nm,cx,cy-15);
+ x.fillText(nm,cx,cy-20);
 
  var matric=(S.matric||"").trim();
  if(matric){
-  fitText(x,matric,700,34,23,"bold","Arial, sans-serif");
-  x.fillStyle="#5b6679";x.fillText(matric,cx,cy+48);
+  fitText(x,matric,700,32,22,"bold","Arial, sans-serif");
+  x.fillStyle="#556277";x.fillText(matric,cx,cy+40);
  }
 
- // Achievement title.
- var pillY=cy+112;
- roundedRect(x,340,pillY-34,520,78,39);
+ var pillY=cy+102;
+ roundedRect(x,330,pillY-34,540,74,37);
  x.fillStyle="#003B70";x.fill();
  x.fillStyle="#ffffff";
- fitText(x,t.name,470,34,23,"bold","Arial, sans-serif");
- x.fillText(t.name,cx,pillY+5);
+ fitText(x,t.name,480,33,22,"bold","Arial, sans-serif");
+ x.fillText(t.name,cx,pillY+3);
 
- // Explicit assessment result, separate from the achievement title.
  x.textAlign="center";
  x.fillStyle="#687386";
  x.font="bold 19px Arial, sans-serif";
- x.fillText("ASSESSMENT RESULT",cx,cy+185);
+ x.fillText("SELF-REPORTED AI RELIANCE",cx,cy+174);
 
- var resultLabel=t.k.toUpperCase()+" AI DEPENDENCY";
+ var resultLabel=t.label.toUpperCase()+" ("+s+"/50)";
  var resultColor=t.k==="Low"?"#1f8a4c":(t.k==="Moderate"?"#b77900":"#CF0A2C");
  var resultBg=t.k==="Low"?"#eaf7ef":(t.k==="Moderate"?"#fff4cc":"#fdecee");
- roundedRect(x,330,cy+205,540,58,29);
+ roundedRect(x,290,cy+194,620,56,28);
  x.fillStyle=resultBg;x.fill();
  x.strokeStyle=resultColor;x.lineWidth=3;x.stroke();
  x.fillStyle=resultColor;
- fitText(x,resultLabel,500,31,23,"bold","Arial, sans-serif");
- x.fillText(resultLabel,cx,cy+234);
+ fitText(x,resultLabel,570,25,17,"bold","Arial, sans-serif");
+ x.fillText(resultLabel,cx,cy+222);
 
- // Keep assessment score, practical challenge score, and completion time visible.
- var statsText="Quiz: "+s+"/50  •  Challenge: "+chScore()+"/5  •  Time: "+completionTime();
+ var statsText="Decision-Making Scenarios: "+chScore()+"/"+SC.length+"  •  Time: "+completionTime();
  x.fillStyle="#394456";
- fitText(x,statsText,600,26,20,"bold","Arial, sans-serif");
- x.fillText(statsText,cx,cy+292);
+ fitText(x,statsText,660,25,19,"bold","Arial, sans-serif");
+ x.fillText(statsText,cx,cy+282);
 
- // Ribbon across the lower part of the medal.
- var ry=cy+335;
+ var ry=cy+326;
  x.fillStyle="#a94f08";
  x.beginPath();
- x.moveTo(175,ry-4);x.lineTo(1025,ry-4);x.lineTo(1080,ry+72);
- x.lineTo(1025,ry+72);x.lineTo(1050,ry+145);x.lineTo(150,ry+145);
- x.lineTo(175,ry+72);x.lineTo(120,ry+72);x.closePath();x.fill();
+ x.moveTo(165,ry-4);x.lineTo(1035,ry-4);x.lineTo(1090,ry+70);
+ x.lineTo(1035,ry+70);x.lineTo(1060,ry+140);x.lineTo(140,ry+140);
+ x.lineTo(165,ry+70);x.lineTo(110,ry+70);x.closePath();x.fill();
 
- var ribbon=x.createLinearGradient(0,ry,0,ry+150);
+ var ribbon=x.createLinearGradient(0,ry,0,ry+144);
  ribbon.addColorStop(0,"#ffd13c");ribbon.addColorStop(1,"#f5b91d");
  x.fillStyle=ribbon;
- x.fillRect(185,ry,830,142);
- x.strokeStyle="#8f4608";x.lineWidth=5;x.strokeRect(185,ry,830,142);
+ x.fillRect(175,ry,850,136);
+ x.strokeStyle="#8f4608";x.lineWidth=5;x.strokeRect(175,ry,850,136);
 
  x.fillStyle="#172033";x.textAlign="center";
- x.font="bold 43px Arial, sans-serif";
- x.fillText("CHALLENGE COMPLETED",600,ry+59);
- x.font="bold 28px Arial, sans-serif";
- x.fillText(today(),600,ry+108);
+ x.font="bold 39px Arial, sans-serif";
+ x.fillText("SELF-ASSESSMENT COMPLETED",600,ry+55);
+ x.font="bold 27px Arial, sans-serif";
+ x.fillText(today(),600,ry+103);
+
+ x.fillStyle="#556277";
+ x.font="600 22px Arial, sans-serif";
+ x.fillText("Educational self-assessment only • Not an officially validated certificate",600,1152);
 
  return c;
 }
-function showBadge(){
+function showBadge(shouldScroll){
  var nmEl=$("nm"),mtEl=$("mt");
  if(nmEl)S.name=nmEl.value.trim();
  if(mtEl)S.matric=mtEl.value.trim();
@@ -1451,75 +1820,228 @@ function showBadge(){
  var c=makeBadge(),url=c.toDataURL("image/png");
  var box=$("badgebox");
  if(box){
-  box.innerHTML='<img class="badgeimg" alt="Personalised AI Dependency Check badge showing achievement title, AI dependency assessment result, quiz score, challenge score and completion time" src="'+url+'"><div class="row"><button type="button" class="btn yel" id="dl">Download Badge (PNG)</button></div><div class="small mute" id="dlmsg" style="margin-top:6px;text-align:center">Square 1200 × 1200 PNG. Your details remain in this browser session only.</div>';
-  $("dl").onclick=function(){
-   try{
-    var a=document.createElement("a");
-    a.href=url;
-    a.download="AI-Dependency-Achievement-Badge.png";
-    document.body.appendChild(a);a.click();a.remove();
-   }catch(e){}
-  };
-  try{box.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
+  box.innerHTML='<img class="badgeimg" alt="Personalised AI Dependency Check self-reflection badge showing self-reported AI reliance, practical decision-making scenario score, completion time, and educational self-assessment disclaimer" src="'+url+'"><div class="small mute" id="dlmsg" style="margin-top:6px;text-align:center">Square 1200 &times; 1200 PNG. Educational self-assessment only (not an officially validated certificate). Details stay in this browser session.</div>';
+  announce("Digital self-reflection badge ready.");
+  if(shouldScroll!==false){
+   try{box.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
+  }
  }
+ bar();
+ return url;
+}
+function downloadBadge(){
+ var url=showBadge(false);
+ if(!url)return;
+ try{
+  var a=document.createElement("a");
+  a.href=url;
+  a.download="AI-Dependency-Self-Reflection-Badge.png";
+  document.body.appendChild(a);a.click();a.remove();
+  announce("Digital badge PNG download started.");
+ }catch(e){}
 }
 function summary(){
  var s=total(),t=tierOf(s),f=feedback();
  var nm=S.name.trim(),mt=S.matric.trim();
- return ["AI Dependency Check: My Reflection Summary","Date: "+today(),(nm?"Name: "+nm+(mt?" ("+mt+")":""):(mt?"Matric No.: "+mt:"")),"Dependency level: "+t.k+" ("+s+"/50)","Challenge score: "+chScore()+"/5","Completion time: "+completionTime(),"Strength: "+f.strength,"Focus area: "+f.improve,"My think-first plan: "+f.recs[0],"Think First. Use AI Wisely."].filter(Boolean).join("\n");
-}
-function copySummary(){
- var txt=summary(),m=$("cpmsg");
- function ok(){m.innerHTML='<div class="msg good">Copied! You can paste your summary anywhere.</div>'}
- function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand("copy")}catch(e){}ta.remove();
-  if(r)ok();else m.innerHTML='<div class="msg warn">Copy blocked. Select and copy:<br><textarea readonly rows="3" style="width:100%;font:inherit;padding:6px;margin-top:4px" onfocus="this.select()">'+esc(txt)+'</textarea></div>'}
- try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb);setTimeout(function(){if(!m.innerHTML)fb()},1200)}else fb()}catch(e){fb()}
+ var lines=[
+  "AI Dependency Check: My Self-Reflection Summary",
+  "Date: "+today(),
+  (nm?"Name: "+nm+(mt?" ("+mt+")":""):(mt?"Matric No.: "+mt:"")),
+  "Self-Reported AI Reliance: "+t.label+" ("+s+"/50)",
+  "Responsible AI Decision-Making: "+chScore()+"/"+SC.length+" ("+f.decision.label+")",
+  "Completion Time: "+completionTime(),
+  "Key Strength: "+f.strength
+ ];
+ if(f.priorities.length>0){
+  lines.push("Priority Focus Areas:");
+  f.priorities.forEach(function(item,idx){
+   lines.push("  "+(idx+1)+". "+item.issue+" -> Action: "+item.rec);
+  });
+ }else{
+  lines.push("Focus Plan: "+f.generalRecs[0]);
+ }
+ lines.push("Note: "+METHOD_NOTE);
+ lines.push("Think First. Use AI Wisely.");
+ return lines.filter(Boolean).join("\n");
 }
 
-/* ---------- Render & Navigation (P0 Fixes + A-06 Focus Management) ---------- */
-function bar(){
- var b="",sc=S.screen;
- function B(id,l,c){return '<button type="button" class="btn '+(c||"")+'" id="'+id+'">'+l+'</button>'}
- if(sc==="welcome")b=B("go","Start Assessment");
- else if(sc==="quiz")b=B("back","Back","ghost")+B("next",S.qi===9?"View My Results":"Next");
- else if(sc==="results")b=B("back","Back","ghost")+B("go","Start Interactive Challenge");
- else if(sc==="challenge")b=B("back","Back","ghost")+'<button type="button" class="btn" id="next" '+(S.pick[S.ci]<0?"disabled":"")+'>'+(S.ci===4?"View Personal Feedback":"Next scenario")+'</button>';
- else if(sc==="feedback")b=B("back","Back","ghost")+B("go","See Responsible AI Tips");
- else b=B("back","Back","ghost")+B("restart","Restart Assessment","yel");
- $("bar").innerHTML=b;
+/* ---------- Hardened Clipboard Copy with Single-Settlement & Accessible Fallback ---------- */
+function copySummary(){
+ var txt=summary(),m=$("cpmsg");
+ if(!m)return;
+ m.innerHTML="";
+ var settled=false;
+
+ function ok(){
+  if(settled)return;
+  settled=true;
+  m.innerHTML='<div class="msg good">Copied! You can paste your reflection summary anywhere.</div>';
+  announce("Reflection summary copied to clipboard.");
+ }
+ function execFallback(){
+  if(settled)return;
+  var r=false;
+  var ta=document.createElement("textarea");
+  ta.value=txt;
+  ta.setAttribute("readonly","");
+  ta.style.cssText="position:fixed;top:0;left:0;width:2em;height:2em;opacity:0;pointer-events:none";
+  document.body.appendChild(ta);
+  try{
+   ta.focus();
+   ta.select();
+   if(ta.setSelectionRange)ta.setSelectionRange(0,txt.length);
+   r=document.execCommand("copy");
+  }catch(e){r=false}
+  ta.remove();
+  if(r){
+   ok();
+  }else{
+   settled=true;
+   m.innerHTML='<div class="msg warn">Automatic copy is blocked in this browser. Select and copy your summary below:<br><textarea aria-label="Reflection summary text" readonly rows="5" style="width:100%;font:inherit;padding:8px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)" onfocus="this.select()">'+esc(txt)+'</textarea></div>';
+   announce("Automatic copy blocked. Manual copy box displayed.");
+  }
+ }
+
+ try{
+  if(window.isSecureContext&&navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+   var timer=setTimeout(function(){if(!settled)execFallback()},800);
+   navigator.clipboard.writeText(txt).then(function(){
+    clearTimeout(timer);
+    ok();
+   },function(){
+    clearTimeout(timer);
+    execFallback();
+   });
+  }else{
+   execFallback();
+  }
+ }catch(e){
+  execFallback();
+ }
 }
-function render(keepScroll){
+
+/* ---------- Smooth In-Place Quiz Selection Update (No Auto-Advance) ---------- */
+function applyQuizSelection(val,moveFocus){
+ S.ans[S.qi]=val;
+ S.miss=S.miss.filter(function(x){return x!==S.qi});
+ var radios=$("main").querySelectorAll('[role="radio"][data-ans]');
+ for(var i=0;i<radios.length;i++){
+  var btn=radios[i];
+  var isSel=(+btn.dataset.ans===val);
+  btn.setAttribute("aria-checked",String(isSel));
+  btn.setAttribute("tabindex",isSel?"0":"-1");
+  if(isSel&&moveFocus){try{btn.focus()}catch(e){}}
+ }
+ var nextBtn=$("next");
+ if(nextBtn){nextBtn.disabled=false}
+ var jumpBtn=$("main").querySelector('.jump button[data-jump="'+S.qi+'"]');
+ if(jumpBtn){
+  jumpBtn.setAttribute("aria-label","Question "+(S.qi+1)+", answered: "+OPTS[val-1]);
+ }
+ var errBox=$("quizErr");
+ if(errBox&&S.miss.length===0){
+  errBox.className="";
+  errBox.removeAttribute("role");
+  errBox.textContent="";
+ }else if(errBox&&S.miss.length>0){
+  errBox.textContent="Please select an answer for Q"+S.miss.map(function(x){return x+1}).join(", ")+" before continuing.";
+ }
+ announce("Selected "+OPTS[val-1]+". Press Next when ready.");
+}
+
+/* ---------- Contextual Sticky Bottom Action Bar ---------- */
+function bar(){
+ var b="",sc=S.screen,split=false;
+ function B(id,l,c,dis){
+  return '<button type="button" class="btn '+(c||"")+'" id="'+id+'"'+(dis?" disabled":"")+'>'+l+'</button>';
+ }
+ if(sc==="welcome"){
+  b=B("go","Start Assessment &rarr;");
+ }else if(sc==="quiz"){
+  var qDis=!S.ans[S.qi];
+  b=B("back","Back","ghost")+B("next",S.qi===Q.length-1?"Continue":"Next","",qDis);
+ }else if(sc==="results"){
+  b=B("back","Back","ghost")+B("go","Next: Interactive Challenge");
+ }else if(sc==="challenge"){
+  var cDis=S.pick[S.ci]<0;
+  b=B("back","Back","ghost")+B("next",S.ci===SC.length-1?"Continue":"Next","",cDis);
+ }else if(sc==="feedback"){
+  b=B("back","Back","ghost")+B("go","View Responsible AI Tips");
+ }else if(S.badgeOpen){
+  split=true;
+  b=B("restart","Finish","ghost")+B("dlBar","Download");
+ }else{
+  b=B("back","Back","ghost")+B("viewBadge","View Badge");
+ }
+ var barEl=$("bar");
+ barEl.classList.toggle("bar-split",split);
+ barEl.innerHTML=b;
+}
+function render(opts){
+ opts=opts||{};
  cancelGaugeAnim();
  var isFixed=(S.screen==="quiz"||S.screen==="challenge");
  document.documentElement.classList.toggle("is-fixed",isFixed);
  document.body.classList.toggle("is-fixed",isFixed);
  $("shell").classList.toggle("is-fixed",isFixed);
  renderSectionHeader();
- var v={welcome:vWelcome,quiz:vQuiz,results:vResults,challenge:vChallenge,feedback:vFeedback,tips:vTips}[S.screen]();
+ var animateStep=!!opts.animateStep;
+ var v={
+  welcome:vWelcome,
+  quiz:function(){return vQuiz(animateStep)},
+  results:vResults,
+  challenge:function(){return vChallenge(animateStep)},
+  feedback:vFeedback,
+  tips:vTips
+ }[S.screen]();
  $("main").innerHTML=v;
  bar();
  if(S.screen==="results"){animateGauge(total())}
- if(!keepScroll){
+ if(S.screen==="tips"&&S.badgeOpen){showBadge(false)}
+ if(opts.focusSelector){
+  var focusEl=$("main").querySelector(opts.focusSelector);
+  if(focusEl){try{focusEl.focus()}catch(e){}}
+  return;
+ }
+ if(!opts.keepScroll){
   if(!isFixed){try{window.scrollTo(0,0)}catch(e){}}
+  else{try{$("main").scrollTop=0}catch(e){}}
   try{$("main").focus({preventScroll:true})}catch(e){}
  }
 }
 function go(s){
- clearAdvanceTimer();
  cancelGaugeAnim();
  S.screen=s;
- render();
+ render({animateStep:true});
+ var cfg=SEC_HEAD[s];
+ announce(cfg?cfg.title:"Welcome to AI Dependency Check");
 }
 function submitQuiz(){
- clearAdvanceTimer();
- S.miss=[];for(var i=0;i<Q.length;i++)if(!S.ans[i])S.miss.push(i);
- if(S.miss.length){S.qi=S.miss[0];render();return}
+ S.miss=[];
+ for(var i=0;i<Q.length;i++)if(!S.ans[i])S.miss.push(i);
+ if(S.miss.length){
+  S.qi=S.miss[0];
+  render({animateStep:true});
+  announce("Please select an answer for question "+(S.qi+1)+" before viewing results.");
+  return;
+ }
  go("results");
 }
 function onBar(id){
- clearAdvanceTimer();
  cancelGaugeAnim();
  var sc=S.screen;
+ if(id==="viewBadge"){
+  S.badgeOpen=true;
+  var acc=$("badgeAcc");
+  if(acc)acc.open=true;
+  showBadge(true);
+  if(acc){try{acc.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}
+  return;
+ }
+ if(id==="dlBar"){
+  downloadBadge();
+  return;
+ }
  if(id==="go"){
   if(sc==="welcome"&&!S.startTime){
    S.startTime=Date.now();
@@ -1533,15 +2055,17 @@ function onBar(id){
  }
  if(id==="restart"){
   S.screen="welcome";S.qi=0;S.ans=new Array(10).fill(0);S.miss=[];
-  S.ci=0;S.pick=new Array(5).fill(-1);S.chOrder=buildChallengeOrder();
+  S.ci=0;S.pick=new Array(SC.length).fill(-1);S.chOrder=buildChallengeOrder();
   S.name="";S.matric="";S.badgeOpen=false;
   S.startTime=null;S.endTime=null;
-  render();return;
+  render();
+  announce("Assessment restarted.");
+  return;
  }
  if(id==="back"){
-  if(sc==="quiz"){if(S.qi<=0)go("welcome");else{S.qi--;render()}}
+  if(sc==="quiz"){if(S.qi<=0)go("welcome");else{S.qi--;render({animateStep:true});announce("Question "+(S.qi+1)+" of "+Q.length)}}
   else if(sc==="results"){S.qi=Q.length-1;go("quiz")}
-  else if(sc==="challenge"){if(S.ci<=0)go("results");else{S.ci--;render()}}
+  else if(sc==="challenge"){if(S.ci<=0)go("results");else{S.ci--;render({animateStep:true});announce("Scenario "+(S.ci+1)+" of "+SC.length)}}
   else if(sc==="feedback"){S.ci=SC.length-1;go("challenge")}
   else go("feedback");
   return;
@@ -1549,11 +2073,17 @@ function onBar(id){
  if(id==="next"){
   if(sc==="quiz"){
    if(S.qi>=Q.length-1){submitQuiz();return}
-   if(!S.ans[S.qi]){S.miss=S.miss.indexOf(S.qi)<0?S.miss.concat([S.qi]):S.miss;render(true);return}
-   S.qi++;render();return;
+   if(!S.ans[S.qi]){
+    S.miss=S.miss.indexOf(S.qi)<0?S.miss.concat([S.qi]):S.miss;
+    render({keepScroll:true});
+    announce("Please select an answer for question "+(S.qi+1));
+    return;
+   }
+   S.qi++;render({animateStep:true});announce("Question "+(S.qi+1)+" of "+Q.length);return;
   }
   if(sc==="challenge"){
-   if(S.ci>=SC.length-1)go("feedback");else{S.ci++;render()}
+   if(S.ci>=SC.length-1)go("feedback");
+   else{S.ci++;render({animateStep:true});announce("Scenario "+(S.ci+1)+" of "+SC.length)}
   }
  }
 }
@@ -1566,8 +2096,31 @@ document.addEventListener("input",function(e){
 });
 
 document.addEventListener("toggle",function(e){
- if(e.target&&e.target.id==="badgeAcc"){S.badgeOpen=!!e.target.open}
+ if(e.target&&e.target.id==="badgeAcc"){
+  S.badgeOpen=!!e.target.open;
+  if(S.badgeOpen&&$("badgebox")&&!$("badgebox").innerHTML){
+   showBadge(false);
+  }else{
+   bar();
+  }
+ }
 },true);
+
+document.addEventListener("keydown",function(e){
+ if(S.screen!=="quiz")return;
+ var radio=e.target.closest('[role="radio"][data-ans]');
+ if(!radio)return;
+ var key=e.key;
+ if(key!=="ArrowDown"&&key!=="ArrowRight"&&key!=="ArrowUp"&&key!=="ArrowLeft"&&key!=="Home"&&key!=="End")return;
+ e.preventDefault();
+ var curVal=+radio.dataset.ans;
+ var nextVal=curVal;
+ if(key==="ArrowDown"||key==="ArrowRight")nextVal=(curVal%OPTS.length)+1;
+ else if(key==="ArrowUp"||key==="ArrowLeft")nextVal=((curVal-2+OPTS.length)%OPTS.length)+1;
+ else if(key==="Home")nextVal=1;
+ else if(key==="End")nextVal=OPTS.length;
+ applyQuizSelection(nextVal,true);
+});
 
 document.addEventListener("click",function(e){
  var t=e.target.closest("button");if(!t)return;
@@ -1575,25 +2128,16 @@ document.addEventListener("click",function(e){
  if(t.id==="cp"){copySummary();return}
  if(t.closest("#bar")&&t.id){onBar(t.id);return}
  if(t.dataset.ans){
-  clearAdvanceTimer();
-  var currentQi=S.qi;
-  S.ans[currentQi]=+t.dataset.ans;
-  S.miss=S.miss.filter(function(x){return x!==currentQi});
-  render(true);
-  if(currentQi<Q.length-1){
-   advanceTimer=setTimeout(function(){
-    advanceTimer=null;
-    if(S.screen==="quiz"&&S.qi===currentQi&&S.qi<Q.length-1&&S.ans[S.qi]){
-     S.qi++;render();
-    }
-   },220);
-  }
+  applyQuizSelection(+t.dataset.ans,false);
   return;
  }
  if(t.dataset.jump){
-  clearAdvanceTimer();
   var targetQi=+t.dataset.jump;
-  if(targetQi>=0&&targetQi<Q.length){S.qi=targetQi;render()}
+  if(targetQi>=0&&targetQi<Q.length){
+   S.qi=targetQi;
+   render({animateStep:true});
+   announce("Question "+(S.qi+1)+" of "+Q.length);
+  }
   return;
  }
  if(t.dataset.pick&&S.pick[S.ci]<0){
@@ -1601,7 +2145,9 @@ document.addEventListener("click",function(e){
   if(chDone()===SC.length&&S.endTime===null){
    S.endTime=Date.now();
   }
-  render(true);
+  var ok=(S.pick[S.ci]===SC[S.ci].best);
+  render({keepScroll:true});
+  announce(ok?"A responsible choice. Feedback displayed.":"Consider another approach. Feedback displayed.");
  }
 });
 
