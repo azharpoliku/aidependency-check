@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Dependency Check — Version 3 Final</title>
+<title>AI Dependency Check — Version 2</title>
 <style>
 /* ==========================================================================
    Design Tokens — UNIMAS Visual Identity (Gamification-Light, Calm UX)
@@ -409,7 +409,15 @@ button{font:inherit;cursor:pointer}
   justify-content:flex-start;
   text-align:center;
   gap:6px;
-  transition:transform 180ms ease,border-color 180ms ease,background-color 180ms ease;
+  transition:transform 180ms ease,border-color 180ms ease,background-color 180ms ease,box-shadow 180ms ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .jcard:hover{
+    transform:translateY(-3px);
+    border-color:var(--navy);
+    background:#f1f6fc;
+    box-shadow:0 6px 16px rgba(10,55,95,.10);
+  }
 }
 .jstep{
   display:inline-block;
@@ -1177,6 +1185,35 @@ details[open] {border-color:var(--navy);background:#fbfcfe}
    The previous fixed 100dvh shell could trap the welcome content behind
    the Android browser/navigation viewport. */
 @media (max-width:767px){
+  /* Touch-friendly feedback for the three Reflection Journey cards. */
+  #shell .jcard{
+    cursor:pointer;
+    -webkit-tap-highlight-color:rgba(12,65,112,.10);
+    transition:transform 160ms ease,border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease;
+  }
+  #shell .jcard:active{
+    transform:translateY(-2px) scale(.99);
+    border-color:var(--navy);
+    background:#eef5fc;
+    box-shadow:0 4px 12px rgba(10,55,95,.12);
+  }
+  #shell .jcard:focus-visible{
+    outline:2px solid var(--navy);
+    outline-offset:2px;
+  }
+  /* Keep the time and login badges together; centre the privacy badge below. */
+  #shell .trust-row{
+    display:grid;
+    grid-template-columns:max-content max-content;
+    justify-content:center;
+    align-items:center;
+    column-gap:7px;
+    row-gap:6px;
+  }
+  #shell .trust-row .trust-badge:nth-child(3){
+    grid-column:1 / -1;
+    justify-self:center;
+  }
   /* Mobile only: keep all four workflow steps and arrows on one line. */
   #shell .wf-pills{
     display:flex;
@@ -1247,6 +1284,133 @@ details[open] {border-color:var(--navy);background:#fbfcfe}
     min-height:0 !important;
     justify-content:flex-start;
   }
+
+  /* Mobile touch feedback for the three Reflection Journey cards. */
+  #shell .jcard{
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform 160ms ease,border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease;
+  }
+  #shell .jcard:active{
+    transform:scale(.985);
+    border-color:var(--navy);
+    background:var(--navy-soft);
+    box-shadow:0 2px 8px rgba(0,55,100,.10);
+  }
+
+  /* Keep the time and no-login badges together on the first row. */
+  #shell .trust-row{
+    display:grid;
+    grid-template-columns:max-content max-content;
+    justify-content:center;
+    align-items:center;
+    column-gap:7px;
+    row-gap:6px;
+  }
+  #shell .trust-row .trust-badge:nth-child(3){
+    grid-column:1 / -1;
+    justify-self:center;
+  }
+}
+
+
+/* Mobile refinement: tactile Reflection Journey cards and one-line trust badges. */
+@media (max-width:767px){
+  #shell .jcard{
+    -webkit-tap-highlight-color:rgba(0,59,112,.10);
+    touch-action:manipulation;
+    transition:transform 150ms ease,border-color 150ms ease,background-color 150ms ease,box-shadow 150ms ease;
+  }
+  #shell .jcard:active{
+    transform:translateY(-2px) scale(.985);
+    border-color:var(--navy);
+    background:#eaf2fb;
+    box-shadow:0 5px 13px rgba(0,59,112,.14);
+  }
+  #shell .trust-row{
+    display:flex;
+    flex-wrap:nowrap;
+    justify-content:center;
+    align-items:center;
+    gap:4px;
+    width:100%;
+  }
+  #shell .trust-row .trust-badge,
+  #shell .trust-row .trust-badge:nth-child(3){
+    flex:0 1 auto;
+    min-width:0;
+    grid-column:auto;
+    justify-self:auto;
+    white-space:nowrap;
+    gap:3px;
+    padding:4px 6px;
+    font-size:clamp(8.5px,2.55vw,10.5px);
+    line-height:1.2;
+  }
+  #shell .trust-row .trust-badge svg{
+    width:12px;
+    height:12px;
+  }
+}
+
+
+/* Final mobile-only overrides: consistent touch feedback and compact one-row badges. */
+@media (max-width: 767px) {
+  #shell .jcard {
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0, 59, 112, .10);
+    touch-action: manipulation;
+    transition: transform 150ms ease, border-color 150ms ease,
+                background-color 150ms ease, box-shadow 150ms ease;
+  }
+  #shell .jcard:active,
+  #shell .jcard:focus-visible {
+    transform: translateY(-2px) scale(.985);
+    border-color: var(--navy);
+    background: #eaf2fb;
+    box-shadow: 0 5px 13px rgba(0, 59, 112, .14);
+  }
+  #shell .jcard:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+  #shell .trust-row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+  }
+  #shell .trust-row .trust-badge {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: none;
+    white-space: nowrap;
+    gap: 3px;
+    padding: 4px 5px;
+    font-size: clamp(8px, 2.35vw, 10px);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+  }
+  #shell .trust-row .trust-badge svg {
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
+  }
+}
+@media (max-width: 359px) {
+  #shell .trust-row { gap: 2px; }
+  #shell .trust-row .trust-badge {
+    gap: 2px;
+    padding: 3px 4px;
+    font-size: 7.8px;
+  }
+  #shell .trust-row .trust-badge svg { width: 10px; height: 10px; flex-basis: 10px; }
 }
 
 </style>
@@ -1595,7 +1759,7 @@ function animateGauge(score){
 /* ---------- Screen 1: Welcome Page (Original Student-at-Laptop Illustration Preserved) ---------- */
 function hero(){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132" role="img" aria-label="Animated AI assistant at a laptop with a thinking prompt">'+
-  '<style> .ai-head{transform-box:fill-box;transform-origin:center;animation:aiBob 3.8s ease-in-out infinite}.ai-lamp{transform-box:fill-box;transform-origin:center;animation:aiPulse 2.4s ease-in-out infinite}.ai-spark{transform-box:fill-box;transform-origin:center;animation:aiSpark 3.8s ease-in-out infinite}.ai-blink{transform-origin:center;animation:aiBlink 5.2s ease-in-out infinite}@keyframes aiBob{0%,100%{transform:translateY(0)}48%,58%{transform:translateY(-2px)}}@keyframes aiPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.22)}}@keyframes aiSpark{0%,18%,100%{opacity:0;transform:scale(.7)}28%,42%{opacity:1;transform:scale(1)}55%{opacity:0;transform:scale(.8)}}@keyframes aiBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}@media(prefers-reduced-motion:reduce){.ai-head,.ai-lamp,.ai-spark,.ai-blink{animation:none}}</style>'+
+  '<style>.ai-head{transform-box:fill-box;transform-origin:center;animation:aiBob 3.8s ease-in-out infinite}.ai-lamp{transform-box:fill-box;transform-origin:center;animation:aiPulse 2.4s ease-in-out infinite}.ai-spark{transform-box:fill-box;transform-origin:center;animation:aiSpark 3.8s ease-in-out infinite}.ai-blink{transform-origin:center;animation:aiBlink 5.2s ease-in-out infinite}@keyframes aiBob{0%,100%{transform:translateY(0)}48%,58%{transform:translateY(-2px)}}@keyframes aiPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.22)}}@keyframes aiSpark{0%,18%,100%{opacity:0;transform:scale(.7)}28%,42%{opacity:1;transform:scale(1)}55%{opacity:0;transform:scale(.8)}}@keyframes aiBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}@media(prefers-reduced-motion:reduce){.ai-head,.ai-lamp,.ai-spark,.ai-blink{animation:none}}</style>'+
   '<line x1="22" y1="118" x2="298" y2="118" stroke="#c8d8eb" stroke-width="2" stroke-linecap="round"/>'+
   '<path d="M52 118 C52 91, 66 80, 86 80 C106 80, 120 91, 120 118" fill="#dce3ec" stroke="#003B70" stroke-width="2.2" stroke-linejoin="round"/>'+
   '<path d="M78 81 L86 92 L94 81" fill="none" stroke="#003B70" stroke-width="1.8" stroke-linejoin="round"/>'+
@@ -1644,9 +1808,9 @@ function vWelcome(){
   '<div>'+
    '<h2 class="journey-title">Your Reflection Journey</h2>'+
    '<div class="journey-grid" role="list">'+
-    '<div class="jcard" role="listitem"><span class="jstep">Step 1</span>'+secIcon("q")+'<span class="jtitle">10 Simple Questions</span><span class="jsub">Reflect on daily AI habits</span></div>'+
-    '<div class="jcard" role="listitem"><span class="jstep">Step 2</span>'+secIcon("c")+'<span class="jtitle">Interactive Challenge</span><span class="jsub">6 practical IT scenarios</span></div>'+
-    '<div class="jcard" role="listitem"><span class="jstep">Step 3</span>'+secIcon("b")+'<span class="jtitle">Feedback &amp; Digital Badge</span><span class="jsub">Personal tips &amp; PNG badge</span></div>'+
+    '<div class="jcard" role="listitem" tabindex="0"><span class="jstep">Step 1</span>'+secIcon("q")+'<span class="jtitle">10 Simple Questions</span><span class="jsub">Reflect on daily AI habits</span></div>'+
+    '<div class="jcard" role="listitem" tabindex="0"><span class="jstep">Step 2</span>'+secIcon("c")+'<span class="jtitle">Interactive Challenge</span><span class="jsub">6 practical IT scenarios</span></div>'+
+    '<div class="jcard" role="listitem" tabindex="0"><span class="jstep">Step 3</span>'+secIcon("b")+'<span class="jtitle">Feedback &amp; Digital Badge</span><span class="jsub">Personal tips &amp; PNG badge</span></div>'+
    '</div>'+
   '</div>'+
   '<div class="trust-row" aria-label="Activity details and privacy">'+
