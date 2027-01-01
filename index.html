@@ -1009,8 +1009,6 @@ input[type=text]:focus{
   }
   .hero-box{order:0;padding:12px}
   .hero-copy{order:1}
-  .wf-pills{flex-wrap:nowrap;gap:4px}
-  .wf-pill{font-size:11px;padding:4px 7px}
   .journey-grid{gap:12px}
   .jcard{padding:14px 10px}
   #shell.is-fixed main{
@@ -1174,6 +1172,83 @@ details[open] {border-color:var(--navy);background:#fbfcfe}
   #shell main:has(.welcome-wrap){padding-left:12px;padding-right:12px}
   #shell .calm-banner{font-size:15px;padding:9px 16px}
 }
+
+/* Mobile scroll fix: let the document grow naturally on phone browsers.
+   The previous fixed 100dvh shell could trap the welcome content behind
+   the Android browser/navigation viewport. */
+@media (max-width:767px){
+  /* Mobile only: keep all four workflow steps and arrows on one line. */
+  #shell .wf-pills{
+    display:flex;
+    flex-wrap:nowrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:2px;
+    width:100%;
+    overflow:visible;
+  }
+  #shell .wf-pill{
+    font-size:9.5px;
+    padding:4px 4px;
+    gap:3px;
+    flex:0 1 auto;
+    min-width:0;
+  }
+  #shell .wf-num{
+    width:14px;
+    height:14px;
+    font-size:8.5px;
+    flex:0 0 14px;
+  }
+  #shell .wf-arr{
+    display:inline-block;
+    flex:0 0 auto;
+    font-size:10px;
+    line-height:1;
+    color:var(--mute);
+  }
+  html.is-fixed,body.is-fixed{
+    height:auto !important;
+    min-height:100%;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+  }
+  #shell.is-fixed{
+    height:auto !important;
+    min-height:100vh;
+    min-height:100dvh;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  #shell.is-fixed header.top{
+    position:relative;
+    flex:0 0 auto;
+  }
+  #shell.is-fixed main{
+    flex:1 0 auto !important;
+    min-height:auto !important;
+    overflow:visible !important;
+    -webkit-overflow-scrolling:auto;
+    overscroll-behavior-y:auto;
+  }
+  #shell.is-fixed .bar{
+    position:sticky;
+    bottom:0;
+    z-index:30;
+    flex:0 0 auto;
+    margin-top:auto;
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  }
+  #shell.is-fixed main:has(.welcome-wrap){
+    flex:1 0 auto !important;
+    min-height:auto !important;
+  }
+  #shell.is-fixed main:has(.welcome-wrap) .welcome-wrap{
+    min-height:0 !important;
+    justify-content:flex-start;
+  }
+}
+
 </style>
 </head>
 <body>
